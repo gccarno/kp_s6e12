@@ -134,3 +134,19 @@ rewards; W4–W5 as needed. Hours used per week are tracked in STATUS.
 - `dashboard.py`: the embedded JSON is now escaped (`<`, `>`, `&`), so names from public libraries can't close the
   `<script>` block. Before any CHAMPION exists, the board falls back to the BASELINE row.
 - oci-free: crontab backed up to `~/crontab.bak.2026-12-01`, and the S6E11 scheduler line removed.
+- **A0k** (Kaggle CPU kernel, code dataset `gcarno/s6e12-code` @ `151888a`): OOF 0.835054, identical folds and fold
+  AUCs; OOF and test probabilities match the laptop's A0 to 2.2e-16. Laptop = kernel.
+- Pushed to GitHub (private). oci-free cloned at `/data/kp_s6e12`, `uv sync` done, data copied across.
+
+### 2026-12-01: VM batch pre-registered (`scripts/vm_dec01_p0.sh`, oci-free)
+
+| Tag | Config | Role | Gate / use |
+|---|---|---|---|
+| A0v | A0 on oci-free | PARITY (NOSUBMIT) | OOF and test probabilities equal to A0's to ≤1e-9 (S6E11: ARM vs x86 4e-16) |
+| A0s1–A0s5 | A0 with `model_seed` 1–5 (strict twins) | CALIBRATION, banked as Dec 2's 5 slots | no gate. They give the **seed-noise floor** (SD of OOF over 6 seeds with A0), the first **paired public SD** (A0 vs A0s1, `split_resolution.py`), and 5 more OOF↔LB pairs |
+
+*Why seeds first:* every later gate is a multiple of the noise you get from changing nothing but the seed. These
+five slots buy that number on both the OOF and the public side before any probe is judged. The calibration was
+the default offered at Phase 0 for tonight; it starts Phase 1's instrument early, without starting any probe.
+*Expectation:* with ~25k positives per fold, the OOF seed SD should be well below S6E11's 0.000133. A guess:
+0.00003–0.00008.
