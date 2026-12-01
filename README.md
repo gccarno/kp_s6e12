@@ -127,3 +127,10 @@ rewards; W4–W5 as needed. Hours used per week are tracked in STATUS.
   HICARD (`monthly_income`, `overtime_hours_per_week`, `total_working_years`, `salary_hike_pct`, `years_at_company`),
   instrument constants reset to None, `leak_check_original.py` and `great_fingerprint.py` made generic over config.
 - Verified: 24 tests pass; 5% smoke OOF 0.8252 (2 folds); `eda_report.py` OK.
+- The daily limit is confirmed at 5 by the Kaggle API (`max_daily_submissions`), not only by the rules text.
+- **A0** (`e8df0116`, raw LightGBM, 27 columns, laptop): **OOF 0.835054**, folds 0.83506 ± 0.00042, best
+  iterations 220–276; **public 0.83657**. The fold SD is about 1/3 of S6E11's A0, as expected with ~25k positives
+  per fold. That's the first OOF↔LB pair.
+- `dashboard.py`: the embedded JSON is now escaped (`<`, `>`, `&`), so names from public libraries can't close the
+  `<script>` block. Before any CHAMPION exists, the board falls back to the BASELINE row.
+- oci-free: crontab backed up to `~/crontab.bak.2026-12-01`, and the S6E11 scheduler line removed.

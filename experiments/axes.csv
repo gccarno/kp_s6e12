@@ -1,1 +1,3 @@
 axis,status,findings,summary
+baseline,open,,Raw LightGBM reference (A0) that every probe descends from.
+parity,open,,"Laptop, oci-free and Kaggle kernel must give identical A0 OOF."

@@ -102,7 +102,9 @@ def build(runs, led, axes, tech, cfgs):
             "full": bool(have and r.loc[t, "sample_frac"] == 1),
         })
 
-    champ = next(x for x in rows if x["verdict"] == "CHAMPION")
+    # Before any probe has been promoted, the baseline is the reference "champion".
+    champ = next((x for x in rows if x["verdict"] == "CHAMPION"),
+                 next(x for x in rows if x["verdict"] == "BASELINE"))
     legs = {}
     man = ROOT / r.loc[champ["tag"], "preds_dir"] / "manifest.json"
     if man.exists():
@@ -182,7 +184,11 @@ def main():
     data = build(runs, led, axes, tech, load_cfgs(runs))
     tpl = (ROOT / "scripts" / "dashboard_template.html").read_text(encoding="utf-8")
     OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(tpl.replace("__DATA__", json.dumps(data, separators=(",", ":"))), encoding="utf-8")
+    # Escape <, > and & so text from runs.csv or public-library member names (written by other
+    # people) can never close the <script> block it is embedded in. JSON parses the \u escapes back.
+    blob = (json.dumps(data, separators=(",", ":"))
+            .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026"))
+    OUT.write_text(tpl.replace("__DATA__", blob), encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)}  ({len(data['rows'])} ledger rows, champion {data['champ']['tag']})")
 
 

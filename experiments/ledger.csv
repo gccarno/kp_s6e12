@@ -1,1 +1,2 @@
 run_tag,phase,axis,twin,role,verdict,one_liner
+A0,0,baseline,,baseline,BASELINE,"Raw LightGBM on 27 raw columns. OOF 0.835054 (fold SD 0.00042), public 0.83657. Early-stops at ~220-280 rounds."
