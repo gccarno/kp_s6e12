@@ -1,1 +1,129 @@
 # kp_s6e12
+
+Kaggle Playground Series S6E12, **Predicting employee attrition**:
+https://www.kaggle.com/competitions/playground-series-s6e12
+
+This README is **the contract**: data facts, the frozen split, the instrument numbers, the
+standing decisions, the plan and the phase log. Where it disagrees with FINDINGS.md, this file wins.
+The method is the user-level `kaggle-playbook` skill (S6E7–S6E11); read its §10–§14 first.
+The harness was ported from `../kp_s6e11` (see the `kaggle-contest-bootstrap` skill). The repo
+stays private until the close, then goes public.
+
+---
+
+## 1. Competition and data facts
+
+| | |
+|---|---|
+| Target | `attrition`, the string "Yes"/"No" in both train.csv and the original. Submit a **probability**. |
+| Metric | ROC AUC |
+| Rows | train 699,689 (ids 0–699,688) · test 299,867 (ids 699,689–999,555) · original 5,000 |
+| Positive rate | train 0.177918 (124,487 leavers) · original 0.1790 (895) |
+| Features | 20 numerics (6 small-integer ordinals: `job_level` 5, `stock_option_level` 4, `performance_rating` 4, `num_prior_companies` 9 …; 1-decimal scores with ~90 values each; `monthly_income` 5,446 values) · 1 boolean `uses_ai_tools_at_work` (read as 0/1) · 6 categoricals (`gender` 4, `marital_status` 3, `education_level` 4, `department` 8, `job_role` 25, `work_mode` 3) |
+| Missing | none in train, test or original |
+| Source | Synthetic, generated from `uditjain13/employee-attrition-and-hr-analytics-2026`, licence **CC0-1.0**. External data is allowed (rules §6a: public and free to all). Same author as S6E11's source. The original's description says a plain GBM reaches ~0.78 AUC on it. |
+| Limits | **5 submissions/day** (rules §B.2a; S6E11 had 10). Reset at 00:00 UTC, no rollover. 2 final selections. |
+| Deadline | **2026-12-31 23:59 UTC** |
+| Public/private split | Not stated. Assume 20/80, the Playground default. |
+
+**Implication of the 5/day limit:** half S6E11's paired OOF/LB points. The OOF→LB fit needs ~20 pairs, so
+about 4 days at full use, and every slot needs a stated purpose. Priority each night: instrument pairs →
+Gate-2 candidates → hedges; near-duplicate blends last.
+
+**Implication of the 17.8% positive rate:** ~25,000 leavers per validation fold, against S6E11's ~2,340
+frauds. Fold AUCs and the seed floor should be much tighter than S6E11's (0.00013 OOF SD). The instrument
+in §4 is re-measured, not copied.
+
+## 2. Frozen CV (never change)
+
+`StratifiedKFold(n_splits=5, shuffle=True, random_state=42)` over train.csv in file order (`src/config.py`).
+Every OOF file is aligned to this split. `compare_oof.py` refuses to compare files whose fold assignments differ.
+
+## 3. Leakage rules
+
+- Anything that reads the target is fitted **inside the fold, on training-fold rows only**. Target-encoded
+  training rows get their values from an inner K-fold.
+- Unsupervised transforms (frequency counts, category vocabularies, quantisation, profiles) may see train + test together.
+- Original-dataset rows only ever go into **training** folds. The teacher is fit on the original only.
+
+## 4. The instrument (the three numbers)
+
+| Number | Value | Source |
+|---|---|---|
+| Seed-noise floor | TBD (Phase 1: A0 × 5 seeds) | `phase1_calib.sh` |
+| Paired dAUC SD (A0 vs A0s1) | TBD | `split_resolution.py` |
+| OOF→public fit | TBD (~20 pairs) | `oof_lb_fit.py` |
+| **SHIPPING GATE** | TBD, frozen at Checkpoint 1 (Dec 6). Default rule: max(σ/slope, 4× seed SD). | |
+
+## 5. Standing decisions (2026-12-01)
+
+From S6E11's post-mortem (`../kp_s6e11/WRITEUP.md`), in force from day 1:
+
+1. **When OOF can't separate two choices, take the simpler, more regularised one. Public never breaks a tie.**
+   (S6E11: two public-led tie-breaks cost ~0.0003 private each.)
+2. **Pin the stacker's regularisation strong (C ≤ 0.03 for L2 logit stacks) and freeze the stack recipe once
+   it's built.** Don't keep tuning it on OOF. Default C = 0.01.
+3. **Public-only effects are provisional and never become rules.** Offsets measured on public get their sign
+   trusted and their size halved.
+4. **Week 1: run a leak check against the original** (row copies, value copies, and the label AUC on hits) and
+   the residual lookup test on A0. **Build the teacher early.**
+5. **Prefer new inputs or model families over seeds.** Before closing a family, check the input scale
+   (probabilities vs logits). **Try the target-first LM early** (the data is synthetic).
+6. **End-game calendar, dated now:**
+   - shortlist frozen **Dec 27**;
+   - predicted private score (and rank band) written **when the shortlist freezes**, Dec 27;
+   - **both finals selected on Kaggle by Dec 30**, verified as "2 of 2 selected";
+   - the queue **banked explicitly every night from Dec 28**, because auto-fill is off
+     (`AUTOFILL_DAYS_BEFORE_DEADLINE = 4`).
+7. **Every checkpoint decision gets a recommended default and a date.** If the user hasn't answered by then,
+   the default applies. No re-asking.
+
+Carried from earlier contests:
+
+8. **Code reaches Kaggle as a private dataset** (`gcarno/s6e12-code`, via `scripts/push_code.py`).
+9. **Artifact policy:** public notebooks are read for ideas from day 1. Public OOF/test pairs enter **Final B
+   only**, fold-aligned and with a manifest, from Phase 4 (Dec 19). Final A is ours-only.
+10. **AUC is invariant to monotone transforms**: calibration, temperature and clipping are not knobs.
+11. **Compute is free-tier only**: Kaggle kernels (CPU; ~30 T4-hours/week of GPU, used from week 1), oci-free
+    (2 ARM cores, 12 GB) for chains, blends and the scheduler, and the laptop for analysis only. Waits run on
+    the VM in tmux, not as laptop watchers.
+12. **Phase checkpoints.** Each phase ends with a write-up; the next phase starts on approval or on the
+    checkpoint's default date (decision 7).
+13. **Bank tomorrow's 5 submissions before any pause.** The user may be less responsive Dec 24–26: bank those
+    three nights (15 runs) by Dec 23.
+
+## 6. Data model notes
+
+TBD (Phase 1/2).
+
+## 7. Plan
+
+Plan of record: `C:\Users\gccar\.claude\plans\pasted-content-id-d121-i-m-st-gentle-nautilus-of-8abc24ea-8585-4617-a313-4439826594a2.md`.
+
+| Phase | Dates | Checkpoint (default if unanswered) |
+|---|---|---|
+| 0 Bootstrap | Dec 1–2 | **CP0 Dec 2**: A0 laptop = VM = kernel, first submission, dashboard. *Default by Dec 3 12:00 UTC: Phase 1 starts.* |
+| 1 Instrument + leak audit + teacher | Dec 2–6 | **CP1 Dec 6**: frozen gate. *Default by Dec 7 12:00: gate = max(σ/slope, 4× seed SD); Phase 2 starts.* |
+| 2 Lookup hunt + representation | Dec 7–12 | **CP2 Dec 12**: adopted base. *Default by Dec 13: the base passing both gates; ties go to the simpler.* |
+| 3 Families + Final A | Dec 12–19 | **CP3 Dec 19**: Final A recipe frozen. *Default by Dec 20: C 0.01, pool rule as built.* |
+| 4 Public pool + Final B | Dec 19–23 | **CP4 Dec 23**: Final B frozen, Dec 24–26 banked. *Default by Dec 24: C 0.01, audited fold-aligned members.* |
+| Holidays | Dec 24–26 | pre-launched VM chains + scheduler only |
+| 5 End-game | Dec 27–31 | **CP5 Dec 27**: shortlist + predicted private. Nightly banking Dec 28–30. **Finals selected Dec 30** ("2 of 2 selected"). *Default by Dec 29 12:00: Final A = frozen ours-only stack, Final B = frozen public-pool stack.* |
+
+GPU track (separate from the CPU checkpoints): W1 Dec 1–7 target-first LM (GPT-2, label token first,
+positives oversampled); W2 Dec 8–14 second backbone (distilgpt2) + TabPFN; W3 Dec 15–21 extend what Gate 2
+rewards; W4–W5 as needed. Hours used per week are tracked in STATUS.
+
+## 8. Phase log
+
+### Phase 0: bootstrap (2026-12-01)
+
+- GitHub repo `gccarno/kp_s6e12` already existed and was **public**; switched to private before the first push.
+- Harness ported from `../kp_s6e11`: `src/`, `tests/`, the generic scripts, `pyproject.toml`/`uv.lock`,
+  CLAUDE.md, the dashboard template. Left out: experiments, preds, reports, the old log, and the dated batch
+  and chain scripts (`vm_tf2_chain.sh` kept as `vm_chain_template.sh`).
+- Hand edits: `config.py` (slug, target "Yes"/"No", origin, row counts, deadline, `DAILY_LIMIT = 5` moved out of
+  `submit_run.py`, auto-fill off from Dec 28), `dataset.py` (columns; no dataset features yet), `residual_lookup.py`
+  HICARD (`monthly_income`, `overtime_hours_per_week`, `total_working_years`, `salary_hike_pct`, `years_at_company`),
+  instrument constants reset to None, `leak_check_original.py` and `great_fingerprint.py` made generic over config.
+- Verified: 24 tests pass; 5% smoke OOF 0.8252 (2 folds); `eda_report.py` OK.
