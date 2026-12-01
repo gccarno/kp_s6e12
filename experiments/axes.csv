@@ -1,4 +1,4 @@
 axis,status,findings,summary
 baseline,open,,Raw LightGBM reference (A0) that every probe descends from.
-parity,open,A0k,"Laptop = Kaggle kernel (2.2e-16). oci-free pending (needs the GitHub push)."
+parity,closed,A0k A0v,"Laptop = Kaggle kernel = oci-free: OOF and test probabilities equal to 2.2e-16."
 calibration,open,,"Seed floor, paired public SD and OOF->LB fit: the instrument (README section 4)."

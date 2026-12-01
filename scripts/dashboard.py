@@ -32,7 +32,7 @@ FIRST_DAY = datetime(2026, 12, 1, tzinfo=timezone.utc)
 # renders as "not yet measured". (S6E11 values: 0.0007 / 0.000787 / 0.000133.)
 GATE1 = None             # set and frozen at Checkpoint 1
 PUBLIC_SD = None         # paired public dAUC SD, A0 vs A0s1
-SEED_FLOOR = None        # SD of OOF over A0 seeds
+SEED_FLOOR = 0.000044     # SD of OOF over 6 A0 seeds (Dec 1)
 # Contest close: filled in after the private reveal (tag, rank, teams, public_rank, winner).
 FINAL = None
 

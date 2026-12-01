@@ -1,26 +1,20 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-01 · Phase 0 (bootstrap) · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-01 · Checkpoint 0 (Phase 0 complete) · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ
 
 | | OOF | Public | Where |
 |---|---|---|---|
 | **A0** raw LightGBM, 27 cols (`e8df0116`) | **0.835054** | **0.83657** | laptop |
+| A0k / A0v parity | 0.835054 (diff 2.2e-16) | – | Kaggle kernel / oci-free |
+| A0s1–A0s5 seeds | 0.834972 – 0.835096 | queued | oci-free |
 
-**Phase 0 checklist**
+**Instrument so far:** seed floor **OOF SD 0.000044** (S6E11 0.000133). Paired public SD and the OOF→LB fit are
+pending the seed scores (tonight + Dec 2).
 
-| Item | State |
-|---|---|
-| Repo private, harness ported, 24 tests green, smoke test OK | done |
-| Data + original (CC0, 5,000 rows) downloaded | done |
-| A0 run, submitted and logged | done |
-| Dashboard artifact, memories | done |
-| S6E11 cron removed on oci-free (backup `~/crontab.bak.2026-12-01`) | done |
-| `git push` → VM clone → S6E12 scheduler cron + dry-run | **blocked**: push needs your permission |
-| `push_code.py` (private `gcarno/s6e12-code`) → A0k kernel: **laptop = kernel, max diff 2.2e-16** | done (VM leg waits on the push) |
-| Tomorrow's 5 slots banked | waiting on the VM |
+**Submissions:** Dec 1: 1 used, A0s1–A0s4 go at 23:15 UTC. Dec 2: A0s5 queued; 4 more to bank from Phase 1's
+first runs.
 
-**Data facts:** train 699,689 / test 299,867; 17.79% leave (original 17.9%); 20 numerics + 1 flag + 6 categoricals; no missing values.
-
-**Next checkpoint:** CP0 Dec 2. *Default if unanswered by Dec 3 12:00 UTC: Phase 1 starts.*
+**Decision open:** start Phase 1 (instrument, leak check, residual lookup, teacher T0; target-first LM on the
+GPU track). *Default if unanswered by Dec 3 12:00 UTC: Phase 1 starts.*
 **GPU this week (W1 Dec 1–7):** 0 of ~30 h used.

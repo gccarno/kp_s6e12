@@ -50,7 +50,7 @@ Every OOF file is aligned to this split. `compare_oof.py` refuses to compare fil
 
 | Number | Value | Source |
 |---|---|---|
-| Seed-noise floor | TBD (Phase 1: A0 × 5 seeds) | `phase1_calib.sh` |
+| Seed-noise floor | **OOF SD 0.000044** over 6 A0 seeds (range 0.000124, mean 0.835039). S6E11: 0.000133 | `vm_dec01_p0.sh` |
 | Paired dAUC SD (A0 vs A0s1) | TBD | `split_resolution.py` |
 | OOF→public fit | TBD (~20 pairs) | `oof_lb_fit.py` |
 | **SHIPPING GATE** | TBD, frozen at Checkpoint 1 (Dec 6). Default rule: max(σ/slope, 4× seed SD). | |
@@ -150,3 +150,16 @@ five slots buy that number on both the OOF and the public side before any probe 
 the default offered at Phase 0 for tonight; it starts Phase 1's instrument early, without starting any probe.
 *Expectation:* with ~25k positives per fold, the OOF seed SD should be well below S6E11's 0.000133. A guess:
 0.00003–0.00008.
+
+### 2026-12-01: VM batch results; Checkpoint 0
+
+- **A0v** (oci-free, ARM): OOF 0.835054; OOF and test probabilities equal to the laptop's A0 to 2.2e-16, with
+  identical folds. **Laptop = VM = kernel.** The parity axis is closed.
+- **Seed floor:** A0, A0s1–A0s5 OOF = 0.835054 / 0.835096 / 0.835068 / 0.835008 / 0.834972 / 0.835033.
+  **SD 0.000044**, range 0.000124. That's inside the 0.00003–0.00008 predicted, and a third of S6E11's 0.000133,
+  as expected from ~11× more positives per fold. *Meaning:* an OOF change below ~0.0001 between two single runs
+  could be seed noise; a single-run probe needs more than that before it means anything.
+- Scheduler cron installed on oci-free (23:15 UTC, `vm_sync.sh` first). The dry-run saw today's 1 submission.
+  A0s1–A0s5 are queued. **Tonight's 4 free Dec 1 slots take A0s1–A0s4. A0s5 is the first of Dec 2's 5; the other 4
+  are banked from Phase 1's first runs on Dec 2.**
+- **Checkpoint 0: Phase 0 complete.** *Default if unanswered by Dec 3 12:00 UTC: Phase 1 starts.*
