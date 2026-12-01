@@ -1,2 +1,3 @@
 run_tag,phase,axis,twin,role,verdict,one_liner
 A0,0,baseline,,baseline,BASELINE,"Raw LightGBM on 27 raw columns. OOF 0.835054 (fold SD 0.00042), public 0.83657. Early-stops at ~220-280 rounds."
+A0k,0,parity,A0,parity,PARITY OK,"A0 on a Kaggle CPU kernel: identical folds and fold AUCs; OOF and test max diff 2.2e-16 vs the laptop (NOSUBMIT)."

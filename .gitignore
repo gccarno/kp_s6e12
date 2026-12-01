@@ -233,3 +233,6 @@ state/
 experiments/submit_queue.txt
 experiments/submit_log.csv
 experiments/.submit_scheduler.lock
+
+# Claude Code personal settings
+.claude/settings.local.json

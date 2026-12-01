@@ -17,7 +17,7 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ
 | Dashboard artifact, memories | done |
 | S6E11 cron removed on oci-free (backup `~/crontab.bak.2026-12-01`) | done |
 | `git push` → VM clone → S6E12 scheduler cron + dry-run | **blocked**: push needs your permission |
-| `push_code.py` → A0 on a Kaggle kernel → laptop = VM = kernel parity | waiting on the push |
+| `push_code.py` (private `gcarno/s6e12-code`) → A0k kernel: **laptop = kernel, max diff 2.2e-16** | done (VM leg waits on the push) |
 | Tomorrow's 5 slots banked | waiting on the VM |
 
 **Data facts:** train 699,689 / test 299,867; 17.79% leave (original 17.9%); 20 numerics + 1 flag + 6 categoricals; no missing values.
