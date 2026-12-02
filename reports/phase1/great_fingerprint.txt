@@ -1,0 +1,82 @@
+Downloading transformers (13.1MiB)
+Downloading kernels (2.5MiB)
+Downloading pydantic-core (2.2MiB)
+ Downloaded pydantic-core
+ Downloaded kernels
+ Downloaded transformers
+Installed 38 packages in 9.97s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+label rate: original 0.17900  train 0.17792  (n 5000 / 699689)
+train target strings: {'No': 575202, 'Yes': 124487}  original: {'No': 4105, 'Yes': 895}
+
+=== monthly_income
+  decimals  orig: {0: 1.0}  train: {0: 1.0}
+  ends '.0'  orig 0.0000  train 0.0000
+  n_tokens  orig: {1: 0.0014, 2: 0.9684, 3: 0.0302}  train: {1: 0.0002, 2: 0.9237, 3: 0.0761}
+  positive rate by n_tokens: z=44.4   {2: (646274, np.float64(0.179)), 3: (53271, np.float64(0.1652))}
+  positive rate by first token: z=140.7  (204 distinct)  control: value quantiles x200 z=131.7
+  q50 bins z=230.2   q50 x n_tokens z=202.1
+
+=== overtime_hours_per_week
+  decimals  orig: {1: 1.0}  train: {1: 1.0, 2: 0.0}
+  ends '.0'  orig 0.1000  train 0.1012
+  n_tokens  orig: {3: 1.0}  train: {3: 1.0}
+  positive rate by n_tokens: z=-0.7   {3: (699689, np.float64(0.1779))}
+  positive rate by first token: z=6183.7  (35 distinct)  control: value quantiles x35 z=4894.6
+  q50 bins z=4128.4   q50 x n_tokens z=4128.4
+
+=== total_working_years
+  decimals  orig: {1: 1.0}  train: {1: 1.0}
+  ends '.0'  orig 0.3960  train 0.4928
+  n_tokens  orig: {3: 1.0}  train: {3: 1.0}
+  positive rate by n_tokens: z=-0.7   {3: (699689, np.float64(0.1779))}
+  positive rate by first token: z=132.2  (31 distinct)  control: value quantiles x31 z=131.8
+  q50 bins z=112.7   q50 x n_tokens z=112.7
+
+=== salary_hike_pct
+  decimals  orig: {1: 1.0}  train: {1: 1.0, 2: 0.0}
+  ends '.0'  orig 0.0950  train 0.0912
+  n_tokens  orig: {3: 1.0}  train: {3: 1.0}
+  positive rate by n_tokens: z=-0.7   {3: (699689, np.float64(0.1779))}
+  positive rate by first token: z=3608.6  (23 distinct)  control: value quantiles x23 z=3276.4
+  q50 bins z=2217.9   q50 x n_tokens z=2217.9
+
+=== years_at_company
+  decimals  orig: {1: 1.0}  train: {1: 1.0}
+  ends '.0'  orig 0.2186  train 0.2356
+  n_tokens  orig: {3: 1.0}  train: {3: 1.0}
+  positive rate by n_tokens: z=-0.7   {3: (699689, np.float64(0.1779))}
+  positive rate by first token: z=302.5  (19 distinct)  control: value quantiles x19 z=279.2
+  q50 bins z=179.1   q50 x n_tokens z=179.1
+
+=== burnout_score
+  decimals  orig: {1: 1.0}  train: {1: 1.0}
+  ends '.0'  orig 0.1230  train 0.1419
+  n_tokens  orig: {3: 1.0}  train: {3: 1.0}
+  positive rate by n_tokens: z=-0.7   {3: (699689, np.float64(0.1779))}
+  positive rate by first token: z=27577.3  (10 distinct)  control: value quantiles x10 z=25403.1
+  q50 bins z=12358.4   q50 x n_tokens z=12358.4
+
+=== engagement_score
+  decimals  orig: {1: 1.0}  train: {1: 1.0}
+  ends '.0'  orig 0.1072  train 0.1100
+  n_tokens  orig: {3: 1.0}  train: {3: 1.0}
+  positive rate by n_tokens: z=-0.7   {3: (699689, np.float64(0.1779))}
+  positive rate by first token: z=27256.2  (10 distinct)  control: value quantiles x10 z=25525.7
+  q50 bins z=12469.2   q50 x n_tokens z=12469.2
+
+=== age
+  decimals  orig: {0: 1.0}  train: {0: 1.0}
+  ends '.0'  orig 0.0000  train 0.0000
+  n_tokens  orig: {1: 1.0}  train: {1: 1.0}
+  positive rate by n_tokens: z=-0.7   {1: (699689, np.float64(0.1779))}
+  positive rate by first token: z=116.5  (44 distinct)  control: value quantiles x44 z=130.4
+  q50 bins z=123.2   q50 x n_tokens z=123.2
+
+=== commute_minutes
+  decimals  orig: {0: 1.0}  train: {0: 1.0}
+  ends '.0'  orig 0.0000  train 0.0000
+  n_tokens  orig: {1: 1.0}  train: {1: 1.0}
+  positive rate by n_tokens: z=-0.7   {1: (699689, np.float64(0.1779))}
+  positive rate by first token: z=710.6  (72 distinct)  control: value quantiles x72 z=818.4
+  q50 bins z=892.0   q50 x n_tokens z=892.0

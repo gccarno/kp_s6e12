@@ -1,18 +1,26 @@
 run_tag,phase,axis,twin,role,verdict,one_liner
 A0,0,baseline,,baseline,BASELINE,"Raw LightGBM on 27 raw columns. OOF 0.835054 (fold SD 0.00042), public 0.83657. Early-stops at ~220-280 rounds."
-A0k,0,parity,A0,parity,PARITY OK,"A0 on a Kaggle CPU kernel: identical folds and fold AUCs; OOF and test max diff 2.2e-16 vs the laptop (NOSUBMIT)."
-A0v,0,parity,A0,parity,PARITY OK,"A0 on oci-free (ARM): OOF and test probabilities equal to the laptop A0 to 2.2e-16 (NOSUBMIT)."
-A0s1,1,calibration,A0,calibration,BANKED,"model_seed 1: OOF 0.835096 (+0.000042 vs A0). Queued #1."
-A0s2,1,calibration,A0,calibration,BANKED,"model_seed 2: OOF 0.835068 (+0.000014). Queued #2."
-A0s3,1,calibration,A0,calibration,BANKED,"model_seed 3: OOF 0.835008 (-0.000046). Queued #3."
-A0s4,1,calibration,A0,calibration,BANKED,"model_seed 4: OOF 0.834972 (-0.000082). Queued #4."
-A0s5,1,calibration,A0,calibration,BANKED,"model_seed 5: OOF 0.835033 (-0.000021). Queued #5 (Dec 2)."
-G1,1,calibration,A0,calibration,RUNNING,CALIBRATION: glm family point
-D2,1,calibration,A0,calibration,RUNNING,CALIBRATION: A0 minus 4 survey scores
-D1,1,calibration,A0,calibration,RUNNING,CALIBRATION: A0 minus engagement+burnout
-X1,1,calibration,A0,calibration,RUNNING,CALIBRATION: xgb family point
-D3,1,calibration,A0,calibration,RUNNING,CALIBRATION: A0 minus 6 categoricals
-L7,1,calibration,A0,calibration,RUNNING,CALIBRATION: num_leaves 7
-L255,1,calibration,A0,calibration,RUNNING,CALIBRATION: num_leaves 255
-LR02,1,calibration,A0,calibration,RUNNING,CALIBRATION: learning_rate 0.02
-MC500,1,calibration,A0,calibration,RUNNING,CALIBRATION: min_child_samples 500
+A0k,0,parity,A0,parity,PARITY OK,A0 on a Kaggle CPU kernel: identical folds and fold AUCs; OOF and test max diff 2.2e-16 vs the laptop (NOSUBMIT).
+A0v,0,parity,A0,parity,PARITY OK,A0 on oci-free (ARM): OOF and test probabilities equal to the laptop A0 to 2.2e-16 (NOSUBMIT).
+A0s1,1,calibration,A0,calibration,SUBMITTED,model_seed 1: OOF 0.835096 (+0.000042 vs A0). Queued #1.
+A0s2,1,calibration,A0,calibration,SUBMITTED,model_seed 2: OOF 0.835068 (+0.000014). Queued #2.
+A0s3,1,calibration,A0,calibration,SUBMITTED,model_seed 3: OOF 0.835008 (-0.000046). Queued #3.
+A0s4,1,calibration,A0,calibration,SUBMITTED,model_seed 4: OOF 0.834972 (-0.000082). Queued #4.
+A0s5,1,calibration,A0,calibration,BANKED,model_seed 5: OOF 0.835033 (-0.000021). Queued #5 (Dec 2).
+G1,1,calibration,A0,calibration,BANKED,CALIBRATION 0.831056: GLM only 0.004 below lgb: signal mostly additive
+D2,1,calibration,A0,calibration,BANKED,CALIBRATION 0.756372: low anchor; survey scores carry most signal
+D1,1,calibration,A0,calibration,BANKED,CALIBRATION 0.804969: drop top-2 scores -0.030; the other two can't replace them
+X1,1,calibration,A0,calibration,BANKED,CALIBRATION 0.835139: xgb = lgb within noise (+0.00009)
+D3,1,calibration,A0,calibration,BANKED,CALIBRATION 0.833679: categoricals worth +0.0014 jointly
+L7,1,calibration,A0,calibration,BANKED,CALIBRATION 0.835850: +0.0008 over A0 (18 seed SD): less capacity helps -> Phase 2 lead
+L255,1,calibration,A0,calibration,BANKED,CALIBRATION 0.834119: -0.0009: more capacity hurts
+LR02,1,calibration,A0,calibration,BANKED,CALIBRATION 0.835412: +0.0004
+MC500,1,calibration,A0,calibration,BANKED,CALIBRATION 0.835228: +0.0002
+TFR,1,lm,,component,RUNNING,"Compact GPT-2 replica on the 5,000 original rows (seeds TF1); Kaggle T4"
+TF1f0,1,lm,,component,PLANNED,TF1 fold 0 (target-first LM)
+TF1f1,1,lm,TF1f0,component,PLANNED,TF1 fold 1
+TF1f2,1,lm,TF1f0,component,PLANNED,TF1 fold 2
+TF1f3,1,lm,TF1f0,component,PLANNED,TF1 fold 3
+TF1f4,1,lm,TF1f0,component,PLANNED,TF1 fold 4
+TF1,1,lm,A0,family,PLANNED,"Target-first LM, 5 folds merged. PREDICT OOF 0.828-0.836, rank corr with A0 <= 0.97"
+T0,2,teacher,A0,probe,PLANNED,"A0 + teacher logit (lgb on the original). Gate 1 = CP1 gate; runs Dec 7"

@@ -25,13 +25,13 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "dashboard.html"
 sys.path[:0] = [str(ROOT / "src")]
 from pipeline import DEFAULTS  # noqa: E402
-from config import DEADLINE_UTC  # noqa: E402
+from config import DEADLINE_UTC, DAILY_LIMIT  # noqa: E402
 DEADLINE = datetime.fromisoformat(DEADLINE_UTC)
 FIRST_DAY = datetime(2026, 12, 1, tzinfo=timezone.utc)
 # README section 4 -- the instrument. Set at Checkpoint 1 (Phase 1), then frozen. None
 # renders as "not yet measured". (S6E11 values: 0.0007 / 0.000787 / 0.000133.)
 GATE1 = None             # set and frozen at Checkpoint 1
-PUBLIC_SD = None         # paired public dAUC SD, A0 vs A0s1
+PUBLIC_SD = 0.000219     # paired public dAUC SD, A0 vs A0s1 (Dec 2)
 SEED_FLOOR = 0.000044     # SD of OOF over 6 A0 seeds (Dec 1)
 # Contest close: filled in after the private reveal (tag, rank, teams, public_rank, winner).
 FINAL = None
@@ -165,7 +165,7 @@ def build(runs, led, axes, tech, cfgs):
     return {
         "generated": now.strftime("%Y-%m-%d %H:%M UTC"),
         "days_left": max(0, (DEADLINE - now).days),
-        "subs_used": int(n_subs), "subs_unique": int(len(sub)), "subs_total": 10 * ((DEADLINE - FIRST_DAY).days + 1), "final": final,
+        "subs_used": int(n_subs), "subs_unique": int(len(sub)), "subs_total": DAILY_LIMIT * ((DEADLINE - FIRST_DAY).days + 1), "final": final,
         "champ": champ, "comp": comp, "rows": rows, "axes": ax, "phases": phases,
         "gate1": GATE1, "public_sd": PUBLIC_SD, "seed_floor": SEED_FLOOR,
         "n_runs": len(runs), "techs": techs, "see": see, "eda": eda,

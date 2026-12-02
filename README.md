@@ -51,7 +51,7 @@ Every OOF file is aligned to this split. `compare_oof.py` refuses to compare fil
 | Number | Value | Source |
 |---|---|---|
 | Seed-noise floor | **OOF SD 0.000044** over 6 A0 seeds (range 0.000124, mean 0.835039). S6E11: 0.000133 | `vm_dec01_p0.sh` |
-| Paired dAUC SD (A0 vs A0s1) | TBD | `split_resolution.py` |
+| Paired dAUC SD (A0 vs A0s1) | **public 0.000219**, private 0.000112, full OOF 0.000061 (S6E11 public 0.000787) | `split_resolution.py` |
 | OOF→public fit | TBD (~20 pairs) | `oof_lb_fit.py` |
 | **SHIPPING GATE** | TBD, frozen at Checkpoint 1 (Dec 6). Default rule: max(σ/slope, 4× seed SD). | |
 
@@ -214,3 +214,27 @@ That is the case for the target-first LM.
 - **MECHANISM:** the generator learned the original's joint distribution. A model of the original sees the
   relationships without the synthetic noise. In S6E11 it was one of the reliable additions.
 - **GATE:** Gate 1, OOF ≥ A0 + the gate frozen at CP1. Then Gate 2 against the CP2 pool.
+
+**Laptop analyses, results (2026-12-02)** (`reports/phase1/`):
+- **Paired public SD** (A0 vs A0s1, 400 bootstraps, public = 20% of test): **0.000219** (private 0.000112). Two
+  submissions that differ by less than ~0.0004 public (2 SD) haven't been separated by the board. That's a
+  quarter of S6E11's 0.000787: more positives give a sharper board. The 6 seed public scores span 0.83657–0.83678
+  (range 0.00021), as expected.
+- **Leak check: none.** No exact row copies (original→train/test, train↔test, train↔train). Single values recur,
+  because the generator reuses the original's vocabulary, but the original's label on those rows has AUC ~0.50–0.52
+  beyond what the column already says. Nudging A0 toward it *lowers* OOF (w 0.05: −0.00003; w 0.2: −0.00037).
+  **Axis closed:** the original is a teacher's training set, not a lookup.
+- **Residual lookup on A0:** a modest lookup in **monthly_income** (2,805 groups, chi²/df 1.43, z 16; its crosses
+  with the categoricals z 12–13), and weaker in **overtime_hours_per_week** (chi²/df 1.48, z 5). Nothing else
+  clears z 3.5. Far weaker than S6E11's age key (chi²/df 6.5). *Phase 2 candidates:* per-value TE/profiles of
+  monthly_income and overtime. Expect +0.0001–0.0005, not S6E11-sized.
+
+**Calibration batch, results (2026-12-02, oci-free, all banked):** OOF G1 0.831056 · D2 0.756372 · D1 0.804969 ·
+X1 0.835139 · D3 0.833679 · **L7 0.835850** · L255 0.834119 · LR02 0.835412 · MC500 0.835228.
+- **The signal is mostly additive.** Logistic regression is only 0.004 below lgb. Capacity runs in order:
+  L7 (+0.0008, 18 seed SD) > LR02 > MC500 > A0 (63 leaves) > L255 (−0.0009). *Phase 2 lead:* low-capacity trees
+  (num_leaves ≤ 7, smaller lr), and GLM-offset boosting as in S6E11's GB1. These are calibration points, so L7
+  isn't adopted; the lead gets re-run as a pre-registered strict twin in Phase 2.
+- The four survey scores carry most of the signal: without them OOF falls 0.079 (D2). Without the top two it
+  falls 0.030 (D1). The six categoricals jointly add 0.0014 (D3).
+- **GPU W1 chain launched** 16:10Z on oci-free (code dataset pushed from the VM @ `6424f0a`; TFR `5660483a`).

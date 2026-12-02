@@ -1,0 +1,25 @@
+shared feature columns: 27 | original-only: ['employee_id']
+rows: train 699689 test 299867 original 5000 | positive rate train 0.1779 original 0.1790
+[original exact] keys 27 cols | train hits       0 (0.0000%) | test hits       0 (0.0000%)
+[train<->test exact] test rows identical to a train row: 0 (0.0000%)
+[train<->train exact] duplicate keys 0, rows 0, label-pure share nan
+[original monthly_income] keys 1 cols | train hits  686976 (98.1830%) | test hits  294273 (98.1345%) | on hits: pos 0.1779, original-label AUC 0.5035, agree 0.6764
+[original overtime_hours_per_week] keys 1 cols | train hits  699182 (99.9275%) | test hits  299653 (99.9286%) | on hits: pos 0.1776, original-label AUC 0.6017, agree 0.8217
+[original total_working_years] keys 1 cols | train hits  699036 (99.9067%) | test hits  299592 (99.9083%) | on hits: pos 0.1779, original-label AUC 0.5044, agree 0.8207
+[original salary_hike_pct] keys 1 cols | train hits  699500 (99.9730%) | test hits  299773 (99.9687%) | on hits: pos 0.1779, original-label AUC 0.5733, agree 0.8218
+[original years_at_company] keys 1 cols | train hits  699524 (99.9764%) | test hits  299792 (99.9750%) | on hits: pos 0.1779, original-label AUC 0.5105, agree 0.8216
+[original monthly_income+overtime_hours_per_week] keys 2 cols | train hits   12553 (1.7941%) | test hits    5396 (1.7995%) | on hits: pos 0.1584, original-label AUC 0.5195, agree 0.7514
+[original monthly_income+total_working_years] keys 2 cols | train hits   33227 (4.7488%) | test hits   14176 (4.7274%) | on hits: pos 0.1839, original-label AUC 0.5008, agree 0.7032
+[original monthly_income+salary_hike_pct] keys 2 cols | train hits   13674 (1.9543%) | test hits    5842 (1.9482%) | on hits: pos 0.1705, original-label AUC 0.5049, agree 0.7190
+[original monthly_income+years_at_company] keys 2 cols | train hits   27573 (3.9408%) | test hits   11591 (3.8654%) | on hits: pos 0.1845, original-label AUC 0.4995, agree 0.6934
+[original overtime_hours_per_week+total_working_years] keys 2 cols | train hits  264642 (37.8228%) | test hits  113349 (37.7998%) | on hits: pos 0.1624, original-label AUC 0.5148, agree 0.7165
+[original overtime_hours_per_week+salary_hike_pct] keys 2 cols | train hits  220739 (31.5482%) | test hits   94344 (31.4619%) | on hits: pos 0.1525, original-label AUC 0.5178, agree 0.7442
+[original overtime_hours_per_week+years_at_company] keys 2 cols | train hits  238947 (34.1505%) | test hits  102475 (34.1735%) | on hits: pos 0.1575, original-label AUC 0.5155, agree 0.7339
+[original total_working_years+salary_hike_pct] keys 2 cols | train hits  289351 (41.3542%) | test hits  123876 (41.3103%) | on hits: pos 0.1795, original-label AUC 0.5121, agree 0.6950
+[original total_working_years+years_at_company] keys 2 cols | train hits  389031 (55.6006%) | test hits  166623 (55.5656%) | on hits: pos 0.1810, original-label AUC 0.5066, agree 0.7271
+[original salary_hike_pct+years_at_company] keys 2 cols | train hits  258018 (36.8761%) | test hits  110007 (36.6853%) | on hits: pos 0.1759, original-label AUC 0.5107, agree 0.7081
+[original monthly_income+overtime_hours_per_week (for the add test)] keys 2 cols | train hits   12553 (1.7941%) | test hits    5396 (1.7995%) | on hits: pos 0.1584, original-label AUC 0.5195, agree 0.7514
+  A0 OOF 0.835054 -> with original-label nudge w=0.01: 0.835053
+  A0 OOF 0.835054 -> with original-label nudge w=0.05: 0.835027
+  A0 OOF 0.835054 -> with original-label nudge w=0.2: 0.834689
+  A0 AUC on hit rows only: 0.836289  vs original label on them: 0.519511

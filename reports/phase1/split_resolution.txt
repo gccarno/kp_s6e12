@@ -1,0 +1,12 @@
+A = experiments/preds/e8df0116 (oof_proba_lgb.csv)   OOF AUC 0.835054
+B = experiments/preds/e69c9e4e (oof_proba_lgb.csv)   OOF AUC 0.835096
+observed dAUC (B-A) on the full 699,689 OOF rows: +0.000042
+
+slice                 rows    paired dAUC SD   single-score SD
+--------------------------------------------------------------
+public split        59,973          0.000219          0.001949
+private split      239,894          0.000112          0.000993
+full OOF           699,689          0.000061          0.000594
+
+(400 bootstrap resamples; public split assumed to be 20% of the 299,867 test rows.)
+Read: nothing smaller than the paired SD is a leaderboard result. The private paired SD is how much room the shakeup has.
