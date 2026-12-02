@@ -7,3 +7,12 @@ A0s2,1,calibration,A0,calibration,BANKED,"model_seed 2: OOF 0.835068 (+0.000014)
 A0s3,1,calibration,A0,calibration,BANKED,"model_seed 3: OOF 0.835008 (-0.000046). Queued #3."
 A0s4,1,calibration,A0,calibration,BANKED,"model_seed 4: OOF 0.834972 (-0.000082). Queued #4."
 A0s5,1,calibration,A0,calibration,BANKED,"model_seed 5: OOF 0.835033 (-0.000021). Queued #5 (Dec 2)."
+G1,1,calibration,A0,calibration,RUNNING,CALIBRATION: glm family point
+D2,1,calibration,A0,calibration,RUNNING,CALIBRATION: A0 minus 4 survey scores
+D1,1,calibration,A0,calibration,RUNNING,CALIBRATION: A0 minus engagement+burnout
+X1,1,calibration,A0,calibration,RUNNING,CALIBRATION: xgb family point
+D3,1,calibration,A0,calibration,RUNNING,CALIBRATION: A0 minus 6 categoricals
+L7,1,calibration,A0,calibration,RUNNING,CALIBRATION: num_leaves 7
+L255,1,calibration,A0,calibration,RUNNING,CALIBRATION: num_leaves 255
+LR02,1,calibration,A0,calibration,RUNNING,CALIBRATION: learning_rate 0.02
+MC500,1,calibration,A0,calibration,RUNNING,CALIBRATION: min_child_samples 500

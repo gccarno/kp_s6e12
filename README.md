@@ -163,3 +163,28 @@ the default offered at Phase 0 for tonight; it starts Phase 1's instrument early
   A0s1–A0s5 are queued. **Tonight's 4 free Dec 1 slots take A0s1–A0s4. A0s5 is the first of Dec 2's 5; the other 4
   are banked from Phase 1's first runs on Dec 2.**
 - **Checkpoint 0: Phase 0 complete.** *Default if unanswered by Dec 3 12:00 UTC: Phase 1 starts.*
+
+### Phase 1: instrument + leak audit (started 2026-12-02, user approved)
+
+**Seed public scores** (scheduler, Dec 1 23:15 UTC): A0s1–A0s4 = 0.83662 / 0.83678 / 0.83667 / 0.83677 (A0 0.83657).
+
+**Calibration batch, pre-registered** (`scripts/vm_dec02_p1.sh`, oci-free; strict twins of A0, banked):
+
+| Tag | Change vs A0 | Why it's in the fit |
+|---|---|---|
+| G1 | `learner: glm` | non-GBDT family point, far below A0 |
+| D2 | drop the 4 survey scores (univariate AUC 0.68–0.78) | heavy degradation, the low end of the fit |
+| D1 | drop engagement + burnout (the top 2, AUC 0.78 each) | moderate degradation; tests how redundant the scores are |
+| X1 | `learner: xgb` | family point near A0 |
+| D3 | drop the 6 categoricals (univariate AUC ≤ 0.58) | mild degradation |
+| L7 / L255 | `num_leaves` 7 / 255 | capacity points near A0 |
+| LR02 | `learning_rate` 0.02 | likely slightly above A0 |
+| MC500 | `min_child_samples` 500 | regularisation point |
+
+*Why degrade on purpose:* the slope of public on OOF needs OOF spread. Seeds span only 0.000124, which can't
+fix a slope. Degraded runs are cheap points at the low end, and they're never candidates. *Slots:* G1, D2, D1, X1
+join A0s5 tonight (Dec 2); D3, L7, L255, LR02, MC500 fill Dec 3. With A0 and its 5 seeds that's 16 pairs by Dec 3
+and ~20 by Dec 4. No gate: these are measurements.
+
+**Laptop analyses** (light, `reports/phase1/`): `split_resolution.py` A0 vs A0s1 (paired public SD),
+`residual_lookup.py` on A0, and `leak_check_original.py`.
