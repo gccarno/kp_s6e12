@@ -12,7 +12,10 @@ while tmux has-session -t "$WATCH" 2>/dev/null; do
   head=$(git rev-parse HEAD)
   pushed=$(python -c "import sys; sys.path.insert(0,'scripts'); from push_code import pushed_sha; print(pushed_sha())")
   if [ "$head" != "$pushed" ]; then
-    queued=$(kaggle kernels list --mine --page-size 50 2>/dev/null | grep -c "s6e12.*QUEUED" || true)
+    queued=0
+    for k in tfr tf1f0 tf1f1 tf1f2 tf1f3 tf1f4; do
+      kaggle kernels status "gcarno/s6e12-$k" 2>&1 | grep -q "Status.QUEUED" && queued=1
+    done
     if [ "$queued" = 0 ]; then
       echo "[$(date -u +%H:%MZ)] HEAD ${head:0:7} != pushed ${pushed:0:7}: re-pushing"
       python scripts/push_code.py 2>&1 | grep -v outdated | tail -1
