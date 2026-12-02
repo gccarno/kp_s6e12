@@ -188,3 +188,29 @@ and ~20 by Dec 4. No gate: these are measurements.
 
 **Laptop analyses** (light, `reports/phase1/`): `split_resolution.py` A0 vs A0s1 (paired public SD),
 `residual_lookup.py` on A0, and `leak_check_original.py`.
+
+**GReaT fingerprint** (`scripts/great_fingerprint.py`, `reports/phase1/great_fingerprint.txt`): the same generator
+family as S6E11. monthly_income's GPT-2 token count shifts from the original to train (3-token values 3.0% → 7.6%),
+and the positive rate differs by token count (z 44). The leave rate by *first token* beats a same-size
+value-quantile control on overtime (z 6184 vs 4895), salary_hike (3609 vs 3276) and burnout (27577 vs 25403).
+*Meaning:* rows were written by GPT-2 as text, so a model that reads them as text can learn the generator's quirks.
+That is the case for the target-first LM.
+
+**GPU W1, pre-registered** (`scripts/vm_dec02_gpu.sh`, a tmux chain on oci-free, Kaggle T4; S6E11's TF2 recipe):
+- **TFR:** a compact GPT-2 replica fit on the 5,000 original rows for 30 epochs (label at a random position). ~0.5 h.
+  It seeds every fold.
+- **TF1f0–f4:** text_first, compact, init TFR, 3 epochs, lr 1e-4, batch 128, 10 val / 4 test orders, one fold per
+  kernel, two at a time. `merge_folds.py` → **TF1**. ~4 h per fold, ~21 T4-h in total of W1's ~30.
+- **`pos_oversample` 2, not S6E11's 3 or "balanced":** S6E11 oversampled because frauds were 2% (~9k per fold).
+  Here positives are 17.8% (~100k per fold), so p(row | leave) already has plenty of rows. ×2 lifts exposure to ~30%
+  for +18% compute; full balance (×4.6) would cost +64%. A deviation from the plan's wording, recorded here.
+- **PREDICT:** TF1 OOF 0.828–0.836 solo, rank corr with A0 ≤ 0.97. Health gate per fold: AUC ≥ 0.80. Its blend value
+  (Gate 2) is read in Phase 2/3 against the adopted base, not now.
+- **Sha hazard:** the chain pushes the code dataset from the VM. Nothing else runs `push_code.py` until CHAIN_DONE.
+
+**Teacher T0, pre-registered (runs at the start of Phase 2, Dec 7):** `{"teacher": true}` on A0, a strict twin.
+- **HYPOTHESIS:** an lgb fit on the 5,000 original rows only, with its logit as a feature, adds signal A0 can't
+  recover.
+- **MECHANISM:** the generator learned the original's joint distribution. A model of the original sees the
+  relationships without the synthetic noise. In S6E11 it was one of the reliable additions.
+- **GATE:** Gate 1, OOF ≥ A0 + the gate frozen at CP1. Then Gate 2 against the CP2 pool.
