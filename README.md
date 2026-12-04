@@ -260,3 +260,18 @@ X1 0.835139 · D3 0.833679 · **L7 0.835850** · L255 0.834119 · LR02 0.835412 
   | GB1 | L7 + `lgb_init_glm` | L7 | +0.0000–0.0004 |
   | TE1 | L7 + `te_cols` monthly_income, overtime | L7 | +0.0001–0.0004 (residual lookup z 16 / 5) |
   | B1st | nested L2 logit stack L7 + TF1, **C 0.01** (README §5.2) | TF1 | OOF ≈ 0.8368; the first public read of TF1's content |
+
+**Dec 4 batch, results** (oci-free 01:49–02:25Z; all banked for tonight):
+
+| Tag | OOF | Δ vs twin | vs PREDICT |
+|---|---|---|---|
+| L3 | 0.836058 | +0.00101 vs A0 (+0.00021 vs L7) | ✓ in 0.8355–0.8362 |
+| L7LR | 0.835919 | +0.00007 vs L7 | ✗ null (pred. +0.0001–0.0003) |
+| GB1 | 0.835912 | +0.00006 vs L7 | null (bottom of pred. range) |
+| TE1 | 0.836210 | **+0.00036 vs L7** | ✓ in +0.0001–0.0004 |
+| B1st | 0.836828 | +0.00018 vs TF1 | ✓ ≈ 0.8368 (weights L7 0.32 / TF1 0.67) |
+
+*Reading (provisional until the CP1 gate):* capacity keeps paying down to 3 leaves. The lr and GLM-offset gains
+don't stack on top of low capacity: once the trees are shallow they already behave near-additively. The
+income/overtime lookup is real at about +0.0004, which makes it the first representation lead for Phase 2.
+Tonight: L3 L7LR GB1 TE1 B1st. Dec 5 slot 1: TF1 solo.
