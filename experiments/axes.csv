@@ -6,3 +6,5 @@ leak,closed,,"No row copies of the original; original-label AUC on value hits ~0
 lookup,open,,"Residual chi2/df on A0: monthly_income 1.43 (z 16), overtime 1.48 (z 5); Phase 2 TE/profile probes."
 lm,open,,"Target-first compact GPT-2 (TFR replica + TF1 5 folds) on Kaggle T4, GPU W1."
 teacher,open,,"T0: lgb on the 5,000 original rows, logit as a feature; pre-registered, runs Dec 7."
+capacity,open,,"num_leaves curve: L7 +0.0008 over A0 (63), L255 -0.0009; signal near-additive (GLM -0.004)."
+blend,open,,"Stacks/rank means of our legs; C pinned 0.01 (README 5.2)."

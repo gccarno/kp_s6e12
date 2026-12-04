@@ -24,3 +24,8 @@ TF1f3,1,lm,TF1f0,component,PLANNED,TF1 fold 3
 TF1f4,1,lm,TF1f0,component,PLANNED,TF1 fold 4
 TF1,1,lm,A0,family,PLANNED,"Target-first LM, 5 folds merged. PREDICT OOF 0.828-0.836, rank corr with A0 <= 0.97"
 T0,2,teacher,A0,probe,PLANNED,"A0 + teacher logit (lgb on the original). Gate 1 = CP1 gate; runs Dec 7"
+L3,1,capacity,A0,probe,RUNNING,"num_leaves 3. PREDICT 0.8355-0.8362"
+L7LR,1,capacity,L7,probe,RUNNING,"L7 + lr 0.02. PREDICT +0.0001-0.0003 over L7"
+GB1,1,capacity,L7,probe,RUNNING,"L7 + GLM offset (lgb_init_glm). PREDICT +0.0000-0.0004"
+TE1,1,lookup,L7,probe,RUNNING,"L7 + TE monthly_income, overtime. PREDICT +0.0001-0.0004"
+B1st,1,blend,TF1,blend,RUNNING,"Nested L2 logit stack L7 + TF1, C 0.01"

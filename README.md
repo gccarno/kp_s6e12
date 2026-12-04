@@ -238,3 +238,25 @@ X1 0.835139 · D3 0.833679 · **L7 0.835850** · L255 0.834119 · LR02 0.835412 
 - The four survey scores carry most of the signal: without them OOF falls 0.079 (D2). Without the top two it
   falls 0.030 (D1). The six categoricals jointly add 0.0014 (D3).
 - **GPU W1 chain launched** 16:10Z on oci-free (code dataset pushed from the VM @ `6424f0a`; TFR `5660483a`).
+
+### 2026-12-04: GPU W1 done (TF1 0.836653); Dec 3 scored; the fit at 15 pairs; Dec 4 batch pre-registered
+
+- **TF1** (target-first compact GPT-2, 5 folds; `b0fc6d40`): **OOF 0.836653**, folds 0.836789 / 0.837006 /
+  0.835902 / 0.837144 / 0.836483. That beats its predicted 0.828–0.836 band, A0 by +0.0016 and L7 by +0.0008.
+  **The best single model so far.** TFR + 5 folds finished at 07:18Z Dec 3, no failures. But it overlaps the trees:
+  rank mean L7+TF1 0.836750 (+0.0001); nested stack C 1.0 0.836828 (weights L7 0.30, TF1 0.68).
+- **Dec 3 public:** D3 0.83509 · **L7 0.83732** · L255 0.83616 · LR02 0.83683 · MC500 0.83671. The capacity order
+  on public matches OOF.
+- **OOF→LB fit (15 pairs):** Spearman 0.80, slope 0.970, residual σ 0.000491 → σ/slope 0.000506. *Caveat:* σ is
+  inflated by the degraded D1/D2, whose offsets (+0.0035/+0.0041) sit far from the rest (+0.0014–0.0020). The CP1
+  write-up will show the fit with and without them. The gate isn't frozen until Dec 6.
+- **Dec 4 batch, pre-registered** (`scripts/vm_dec04_p1.sh`; strict twins; tonight's 5 slots, at the user's
+  request; TF1 solo moves to Dec 5 slot 1). These are early reads, not adoptable before CP1:
+
+  | Tag | Change | Twin | PREDICT |
+  |---|---|---|---|
+  | L3 | num_leaves 3 | A0 | 0.8355–0.8362 |
+  | L7LR | L7 + lr 0.02 | L7 | +0.0001–0.0003 |
+  | GB1 | L7 + `lgb_init_glm` | L7 | +0.0000–0.0004 |
+  | TE1 | L7 + `te_cols` monthly_income, overtime | L7 | +0.0001–0.0004 (residual lookup z 16 / 5) |
+  | B1st | nested L2 logit stack L7 + TF1, **C 0.01** (README §5.2) | TF1 | OOF ≈ 0.8368; the first public read of TF1's content |
