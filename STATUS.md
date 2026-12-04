@@ -12,11 +12,11 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ
 | L3 / TE1 (L7 + income/overtime TE) | 0.836058 / 0.836210 | tonight | capacity + lookup leads |
 | L7LR / GB1 | 0.835919 / 0.835912 | tonight | nulls vs L7 |
 | **L7** num_leaves 7 (calibration) | 0.835850 | **0.83732** | best public |
-| X1 xgb / G1 GLM | 0.835139 / 0.831056 | tonight | signal mostly additive |
-| D1 / D2 / D3 degraded | 0.8050 / 0.7564 / 0.8337 | tonight / Dec 3 | low anchors for the fit |
+| X1 xgb / G1 GLM | 0.835139 / 0.831056 | 0.83661 / 0.83268 | signal mostly additive |
+| D1 / D2 / D3 degraded | 0.8050 / 0.7564 / 0.8337 | 0.8091 / 0.7598 / 0.8351 | low anchors for the fit |
 
-**Instrument:** seed floor **0.000044** · paired public SD **0.000219** (S6E11 0.000787) · OOF→LB fit: 5 pairs,
-needs ~20 (by Dec 4).
+**Instrument:** seed floor **0.000044** · paired public SD **0.000219** (S6E11 0.000787) · OOF→LB fit (15 pairs): slope 0.97,
+σ/slope 0.000506 (inflated by D1/D2).
 **Week-1 audits:** leak check **none** (axis closed). Residual lookup: monthly_income z 16, overtime z 5 (modest).
 GReaT fingerprint: same GPT-2 generator as S6E11.
 
