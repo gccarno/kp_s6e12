@@ -28,7 +28,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import StratifiedKFold
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from config import CV_SEED, ID, N_FOLDS, REPO_ROOT, SEED, TARGET  # noqa: E402
+from config import CV_SEED, ID, N_FOLDS, REPO_ROOT, SEED, TARGET, target_to_int  # noqa: E402
 from dataset import (ON_KAGGLE, RAW_CAT, RAW_NUM, dataset_features,  # noqa: E402
                      load_competition, load_origin)
 from encoders import (_pseudo_label_test, apply_key_target_encoding,  # noqa: E402
@@ -439,7 +439,7 @@ def add_teacher(tr, te, cfg):
     msg = f"teacher: fit on {len(A)} original rows"
     if TARGET in tr:      # diagnostic only -- nothing downstream uses this number
         msg += (f"; teacher alone vs competition labels AUC = "
-                f"{roc_auc_score(tr[TARGET].astype(int), tr['teacher_logit']):.6f}")
+                f"{roc_auc_score(target_to_int(tr[TARGET]), tr['teacher_logit']):.6f}")
     print(msg)
 
 
