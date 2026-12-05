@@ -37,6 +37,8 @@ header { display: grid; gap: 4px; }
 .tile b { font-size: 1.35rem; font-weight: 500; }
 .tile small { color: var(--muted); font-size: .8rem; }
 .tile.champ { border-color: var(--accent); background: var(--accent-soft); }
+.tile.warn { border-color: var(--fail); } .tile.warn b { color: var(--fail); }
+td.num, th.num { text-align: right; }
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 20px; }
 .chart { position: relative; height: 340px; }
 .gates { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .86rem; color: var(--muted); }
@@ -134,6 +136,15 @@ nav.tabs a:hover, nav.tabs a:focus-visible { color: var(--accent); outline: none
       </section>
     </div>
 
+    <section id="gpusec">
+      <h2>Kaggle GPU quota</h2>
+      <p class="how" id="gpunote"></p>
+      <div class="grid2">
+        <div class="chart"><canvas id="gpuweeks" aria-label="GPU hours per quota week"></canvas></div>
+        <div class="scroll"><table id="gputab"></table></div>
+      </div>
+    </section>
+
     <section id="lbsec">
       <h2>Public leaderboard</h2>
       <p class="how" id="lbnote"></p>
@@ -229,6 +240,9 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const pill = v => `<span class="pill v-${esc(v)}">${esc(v)}</span>`;
 const dcls = d => d == null ? "" : d >= D.gate1 ? "d-up" : d <= -D.gate1 ? "d-down" : "d-flat";
 
+const gpuDaysLeft = () => (Date.parse(D.gpu.next_reset + "T00:00:00Z") - Date.now()) / 864e5;
+const gpuReset = () => new Date(D.gpu.next_reset + "T00:00:00Z").toUTCString().slice(0, 11) + " 00:00 UTC";
+
 // ================= experiments tab
 $("#gen").textContent = D.generated;
 const c = D.champ, legsN = D.comp.length;
@@ -237,6 +251,8 @@ $("#tiles").innerHTML = [
   D.final ? ["champ", "Final rank (private)", `${D.final.rank} / ${D.final.teams}`, `${D.final.tag} private ${f5(D.final.private)} · public rank ${D.final.public_rank} · #1 ${f5(D.final.winner)}`]
           : ["", "Days left", D.days_left, "Deadline Dec 31, 23:59 UTC"],
   D.lb ? ["", "Public rank", `${D.lb.rank} / ${D.lb.teams}`, `top ${Math.round(100 * D.lb.rank / D.lb.teams)}% · ours ${f5(D.lb.score)} · #1 ${f5(D.lb.top1)} · ${D.lb.snapshot_utc}`] : null,
+  D.gpu ? [(D.gpu.quota_hours - D.gpu.used_hours) > 6 && gpuDaysLeft() <= 2 ? "warn" : "", "GPU this week", `${D.gpu.used_hours.toFixed(1)} / ${D.gpu.quota_hours} h`,
+           `resets ${gpuReset()} · ${(D.gpu.quota_hours - D.gpu.used_hours).toFixed(1)} h left · ${D.gpu.in_flight.filter(k => k.status === "RUNNING").length} running`] : null,
   ["", "Submissions", D.subs_used, D.final ? `${D.subs_unique} distinct runs, of ${D.subs_total} possible` : `of ${D.subs_total} possible (${D.daily_limit} per day)`],
   ["", "Runs logged", D.n_runs, `${D.rows.filter(r => r.verdict === "RUNNING").length} running now`],
 ].filter(Boolean).map(([k, l, b, s]) => `<div class="tile ${k}"><span>${l}</span><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join("");
@@ -388,6 +404,35 @@ function drawExp() {
       plugins: { legend: { labels: { boxWidth: 12, filter: i => i.text !== "" } }, tooltip: { callbacks: { label: i => i.raw.tag ? `${i.raw.tag}: OOF ${i.raw.x.toFixed(6)} · public ${i.raw.y.toFixed(5)}` : "" } } } }
   }));
 }
+function drawGpu() {
+  const G = D.gpu;
+  if (!G) { $("#gpusec").hidden = true; return; }
+  const ink = css("--ink"), muted = css("--muted"), acc = css("--accent"), line = css("--line");
+  const left = G.quota_hours - G.used_hours, days = gpuDaysLeft();
+  const last = G.readings.length ? G.readings[G.readings.length - 1] : null;
+  $("#gpunote").textContent = `Week of ${G.week_start}: about ${G.used_hours.toFixed(1)} of ${G.quota_hours} T4-hours used, ${left.toFixed(1)} h left, `
+    + `resetting ${gpuReset()} (in ${days.toFixed(1)} days). Unused hours are lost at the reset. The estimate adds up our kernels' runtimes `
+    + `(collected runs plus kernels still running, as of ${G.snapshot_utc} UTC); Kaggle's own meter also bills start-up, so it reads a little higher.`
+    + (last ? ` Last reading from kaggle.com/settings: ${last.used_hours} h at ${last.snapshot_utc} UTC.` : "");
+  const wk = G.weeks;
+  charts.push(new Chart($("#gpuweeks"), {
+    type: "bar",
+    data: { labels: wk.map(w => "wk of " + w.week.slice(5)), datasets: [
+      { label: "T4-hours used", data: wk.map(w => w.hours), backgroundColor: wk.map(w => w.week === G.week_start ? acc : muted) },
+      { label: `quota (${G.quota_hours} h)`, type: "line", data: wk.map(() => G.quota_hours), borderColor: ink, borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0 },
+    ] },
+    options: { maintainAspectRatio: false, animation: false,
+      scales: { y: { min: 0, max: G.quota_hours + 2, title: { display: true, text: "T4-hours" } } },
+      plugins: { legend: { labels: { boxWidth: 12 } } } }
+  }));
+  const rows = [
+    ...G.in_flight.map(k => [k.kernel, k.status, k.started_utc, k.hours.toFixed(2)]),
+    ...G.this_week_runs.map(r => [r.run_tag, "collected", "", r.hours.toFixed(2)]),
+  ];
+  $("#gputab").innerHTML = "<thead><tr><th>Kernel / run</th><th>Status</th><th>Started (UTC)</th><th class=num>Hours</th></tr></thead><tbody>"
+    + (rows.length ? rows.map(r => `<tr><td class=mono>${esc(r[0])}</td><td>${esc(r[1])}</td><td class=mono>${esc(r[2])}</td><td class="num mono">${esc(r[3])}</td></tr>`).join("")
+                   : `<tr><td colspan=4>No GPU kernels this week yet.</td></tr>`) + "</tbody>";
+}
 function drawLb() {
   const L = D.lb;
   if (!L) { $("#lbsec").hidden = true; return; }
@@ -439,7 +484,7 @@ function draw() {
   if (!window.Chart) return;
   charts.forEach(ch => ch.destroy()); charts = [];
   theme();
-  if (cur === "experiments") { drawExp(); drawLb(); } else if (cur === "eda") drawEda();
+  if (cur === "experiments") { drawExp(); drawGpu(); drawLb(); } else if (cur === "eda") drawEda();
 }
 
 // ================= tabs

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# GPU week Dec 5-11 (README 2026-12-05 c). Quota reset Sat Dec 5 (settings page 0:00 / 30 h at 19:00Z).
+# GPU week Dec 5-11 (README 2026-12-05 c). Quota reset Sat Dec 5 (settings page 0:00 / 30 h at 18:45Z).
 #   slot A: TP1  TabPFN on the raw columns, all 5 folds in one kernel (~8.5 T4-h; S6E11 Z1 7.5 h at 700k rows)
 #   slot B: TDR  compact distilgpt2 replica on the original rows, then TD1f0..f4 one at a time (~2.5 h each),
 #           merged -> TD1. Same recipe as TF1 with backbone distilgpt2.

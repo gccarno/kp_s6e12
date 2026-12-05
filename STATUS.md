@@ -24,6 +24,9 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ
 **Week-1 audits:** leak check **none**. Lookup: monthly_income is a real key (TE +0.00034, family-independent;
 negative control null). Smoothing matters: as a raw categorical it overfits. Teacher hurts. GReaT fingerprint: same GPT-2 generator as S6E11.
 
+**GPU (week Dec 5–11, resets Sat Dec 12 00:00 UTC):** 0 / 30 h at reset. Running: TP1 TabPFN (~8.5 h) and the
+TDR → TD1 distilgpt2 LM chain (~14 h), ~23 h planned. Last week used 21.2 h.
+**Public rank:** 342 / 777 (B1st 0.83788).
 **Submissions:** tonight (Dec 5) TF1 B2 L3TE TEI X1TE · Dec 6 TEN PK1 T0 NC1 DG1 · Dec 7 slot 1: B3.
 
 **Decision at CP1 (Dec 6):** freeze the gate. *Default by Dec 7 12:00 UTC: gate = max(σ/slope, 4× seed SD =

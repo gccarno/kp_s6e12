@@ -352,7 +352,7 @@ Queue: tonight (Dec 5) TF1 B2 L3TE TEI X1TE · Dec 6 TEN PK1 T0 NC1 DG1 · Dec 7
 
 ### 2026-12-05 (c) — GPU week Dec 5–11 pre-registered
 
-**Quota fact (checked on kaggle.com/settings, Dec 5 19:00Z):** Kaggle GPU **0:00 / 30 h**. The weekly reset falls on **Saturday**,
+**Quota fact (checked on kaggle.com/settings, Dec 5 18:45Z):** Kaggle GPU **0:00 / 30 h**. The weekly reset falls on **Saturday**,
 the same as S6E11's weeks (Nov 7, 14, 28). The plan's "W1 Dec 1–7" calendar was wrong. Last week (Nov 28–Dec 4) used ≈ 21.2 T4-h
 (TFR + TF1 folds), and this week's 30 h are untouched. The next reset is **Sat Dec 12**. The GPU calendar becomes Sat-to-Fri weeks:
 Dec 5–11, 12–18, 19–25, 26–31.

@@ -1,0 +1,39 @@
+{
+ "snapshot_utc": "2026-12-05 18:55",
+ "week_start": "2026-12-05",
+ "next_reset": "2026-12-12",
+ "quota_hours": 30,
+ "used_hours": 0.06,
+ "in_flight": [
+  {
+   "kernel": "s6e12-tdr",
+   "status": "RUNNING",
+   "started_utc": "2026-12-05 18:51",
+   "hours": 0.06
+  },
+  {
+   "kernel": "s6e12-tp1",
+   "status": "QUEUED",
+   "started_utc": "2026-12-05 18:51",
+   "hours": 0.0
+  }
+ ],
+ "weeks": [
+  {
+   "week": "2026-11-28",
+   "hours": 21.17
+  },
+  {
+   "week": "2026-12-05",
+   "hours": 0.06
+  }
+ ],
+ "this_week_runs": [],
+ "readings": [
+  {
+   "snapshot_utc": "2026-12-05 18:45",
+   "used_hours": 0.0,
+   "source": "kaggle.com/settings (Kaggle GPU 00:00 / 30 hrs)"
+  }
+ ]
+}
