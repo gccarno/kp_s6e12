@@ -349,3 +349,19 @@ already teach, and the 63-leaf trees fit its noise.
 - **Stacking.** Once TE1 is in the stack beside TF1, L3TE's capacity gain doesn't add.
 
 Queue: tonight (Dec 5) TF1 B2 L3TE TEI X1TE · Dec 6 TEN PK1 T0 NC1 DG1 · Dec 7 slot 1 B3. NC1 is a useful mid-range anchor for the fit.
+
+### 2026-12-05 (c) — GPU week Dec 5–11 pre-registered
+
+**Quota fact (checked on kaggle.com/settings, Dec 5 19:00Z):** Kaggle GPU **0:00 / 30 h**. The weekly reset falls on **Saturday**,
+the same as S6E11's weeks (Nov 7, 14, 28). The plan's "W1 Dec 1–7" calendar was wrong. Last week (Nov 28–Dec 4) used ≈ 21.2 T4-h
+(TFR + TF1 folds), and this week's 30 h are untouched. The next reset is **Sat Dec 12**. The GPU calendar becomes Sat-to-Fri weeks:
+Dec 5–11, 12–18, 19–25, 26–31.
+
+| Tag | Change | Twin | Hypothesis → PREDICT | Budget |
+|---|---|---|---|---|
+| TP1 | `learner: tabpfn` on the raw columns, all 5 folds, one kernel | A0 | In-context learning is a different inductive bias from the trees and the LM → solo 0.832–0.836. **Gate 2** ADD to {TE1, TF1}; solo reported, not gated | ~8.5 T4-h (S6E11 Z1: 7.5 h at 700k rows) |
+| TDR | compact distilgpt2 replica on the 5,000 original rows (30 epochs) | — | Seeds TD1, like TFR seeds TF1 | ~0.5 h |
+| TD1 | TF1's recipe with `backbone: distilgpt2` (init TDR, 5 fold kernels, merged) | TF1 | A second LM backbone reads the rows differently → solo 0.834–0.8365 (below TF1). **Gate 2** ADD to {TE1, TF1} | ~13–15 h |
+
+Total ≈ 23 of 30 h. Chain: `scripts/vm_dec05_gpu.sh` (TP1 in one slot, TDR → TD1f0..f4 in the other), with the sha keeper.
+Both legs are banked when collected, so their slots depend on when they land.
