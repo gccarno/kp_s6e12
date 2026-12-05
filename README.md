@@ -310,3 +310,18 @@ It's the same size in lgb and xgb and adds on top of low capacity. TE on columns
 does nothing, so the gain comes from the lookup and not from TE in general. TE1's lookup information is not
 in TF1: stacking them gains another +0.00018 over B1st.
 Queue: tonight (Dec 5) TF1, B2, L3TE, TEI, X1TE; Dec 6 slot 1 TEN.
+
+### 2026-12-05 (b) — Dec 6 batch pre-registered
+
+Every run is a strict twin. None is adoptable before CP1. Teacher **T0 runs two days early**, exactly as pre-registered above
+(only the date changes). monthly_income has 5,446 distinct values (median 32 rows per value), so it can be read as a key.
+
+| Tag | Change | Twin | Hypothesis → PREDICT |
+|---|---|---|---|
+| B3 | nested L2 logit stack **L3TE** + TF1, C 0.01 | B2 | L3TE's extra capacity gain is still information TF1 lacks → +0.00005–0.0002 over B2 |
+| PK1 | L7 + `profile_keys` monthly_income (per-value means of the other numerics + log count) | L7 | If income values identify the original row they were copied from, the other columns' means over rows sharing a value describe that parent row → +0.0001–0.0004 over L7 |
+| T0 | A0 + `teacher` (lgb fit on the 5,000 original rows; its logit as a feature) | A0 | As pre-registered (Phase 1 log) → Gate 1 vs A0; expect +0.0000–0.0005 |
+| NC1 | L7 + `num_as_cat` monthly_income (native lgb categorical) | L7 | The same lookup read by another route. Unsmoothed, 5,446 levels → +0.0000–0.0003, below TE1's +0.00036 |
+| DG1 | L7 + `fe_digit_cols` monthly_income | L7 | GReaT token-count shift (z 44; 3-token values 16.5% positive vs 17.9%) → +0.0000–0.0002; a null is likely and fine |
+
+Queue: Dec 6 TEN, B3, PK1, T0, NC1; Dec 7 slot 1 DG1.
