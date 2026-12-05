@@ -275,3 +275,22 @@ X1 0.835139 · D3 0.833679 · **L7 0.835850** · L255 0.834119 · LR02 0.835412 
 don't stack on top of low capacity: once the trees are shallow they already behave near-additively. The
 income/overtime lookup is real at about +0.0004, which makes it the first representation lead for Phase 2.
 Tonight: L3 L7LR GB1 TE1 B1st. Dec 5 slot 1: TF1 solo.
+
+### 2026-12-05 — Dec 4 public reads; Dec 5 batch pre-registered
+
+**Public (submitted Dec 4 23:15Z):** L3 0.83719 · L7LR 0.83725 · GB1 0.83708 · **TE1 0.83763** (+0.00031 vs L7's
+0.83732; OOF said +0.00036) · **B1st 0.83788** (best public; +0.00056 vs L7). TF1's OOF gain transfers to public
+through the stack. L3's −0.00013 vs L7 on public is inside the paired SD (0.000219): public does not break the
+L3/L7 tie (§5.1).
+
+**Dec 5 batch (pre-registered before running; strict twins; none adoptable before CP1):**
+
+| Tag | Change | Twin | Hypothesis → PREDICT |
+|---|---|---|---|
+| B2 | nested L2 logit stack **TE1** + TF1, C 0.01 | B1st | The lookup gain is information TF1 lacks → +0.0001–0.0003 over B1st |
+| L3TE | L3 + `te_cols` income, overtime | L3 | Capacity and lookup gains are separate mechanisms and add → +0.0002–0.0004 over L3 |
+| TEI | L7 + `te_cols` monthly_income only | L7 | Income (z 16) carries most of TE1's gain → +0.0002–0.0003 over L7 (≥ 2/3 of TE1's) |
+| X1TE | X1 (xgb) + `te_cols` income, overtime | X1 | The lookup gain is family-independent → +0.0002–0.0004 over X1 |
+| TEN | L7 + `te_cols` age, commute_minutes (**negative control**) | L7 | No residual-lookup signal on these keys → null, \|Δ\| < 0.0001. A gain here would mean TE helps for a generic reason and weaken the lookup reading |
+
+Queue: TF1, B2, L3TE, TEI, X1TE tonight (Dec 5); TEN Dec 6 slot 1 (its OOF answers the question; the public read is least needed).
