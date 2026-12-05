@@ -10,6 +10,7 @@ Inputs:
   experiments/axes.csv     hand-curated: status and summary per axis
   experiments/techniques.csv  hand-curated catalog; coverage is derived from every run's cfg.json
   reports/eda.json         written by scripts/eda_report.py (optional)
+  reports/lb_latest.json + experiments/lb_history.csv   written by scripts/lb_snapshot.py (optional)
   experiments/preds/<id>/manifest.json   blend legs (written by blend.py archive)
 
 Update ritual (CLAUDE.md): after every batch collection, fill the ledger verdicts, re-run this,
@@ -152,6 +153,13 @@ def build(runs, led, axes, tech, cfgs):
                     "profile": bool(c.get("profile_keys")), "teacher": (c.get("teacher_learner", "lgb") if c.get("teacher") else ""),
                     "cats": c.get("num_as_cat", []), "te": c.get("te_cols", []), "bag": c.get("seed_bag", 1)})
 
+    # public leaderboard, written by scripts/lb_snapshot.py (optional)
+    lb = None
+    lb_f, lb_h = ROOT / "reports" / "lb_latest.json", ROOT / "experiments" / "lb_history.csv"
+    if lb_f.exists():
+        lb = json.loads(lb_f.read_text())
+        lb["history"] = pd.read_csv(lb_h).to_dict("records") if lb_h.exists() else []
+
     eda_f = ROOT / "reports" / "eda.json"
     eda = json.loads(eda_f.read_text()) if eda_f.exists() else None
 
@@ -168,7 +176,8 @@ def build(runs, led, axes, tech, cfgs):
         "subs_used": int(n_subs), "subs_unique": int(len(sub)), "subs_total": DAILY_LIMIT * ((DEADLINE - FIRST_DAY).days + 1), "final": final,
         "champ": champ, "comp": comp, "rows": rows, "axes": ax, "phases": phases,
         "gate1": GATE1, "public_sd": PUBLIC_SD, "seed_floor": SEED_FLOOR,
-        "n_runs": len(runs), "techs": techs, "see": see, "eda": eda,
+        "n_runs": len(runs), "techs": techs, "see": see, "eda": eda, "lb": lb,
+        "daily_limit": DAILY_LIMIT,
     }
 
 
