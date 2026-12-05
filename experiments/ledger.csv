@@ -23,7 +23,7 @@ TF1f2,1,lm,TF1f0,component,DONE,fold part of TF1
 TF1f3,1,lm,TF1f0,component,DONE,fold part of TF1
 TF1f4,1,lm,TF1f0,component,DONE,fold part of TF1
 TF1,1,lm,A0,family,BANKED,0.836653: best single model; Dec 5 slot 1
-T0,1,teacher,A0,probe,RUNNING,PRE-REG (Phase 1 log; moved up from Dec 7): teacher on original rows; Gate 1 vs A0
+T0,1,teacher,A0,probe,BANKED,"0.834817: -0.00024 vs A0, outside PREDICT: the teacher on 5k original rows hurts"
 L3,1,capacity,A0,probe,BANKED,"0.836058: +0.0010 over A0, +0.0002 over L7; in PREDICT. Capacity curve still rising at 3 leaves"
 L7LR,1,capacity,L7,probe,BANKED,"0.835919: +0.00007 over L7, below PREDICT -> null; lr doesn't stack with low capacity"
 GB1,1,capacity,L7,probe,BANKED,0.835912: +0.00006 over L7 -> null at Gate 1; Gate 2 not run yet
@@ -34,7 +34,7 @@ L3TE,1,lookup,L3,probe,BANKED,"0.836385: +0.00033 over L3, in PREDICT: capacity 
 TEI,1,lookup,L7,probe,BANKED,0.836189: +0.00034 over L7 = 94% of TE1 gain; income carries the lookup
 X1TE,1,lookup,X1,probe,BANKED,"0.835499: +0.00036 over X1, in PREDICT: lookup gain is family-independent"
 TEN,1,lookup,L7,control,BANKED,"0.835848: -0.000002 vs L7, null as predicted: TE helps only where the lookup test flags"
-B3,1,blend,B2,blend,RUNNING,PRE-REG Dec 6: stack L3TE+TF1 C 0.01; predict +0.00005-0.0002 over B2
-PK1,1,lookup,L7,probe,RUNNING,PRE-REG Dec 6: L7 + income profile; predict +0.0001-0.0004 over L7
-NC1,1,lookup,L7,probe,RUNNING,PRE-REG Dec 6: L7 + income as native categorical; predict +0.0000-0.0003
-DG1,1,lookup,L7,probe,RUNNING,PRE-REG Dec 6: L7 + income digit features (GReaT token shift); predict +0.0000-0.0002
+B3,1,blend,B2,blend,BANKED,"0.836997: -0.00001 vs B2, null (pred +0.00005-0.0002): L3TE adds nothing over TE1 next to TF1. Dec 7 slot 1"
+PK1,1,lookup,L7,probe,BANKED,"0.836018: +0.00017 over L7, in PREDICT; half of TE1 gain: the key is about label rate, not parent row"
+NC1,1,lookup,L7,probe,BANKED,"0.833139: -0.0027 vs L7, outside PREDICT: 5,446-level unsmoothed categorical overfits"
+DG1,1,lookup,L7,probe,BANKED,"0.835935: +0.00009 vs L7, null-ish (in PREDICT): token-count shift carries ~nothing"

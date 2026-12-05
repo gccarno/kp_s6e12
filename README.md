@@ -325,3 +325,27 @@ Every run is a strict twin. None is adoptable before CP1. Teacher **T0 runs two 
 | DG1 | L7 + `fe_digit_cols` monthly_income | L7 | GReaT token-count shift (z 44; 3-token values 16.5% positive vs 17.9%) → +0.0000–0.0002; a null is likely and fine |
 
 Queue: Dec 6 TEN, B3, PK1, T0, NC1; Dec 7 slot 1 DG1.
+
+**Dec 6 batch, results** (oci-free 11:52–12:25Z; all banked):
+
+| Tag | OOF | Δ vs twin | vs PREDICT |
+|---|---|---|---|
+| PK1 | 0.836018 | +0.00017 vs L7 | ✓ in +0.0001–0.0004 (bottom half) |
+| T0 | 0.834817 | **−0.00024 vs A0** | ✗ below 0 (teacher alone AUC 0.788) |
+| NC1 | 0.833139 | **−0.0027 vs L7** | ✗ far below |
+| DG1 | 0.835935 | +0.00009 vs L7 | ✓ in +0.0000–0.0002 (null-ish) |
+| B3 | 0.836997 | −0.00001 vs B2 | ✗ null (pred. +0.00005–0.0002) |
+
+T0 first crashed on a diagnostic print: `astype(int)` on the "Yes"/"No" labels. It was fixed in bb55af6 (outputs unchanged)
+and re-run.
+
+*Reading (provisional until CP1):*
+- **Encoding vs categorical vs profile.** The income lookup is best read as a *smoothed label rate* (TE +0.00036). Profile means of the other columns
+recover about half of that, so rows sharing an income value are similar but not copies. A native categorical over
+5,446 levels overfits badly (−0.0027): the smoothing is what makes TE work.
+- **Digits.** The GReaT token-count shift carries almost no label signal.
+- **The teacher hurts.** A model of 5,000 original rows is a weaker, differently-calibrated view of the same signal that 700k rows
+already teach, and the 63-leaf trees fit its noise.
+- **Stacking.** Once TE1 is in the stack beside TF1, L3TE's capacity gain doesn't add.
+
+Queue: tonight (Dec 5) TF1 B2 L3TE TEI X1TE · Dec 6 TEN PK1 T0 NC1 DG1 · Dec 7 slot 1 B3. NC1 is a useful mid-range anchor for the fit.
