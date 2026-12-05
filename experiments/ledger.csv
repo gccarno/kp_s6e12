@@ -29,8 +29,8 @@ L7LR,1,capacity,L7,probe,BANKED,"0.835919: +0.00007 over L7, below PREDICT -> nu
 GB1,1,capacity,L7,probe,BANKED,0.835912: +0.00006 over L7 -> null at Gate 1; Gate 2 not run yet
 TE1,1,lookup,L7,probe,BANKED,"0.836210: +0.00036 over L7, in PREDICT: the income/overtime lookup is real"
 B1st,1,blend,TF1,blend,BANKED,"0.836828 nested stack L7+TF1 C 0.01 (L7 0.32, TF1 0.67); first public read of TF1"
-B2,1,blend,B1st,blend,RUNNING,PRE-REG Dec 5: stack TE1+TF1 C 0.01; predict +0.0001-0.0003 over B1st
-L3TE,1,lookup,L3,probe,RUNNING,PRE-REG Dec 5: L3 + TE income/overtime; predict +0.0002-0.0004 over L3
-TEI,1,lookup,L7,probe,RUNNING,PRE-REG Dec 5: L7 + TE income only; predict +0.0002-0.0003 over L7
-X1TE,1,lookup,X1,probe,RUNNING,PRE-REG Dec 5: xgb + TE income/overtime; predict +0.0002-0.0004 over X1
-TEN,1,lookup,L7,control,RUNNING,PRE-REG Dec 5 negative control: TE on age/commute; predict null |d|<0.0001
+B2,1,blend,B1st,blend,BANKED,"0.837006: +0.00018 over B1st, in PREDICT; best OOF (TE1 0.41, TF1 0.58). Dec 5 slot 2"
+L3TE,1,lookup,L3,probe,BANKED,"0.836385: +0.00033 over L3, in PREDICT: capacity and lookup add"
+TEI,1,lookup,L7,probe,BANKED,0.836189: +0.00034 over L7 = 94% of TE1 gain; income carries the lookup
+X1TE,1,lookup,X1,probe,BANKED,"0.835499: +0.00036 over X1, in PREDICT: lookup gain is family-independent"
+TEN,1,lookup,L7,control,BANKED,"0.835848: -0.000002 vs L7, null as predicted: TE helps only where the lookup test flags"

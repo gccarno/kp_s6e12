@@ -294,3 +294,19 @@ L3/L7 tie (§5.1).
 | TEN | L7 + `te_cols` age, commute_minutes (**negative control**) | L7 | No residual-lookup signal on these keys → null, \|Δ\| < 0.0001. A gain here would mean TE helps for a generic reason and weaken the lookup reading |
 
 Queue: TF1, B2, L3TE, TEI, X1TE tonight (Dec 5); TEN Dec 6 slot 1 (its OOF answers the question; the public read is least needed).
+
+**Dec 5 batch, results** (oci-free 01:06–01:32Z; all banked):
+
+| Tag | OOF | Δ vs twin | vs PREDICT |
+|---|---|---|---|
+| B2 | **0.837006** | +0.00018 vs B1st | ✓ in +0.0001–0.0003; best OOF (TE1 0.41 / TF1 0.58) |
+| L3TE | 0.836385 | +0.00033 vs L3 | ✓ in +0.0002–0.0004 |
+| TEI | 0.836189 | +0.00034 vs L7 (94% of TE1's +0.00036) | ✓ direction; just above the +0.0003 top |
+| X1TE | 0.835499 | +0.00036 vs X1 | ✓ in +0.0002–0.0004 |
+| TEN | 0.835848 | −0.000002 vs L7 | ✓ null (negative control) |
+
+*Reading (provisional until CP1):* the lookup is specific to monthly_income (overtime adds little).
+It's the same size in lgb and xgb and adds on top of low capacity. TE on columns the residual test didn't flag
+does nothing, so the gain comes from the lookup and not from TE in general. TE1's lookup information is not
+in TF1: stacking them gains another +0.00018 over B1st.
+Queue: tonight (Dec 5) TF1, B2, L3TE, TEI, X1TE; Dec 6 slot 1 TEN.
