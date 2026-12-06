@@ -365,3 +365,10 @@ Dec 5–11, 12–18, 19–25, 26–31.
 
 Total ≈ 23 of 30 h. Chain: `scripts/vm_dec05_gpu.sh` (TP1 in one slot, TDR → TD1f0..f4 in the other), with the sha keeper.
 Both legs are banked when collected, so their slots depend on when they land.
+
+**GPU chain status (Dec 6 01:40Z):**
+- **TP1** waited in Kaggle's queue for over an hour (the page said only "Queued…"; TD1's later kernels started first, so it wasn't our two-GPU limit). It is now RUNNING.
+- **TD1:** TDR is done. TD1f0 is **0.836417** (TF1f0 0.836789) and TD1f1 **0.836779** (TF1f1 0.837006), ~2.1–2.2 T4-h each. TD1f2 is running.
+- **Chain bug:** its adopt step failed on f0/f1 with a JSONDecodeError (the kernel output wasn't readable yet right after COMPLETE).
+  Manual adopts minutes later worked. `scripts/vm_td1_finish.sh` runs in tmux `fin` (copied to /tmp so the VM's HEAD doesn't move mid-chain).
+  When the chain ends, it adopts any missing parts with retries, merges TD1 and banks TP1 + TD1.
