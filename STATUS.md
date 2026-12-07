@@ -18,10 +18,10 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ
 **Instrument:** seed floor 0.000044 · public paired SD 0.000219 · fit without degraded anchors: σ/slope **0.000242**
 (σ 0.000205 = the public split's own noise) → **gate 0.00025**.
 **GPU week Dec 5–11:** **19:47 / 30 h** (Kaggle meter, 03:35Z), ~10 h left, resets **Sat Dec 12 00:00 UTC**.
-M0 and MTE (MLP, <1 h each) **queued on Kaggle's T4 queue since 01:31Z**.
+M0 0.832705, MTE 0.832759 (MLP): both Gate 2 fail. Queued 7.4 h on Kaggle T4, ran 7 min.
 **Public rank:** 380 / 955 (top 40%), B2 0.83807 · #1 0.83945 · #100 0.83889.
-**Submissions:** tonight (Dec 7) B3 TP1 TD1 CB1 B4 (full) · Dec 8: CBTE G1TE M0 MTE B5 (B5 dropped if it equals B4; then CB0) ·
-Dec 9: CB0 L3TEI.
+**Submissions:** tonight (Dec 7) B3 TP1 TD1 CB1 B4 · Dec 8 CBTE G1TE M0 MTE CB0 · Dec 9 L3TEI (B5 = B4, dropped).
+
 
 **Decision at CP1:** gate **0.00025**, base **L3TEI**, Phase 2 = pair keys, residual lookup on L3TEI, TF1 variants after the GPU reset.
 *Default if unanswered by Dec 7 12:00 UTC: all three as stated; Phase 2 starts.*

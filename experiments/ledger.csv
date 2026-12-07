@@ -52,6 +52,6 @@ L3TEI,2,lookup,L3TE,probe,BANKED,0.836357: -0.00003 vs L3TE (pred |d|<0.0001 hit
 B4,2,blend,B2,blend,BANKED,0.837034: +0.00003 vs B2 (pred +0.0001-0.0003 miss; noise). CB1 adds nothing next to TE1+TF1. Dec 7 slot 5
 CBTE,2,lookup,CB0,probe,BANKED,"0.836052: -0.00007 vs CB1, +0.00029 vs CB0 (pred = CB1 hit). Our TE = CatBoost CTR. Gate 2 fail. Dec 8"
 G1TE,2,lookup,G1,probe,BANKED,0.831408: +0.00035 vs G1 (pred +0.0005-0.0015 miss). Lookup gain is the same ~0.00035 in every family. Gate 2 fail. Dec 8
-M0,2,family,A0,family,RUNNING,PRE-REG Dec 7 (b): MLP raw cols on T4; solo 0.833-0.836
-MTE,2,lookup,M0,probe,RUNNING,PRE-REG Dec 7 (b): MLP + income TE; +0.0002-0.0004
-B5,2,blend,B2,blend,RUNNING,PRE-REG Dec 7 (b): stack TE1 TF1 + Gate-2 passers of the batch; +0-0.0003
+M0,2,family,A0,family,BANKED,"0.832705: below pred 0.833-0.836, -0.0024 vs A0; Gate 2 ADD -0.00050 fail. 7.4 h in the T4 queue, 7 min to run. Dec 8"
+MTE,2,lookup,M0,probe,BANKED,0.832759: +0.00005 vs M0 (pred +0.0002-0.0004 miss): the MLP does not use the income TE. Gate 2 fail. Dec 8
+B5,2,blend,B2,blend,NOSUBMIT,"0.837034: no leg passed Gate 2, so the rule picked CB1: same legs as B4, a duplicate. Not submitted"

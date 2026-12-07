@@ -59,4 +59,4 @@ DAILY_LIMIT = 5
 # Confirmed Dec 5 2026: the settings page read 0:00 / 30 h at 18:45Z after 21 h used Dec 2-3.
 GPU_WEEKLY_HOURS = 30
 GPU_RESET_WEEKDAY = 5          # Monday = 0; the reset is taken as 00:00 UTC that day
-GPU_LEARNERS = ("llm", "tabpfn", "tabicl")
+GPU_LEARNERS = ("llm", "tabpfn", "tabicl", "mlp")

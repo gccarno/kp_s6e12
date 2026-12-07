@@ -430,3 +430,5 @@ M0 and MTE: Kaggle T4 queue, still QUEUED 7 h after launch (Kaggle meter 19:47 /
 - TF1 variants on GPU after the Dec 12 reset (longer training, more orders), since TF1 is the leg that carries the stack.
 - Each probe: strict twin vs L3TEI, Gate 1 at 0.00025, Gate 2 vs {TE1, TF1}.
 *Default if unanswered by Dec 7 12:00 UTC: gate 0.00025, base L3TEI, Phase 2 starts with this plan.*
+- **GPU part (09:05Z):** M0 and MTE waited 7.4 h in Kaggle's T4 queue and then ran in 7 minutes. **M0 MLP 0.832705** (below the predicted 0.833–0.836); **MTE 0.832759**, +0.00005 vs M0, miss: the MLP gets nothing from the income TE. Both fail Gate 2 (ADD −0.00050 / −0.00043). No leg passed, so B5's rule took CB1 and B5 (c901f44d) = B4: removed from the queue and marked NOSUBMIT.
+- **Queue:** Dec 7 B3 TP1 TD1 CB1 B4 · Dec 8 CBTE G1TE M0 MTE CB0 · Dec 9 L3TEI.
