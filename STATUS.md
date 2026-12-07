@@ -1,28 +1,27 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-07 00:55 UTC · Phase 1 (instrument + leak audit) · CP1 write-up due · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-07 08:50 UTC · CHECKPOINT 1 (README 2026-12-07 c) · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ
 
 | | OOF | Public | Note |
 |---|---|---|---|
-| **A0** raw LightGBM (`e8df0116`) | **0.835054** | **0.83657** | baseline |
-| A0s1–A0s5 seeds | 0.834972 – 0.835096 | 0.83662 – 0.83678 | seed floor |
-| **B2** stack TE1+TF1, C 0.01 | **0.837006** | **0.83807** | best OOF and best public |
-| B1st stack L7+TF1, C 0.01 | 0.836828 | 0.83788 | previous best |
-| B3 stack L3TE+TF1 | 0.836997 | tonight | null vs B2 |
-| **TF1** target-first GPT-2 LM (GPU) | 0.836653 | 0.83760 | best single model |
-| TD1 distilgpt2 LM (GPU) | 0.836278 | tonight | Gate 2 null next to TF1 |
-| TP1 TabPFN raw cols (GPU) | 0.834878 | tonight | Gate 2 fail (ADD −0.00021) |
-| L3TE / TE1 / TEI | 0.836385 / 0.836210 / 0.836189 | 0.83760 / 0.83763 / 0.83761 | lookup (income TE) |
-| PK1 / DG1 / TEN | 0.836018 / 0.835935 / 0.835848 | 0.83741 / 0.83727 / 0.83732 | profile half of TE; digits, control null |
-| X1TE xgb / T0 teacher / NC1 | 0.835499 / 0.834817 / 0.833139 | 0.83733 / 0.83638 / 0.83503 | teacher and raw-categorical hurt |
+| **B2** stack TE1+TF1, C 0.01 | 0.837006 | **0.83807** | standing best |
+| B4 stack TE1+TF1+CB1 | **0.837034** | tonight | +0.00003 vs B2: null |
+| **TF1** target-first GPT-2 LM | 0.836653 | 0.83760 | best single; carries the stack |
+| L3TE / **L3TEI** (income TE only) | 0.836385 / 0.836357 | 0.83760 / Dec 9 | tie → L3TEI is the Phase 2 base |
+| CB1 / CBTE / CB0 CatBoost | 0.836119 / 0.836052 / 0.835767 | tonight / Dec 8 / Dec 9 | lookup +0.00035 in CatBoost too |
+| TD1 distilgpt2 / TP1 TabPFN | 0.836278 / 0.834878 | tonight | Gate 2 fail |
+| G1TE GLM + logit TE | 0.831408 | Dec 8 | +0.00035 vs G1 |
+| A0 raw LightGBM | 0.835054 | 0.83657 | baseline |
 
-**Instrument:** seed floor **0.000044** · paired public SD **0.000219** · OOF→LB fit (30 runs): slope 0.967,
-σ/slope **0.000418** (Spearman 0.95).
-**GPU week Dec 5–11:** ~**19.7 / 30 h** used (TP1 8.5 h, TD1 + replica 11.2 h), **~10 h left**, resets **Sat Dec 12 00:00 UTC**.
-Nothing running on GPU now.
-**Public rank:** 358 / 909 (top 39%) with B2 0.83807 · #1 0.83945 · #100 0.83888.
-**Submissions tonight (Dec 7 23:15 UTC):** B3, TP1, TD1 queued, **2 slots still open** (nothing else eligible).
+**Wall:** every new leg since B2 fails Gate 2 next to {TE1, TF1}. New families on the same inputs add nothing.
+**Instrument:** seed floor 0.000044 · public paired SD 0.000219 · fit without degraded anchors: σ/slope **0.000242**
+(σ 0.000205 = the public split's own noise) → **gate 0.00025**.
+**GPU week Dec 5–11:** **19:47 / 30 h** (Kaggle meter, 03:35Z), ~10 h left, resets **Sat Dec 12 00:00 UTC**.
+M0 and MTE (MLP, <1 h each) **queued on Kaggle's T4 queue since 01:31Z**.
+**Public rank:** 380 / 955 (top 40%), B2 0.83807 · #1 0.83945 · #100 0.83889.
+**Submissions:** tonight (Dec 7) B3 TP1 TD1 CB1 B4 (full) · Dec 8: CBTE G1TE M0 MTE B5 (B5 dropped if it equals B4; then CB0) ·
+Dec 9: CB0 L3TEI.
 
-**Decision at CP1:** freeze the gate. *Default by Dec 7 12:00 UTC: gate = max(σ/slope, 4× seed SD) = 0.000418; Phase 2 starts.*
-**Waiting on you:** "go" for CPU runs CB0, CB1, L3TEI, B4 (would fill tonight's 2 open slots); a use for the ~10 GPU hours left.
+**Decision at CP1:** gate **0.00025**, base **L3TEI**, Phase 2 = pair keys, residual lookup on L3TEI, TF1 variants after the GPU reset.
+*Default if unanswered by Dec 7 12:00 UTC: all three as stated; Phase 2 starts.*

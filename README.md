@@ -404,3 +404,29 @@ Gate (CP1 default, Dec 7 12:00 UTC unless changed): **0.000418 OOF** for adoptio
 
 Not done: TabPFN + TE on GPU. It would need ~8.5 h against ~10 h left this week by our estimate (Kaggle's meter runs higher), so a cut-off would waste the whole run.
 **Queue order:** tonight (Dec 7) after B3, TP1, TD1: **CB1, B4**. Dec 8: **CBTE, G1TE, M0, MTE, B5**. Dec 9: CB0, L3TEI.
+
+### 2026-12-07 (c) — CHECKPOINT 1 (instrument + leak audit), with Dec 7 (b) CPU results
+**Dec 7 (b) results** (pre-registered above):
+| Run | OOF | vs twin | Pred | Gate 2 ADD vs {TE1, TF1} |
+|---|---|---|---|---|
+| CB0 | 0.835767 | +0.00071 vs A0 | ±0.0005 (above) | −0.00011 fail |
+| CB1 | 0.836119 | +0.00035 vs CB0 | +0.0002–0.0004 hit | −0.00002 fail |
+| B4 (TE1 TF1 CB1) | 0.837034 | +0.00003 vs B2 | +0.0001–0.0003 miss | — |
+| L3TEI | 0.836357 | −0.00003 vs L3TE | \|Δ\|<0.0001 hit | −0.00006 fail |
+| CBTE | 0.836052 | −0.00007 vs CB1 | = CB1 hit | −0.00003 fail |
+| G1TE | 0.831408 | +0.00035 vs G1 | +0.0005–0.0015 miss | −0.00076 fail |
+M0 and MTE: Kaggle T4 queue, still QUEUED 7 h after launch (Kaggle meter 19:47 / 30 h, so not the quota). B5 waits for them; if no MLP passes Gate 2, B5's rule picks CB1 and B5 = B4, so B5 is then dropped from the queue rather than submitted twice.
+
+**1. The gate.** The fit with every scored run (30) gives σ/slope 0.000418. Without the three deliberately degraded anchors D1–D3 (27 runs, all OOF ≥ 0.831): slope 0.850, residual σ 0.000205 LB, **σ/slope 0.000242**. That residual equals the public split's own paired SD (0.000219): inside the range we actually work in, OOF predicts public as well as the public split can measure. D1–D3 sit 0.03–0.08 below everything else, where the OOF→LB curve is not a straight line, and they inflate σ. **Recommendation and default: gate = max(0.000242, 4× seed SD 0.000176) = 0.00025 OOF**, used for adoption (Gate 1 over the twin). Seed floor 0.000044 stays the noise floor for "null".
+**2. Leak audit:** no row copies or value copies of the original carry labels. Verdict: no leak.
+**3. Lookup:** monthly_income is a key (5,446 values). Smoothed TE gains ~+0.00035 in every family tried (lgb, xgb, CatBoost CTR, GLM); income alone carries it (L3TEI = L3TE). Unsmoothed (lgb native categorical) overfits −0.0027. Profile recovers half. Digits null. **Adopted base for Phase 2: L3TEI** (L3 + income TE; passes the gate over L3 by +0.00030, and is the simpler of the tie).
+**4. LM:** TF1 (target-first GPT-2) is the best single model (0.836653) and the leg the stack leans on (leave-one-out +0.00077). A second backbone (TD1) is redundant with it.
+**5. Teacher:** hurts (−0.00024). Closed.
+**6. The wall, already:** every new leg since B2 fails Gate 2 next to {TE1, TF1} (TD1, TP1, CB0, CB1, CBTE, G1TE, L3TEI). New families on the *same inputs* add nothing. B2 (0.837006 OOF / 0.83807 public) is the standing best.
+
+**Phase 2 plan (Dec 7–12), aimed at new information rather than new families:**
+- Residual lookup (`residual_lookup.py`) on L3TEI: is any key left after income?
+- Pair keys: TE of income × job_level / × job_role (`tep_`): if the generator copied parent rows, combinations may identify them better than income alone.
+- TF1 variants on GPU after the Dec 12 reset (longer training, more orders), since TF1 is the leg that carries the stack.
+- Each probe: strict twin vs L3TEI, Gate 1 at 0.00025, Gate 2 vs {TE1, TF1}.
+*Default if unanswered by Dec 7 12:00 UTC: gate 0.00025, base L3TEI, Phase 2 starts with this plan.*

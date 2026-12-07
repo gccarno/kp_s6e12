@@ -46,12 +46,12 @@ TD1f2,1,lm,,component,DONE,fold part of TD1
 TD1f3,1,lm,,component,DONE,fold part of TD1
 TD1f4,1,lm,,component,DONE,fold part of TD1
 TD1,1,lm,TF1,family,BANKED,"0.836278 solo (in band, -0.00038 vs TF1); Gate 2 fail: ADD -0.000009, stack +TD1 0.837005 = B2. Second LM is redundant with TF1. Dec 7 slot 3"
-CB0,2,family,A0,family,RUNNING,PRE-REG Dec 7 (b): CatBoost defaults; within 0.0005 of A0
-CB1,2,lookup,CB0,probe,RUNNING,PRE-REG Dec 7 (b): income as CatBoost categorical; +0.0002-0.0004
-L3TEI,2,lookup,L3TE,probe,RUNNING,PRE-REG Dec 7 (b): income-only TE on L3; |d|<0.0001
-B4,2,blend,B2,blend,RUNNING,PRE-REG Dec 7 (b): stack TE1 TF1 CB1; +0.0001-0.0003
-CBTE,2,lookup,CB0,probe,RUNNING,PRE-REG Dec 7 (b): our TE on CatBoost; = CB1 +-0.0001
-G1TE,2,lookup,G1,probe,RUNNING,PRE-REG Dec 7 (b): GLM + logit TE of income; +0.0005-0.0015
+CB0,2,family,A0,family,BANKED,"0.835767: +0.00071 vs A0 (pred +-0.0005, a bit above); Gate 2 ADD -0.00011 fail. Dec 9"
+CB1,2,lookup,CB0,probe,BANKED,0.836119: +0.00035 vs CB0 (pred +0.0002-0.0004 hit). CatBoost CTR uses income where lgb native-cat overfit. Gate 2 ADD -0.00002 fail. Dec 7 slot 4
+L3TEI,2,lookup,L3TE,probe,BANKED,0.836357: -0.00003 vs L3TE (pred |d|<0.0001 hit). Tie -> simpler L3TEI is the Phase 2 base. Dec 9
+B4,2,blend,B2,blend,BANKED,0.837034: +0.00003 vs B2 (pred +0.0001-0.0003 miss; noise). CB1 adds nothing next to TE1+TF1. Dec 7 slot 5
+CBTE,2,lookup,CB0,probe,BANKED,"0.836052: -0.00007 vs CB1, +0.00029 vs CB0 (pred = CB1 hit). Our TE = CatBoost CTR. Gate 2 fail. Dec 8"
+G1TE,2,lookup,G1,probe,BANKED,0.831408: +0.00035 vs G1 (pred +0.0005-0.0015 miss). Lookup gain is the same ~0.00035 in every family. Gate 2 fail. Dec 8
 M0,2,family,A0,family,RUNNING,PRE-REG Dec 7 (b): MLP raw cols on T4; solo 0.833-0.836
 MTE,2,lookup,M0,probe,RUNNING,PRE-REG Dec 7 (b): MLP + income TE; +0.0002-0.0004
 B5,2,blend,B2,blend,RUNNING,PRE-REG Dec 7 (b): stack TE1 TF1 + Gate-2 passers of the batch; +0-0.0003

@@ -1,10 +1,23 @@
 {
- "snapshot_utc": "2026-12-07 00:53",
+ "snapshot_utc": "2026-12-07 08:39",
  "week_start": "2026-12-05",
  "next_reset": "2026-12-12",
  "quota_hours": 30,
  "used_hours": 19.71,
- "in_flight": [],
+ "in_flight": [
+  {
+   "kernel": "s6e12-mte",
+   "status": "QUEUED",
+   "started_utc": "2026-12-07 01:31",
+   "hours": 0.0
+  },
+  {
+   "kernel": "s6e12-m0",
+   "status": "QUEUED",
+   "started_utc": "2026-12-07 01:31",
+   "hours": 0.0
+  }
+ ],
  "weeks": [
   {
    "week": "2026-11-28",
@@ -50,6 +63,11 @@
    "snapshot_utc": "2026-12-05 18:45",
    "used_hours": 0.0,
    "source": "kaggle.com/settings (Kaggle GPU 00:00 / 30 hrs)"
+  },
+  {
+   "snapshot_utc": "2026-12-07 03:35",
+   "used_hours": 19.78,
+   "source": "kaggle.com/settings (Kaggle GPU 19:47 / 30 hrs)"
   }
  ]
 }
