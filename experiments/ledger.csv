@@ -38,11 +38,11 @@ B3,1,blend,B2,blend,BANKED,"0.836997: -0.00001 vs B2, null (pred +0.00005-0.0002
 PK1,1,lookup,L7,probe,BANKED,"0.836018: +0.00017 over L7, in PREDICT; half of TE1 gain: the key is about label rate, not parent row"
 NC1,1,lookup,L7,probe,BANKED,"0.833139: -0.0027 vs L7, outside PREDICT: 5,446-level unsmoothed categorical overfits"
 DG1,1,lookup,L7,probe,BANKED,"0.835935: +0.00009 vs L7, null-ish (in PREDICT): token-count shift carries ~nothing"
-TP1,1,family,A0,family,RUNNING,PRE-REG Dec 5 (c): TabPFN raw cols; solo 0.832-0.836; Gate 2 ADD to {TE1 TF1}
-TDR,1,lm,,component,RUNNING,PRE-REG Dec 5 (c): distilgpt2 replica on original rows; seeds TD1
-TD1f0,1,lm,,component,RUNNING,PART of TD1
-TD1f1,1,lm,,component,RUNNING,PART of TD1
-TD1f2,1,lm,,component,RUNNING,PART of TD1
-TD1f3,1,lm,,component,RUNNING,PART of TD1
-TD1f4,1,lm,,component,RUNNING,PART of TD1
-TD1,1,lm,TF1,family,RUNNING,PRE-REG Dec 5 (c): distilgpt2 TF recipe; solo 0.834-0.8365; Gate 2 ADD to {TE1 TF1}
+TP1,1,family,A0,family,BANKED,"0.834878 solo (in pre-reg band); Gate 2 fail: ADD -0.00021, stack +TP1 0.837003 vs B2 0.837006 null. 8.5 GPU-h. Dec 7 slot 2"
+TDR,1,lm,,component,DONE,distilgpt2 replica on the original; seeded TD1
+TD1f0,1,lm,,component,DONE,fold part of TD1
+TD1f1,1,lm,,component,DONE,fold part of TD1
+TD1f2,1,lm,,component,DONE,fold part of TD1
+TD1f3,1,lm,,component,DONE,fold part of TD1
+TD1f4,1,lm,,component,DONE,fold part of TD1
+TD1,1,lm,TF1,family,BANKED,"0.836278 solo (in band, -0.00038 vs TF1); Gate 2 fail: ADD -0.000009, stack +TD1 0.837005 = B2. Second LM is redundant with TF1. Dec 7 slot 3"

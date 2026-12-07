@@ -372,3 +372,13 @@ Both legs are banked when collected, so their slots depend on when they land.
 - **Chain bug:** its adopt step failed on f0/f1 with a JSONDecodeError (the kernel output wasn't readable yet right after COMPLETE).
   Manual adopts minutes later worked. `scripts/vm_td1_finish.sh` runs in tmux `fin` (copied to /tmp so the VM's HEAD doesn't move mid-chain).
   When the chain ends, it adopts any missing parts with retries, merges TD1 and banks TP1 + TD1.
+
+### 2026-12-07 — GPU week results (TP1, TD1); Dec 5–6 public reads; fit at 30 runs
+- **GPU chain** finished Dec 6 08:46Z. The adopt step's transient JSONDecodeError hit f3/f4 too; `vm_td1_finish.sh` collected TD1f2–4, merged **TD1 0.836278** (folds 0.836417 0.836779 0.835606 0.836699 0.835935) and banked TP1 + TD1.
+- **TP1 TabPFN raw cols: 0.834878** (in pre-reg band 0.832–0.836). **Gate 2 vs {TE1, TF1}: fail** (ADD −0.000208, SWAP −0.000523). Stack +TP1 0.837003.
+- **TD1 distilgpt2 LM: 0.836278** (in band; −0.00038 vs TF1). **Gate 2: fail** (ADD −0.000009 ± 0.000020). Stack +TD1 0.837005 = B2 0.837006. Why: a second LM backbone trained on the same text sees the same generator signal TF1 already gives the stack; variety has to come from inputs, not backbones. 5-leg stack (L3TE TE1 TF1 TD1 TP1) 0.837027, +0.00002: noise.
+- **Public:** B2 **0.83807** (new best), TF1 0.83760, L3TE 0.83760, TEI 0.83761, X1TE 0.83733, TEN 0.83732, PK1 0.83741, DG1 0.83727, T0 0.83638, NC1 0.83503. All signs agree with OOF.
+- **Fit, 30 runs:** slope 0.967, σ 0.000405 LB, σ/slope **0.000418** OOF, Spearman 0.948.
+- **GPU used this week ~19.7 / 30 h** (estimate from runtimes); ~10 h left until Sat Dec 12.
+- **Rank** 358 / 909.
+- **Queue Dec 7:** B3, TP1, TD1; 2 slots open.
