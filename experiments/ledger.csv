@@ -46,3 +46,12 @@ TD1f2,1,lm,,component,DONE,fold part of TD1
 TD1f3,1,lm,,component,DONE,fold part of TD1
 TD1f4,1,lm,,component,DONE,fold part of TD1
 TD1,1,lm,TF1,family,BANKED,"0.836278 solo (in band, -0.00038 vs TF1); Gate 2 fail: ADD -0.000009, stack +TD1 0.837005 = B2. Second LM is redundant with TF1. Dec 7 slot 3"
+CB0,2,family,A0,family,RUNNING,PRE-REG Dec 7 (b): CatBoost defaults; within 0.0005 of A0
+CB1,2,lookup,CB0,probe,RUNNING,PRE-REG Dec 7 (b): income as CatBoost categorical; +0.0002-0.0004
+L3TEI,2,lookup,L3TE,probe,RUNNING,PRE-REG Dec 7 (b): income-only TE on L3; |d|<0.0001
+B4,2,blend,B2,blend,RUNNING,PRE-REG Dec 7 (b): stack TE1 TF1 CB1; +0.0001-0.0003
+CBTE,2,lookup,CB0,probe,RUNNING,PRE-REG Dec 7 (b): our TE on CatBoost; = CB1 +-0.0001
+G1TE,2,lookup,G1,probe,RUNNING,PRE-REG Dec 7 (b): GLM + logit TE of income; +0.0005-0.0015
+M0,2,family,A0,family,RUNNING,PRE-REG Dec 7 (b): MLP raw cols on T4; solo 0.833-0.836
+MTE,2,lookup,M0,probe,RUNNING,PRE-REG Dec 7 (b): MLP + income TE; +0.0002-0.0004
+B5,2,blend,B2,blend,RUNNING,PRE-REG Dec 7 (b): stack TE1 TF1 + Gate-2 passers of the batch; +0-0.0003

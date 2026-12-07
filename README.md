@@ -382,3 +382,25 @@ Both legs are banked when collected, so their slots depend on when they land.
 - **GPU used this week ~19.7 / 30 h** (estimate from runtimes); ~10 h left until Sat Dec 12.
 - **Rank** 358 / 909.
 - **Queue Dec 7:** B3, TP1, TD1; 2 slots open.
+
+### 2026-12-07 (b) — Dec 7–9 batch pre-registered (user: "go on the cpu runs", plus 5 more)
+Gate (CP1 default, Dec 7 12:00 UTC unless changed): **0.000418 OOF** for adoption. Gate 2 pool {TE1, TF1}.
+**CPU, approved Dec 6 (oci-free, one tmux script):**
+| Tag | Change | Twin | Prediction |
+|---|---|---|---|
+| CB0 | CatBoost, defaults | A0 | within ±0.0005 of A0; baseline for CB1 |
+| CB1 | CB0 + monthly_income as categorical (CatBoost's ordered CTR) | CB0 | +0.0002–0.0004 over CB0. CatBoost smooths categoricals itself, so NC1's −0.0027 overfit should not recur |
+| L3TEI | L3TE with only income encoded | L3TE | \|Δ\| < 0.0001 (income carried 94% of TE1's gain). A tie makes L3TEI the simpler Phase 2 base |
+| B4 | stack TE1 + TF1 + CB1, C 0.01 (TP1 already failed Gate 2, so CB1 is the third leg) | B2 | +0.0001–0.0003 over B2 |
+
+**New 5 (for Dec 8):**
+| Tag | Change | Twin | Where | Hypothesis → prediction |
+|---|---|---|---|---|
+| CBTE | CB0 + our smoothed TE of income | CB0 | VM | Our TE vs CatBoost's own CTR on the same key → CBTE ≈ CB1 (±0.0001), both above CB0 |
+| G1TE | G1 GLM + TE of income, entered as logit (`glm_logit_te`, a no-op without te_cols, so G1's OOF is the twin's) | G1 | VM | A linear model can't build a 5,446-key lookup from a magnitude; the TE hands it one → +0.0005–0.0015 over G1. Value is as a different family for Gate 2 |
+| M0 | MLP (PLR embeddings) on the raw columns | A0 | Kaggle T4, <1 h | New family. Solo 0.833–0.836; the question is Gate 2 ADD |
+| MTE | M0 + TE of income | M0 | Kaggle T4, <1 h | Lookup gain is family-independent so far (lgb, xgb) → +0.0002–0.0004 over M0 |
+| B5 | stack TE1 + TF1 + every leg of {CB1, CBTE, G1TE, M0, MTE} with Gate-2 ADD > 0 (if none, the best-ADD one), C 0.01 | B2 | VM | The batch's best stack read. +0.0000–0.0003 over B2 |
+
+Not done: TabPFN + TE on GPU. It would need ~8.5 h against ~10 h left this week by our estimate (Kaggle's meter runs higher), so a cut-off would waste the whole run.
+**Queue order:** tonight (Dec 7) after B3, TP1, TD1: **CB1, B4**. Dec 8: **CBTE, G1TE, M0, MTE, B5**. Dec 9: CB0, L3TEI.
