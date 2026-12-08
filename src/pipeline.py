@@ -44,7 +44,7 @@ OUT_DIR = Path(os.environ.get("KOUT", "/kaggle/working" if ON_KAGGLE else
 # ---------------------------------------------------------------------- config
 DEFAULTS = {
     "run_tag": "baseline",
-    "learner": "lgb",                # lgb | xgb | cat | glm | mlp | tabpfn | tabicl | llm
+    "learner": "lgb",                # lgb | xgb | cat | glm | mlp | realmlp | tabpfn | tabicl | llm
     "model_seed": SEED,
     "seed_bag": 1,                   # average this many model seeds inside each fold
     "n_folds": N_FOLDS,
@@ -196,6 +196,22 @@ DEFAULTS = {
                    "plr_freq": 16, "plr_dim": 8, "plr_sigma": 0.1, "patience": 4},
     # Phase 4b TabPFN-3.5 (learners._fit_predict_tabpfn): predict batch rows, the KV-cache
     # build chunk (tfm_lean), and the Hugging Face checkpoint file.
+    # realmlp: the public S6E12 RealMLP-TD recipe (yekenot), verbatim except random_state
+    # (model_seed) and device (auto). pytabkit==1.8.0, pip-installed in the kernel.
+    "realmlp_params": {"verbosity": 0, "val_metric_name": "1-auc_ovr",
+                       "n_ens": 8, "n_epochs": 3, "batch_size": 288,
+                       "use_early_stopping": False,
+                       "lr": 0.073, "wd": 0.038, "sq_mom": 0.988, "lr_sched": "flat_anneal",
+                       "wd_sched": "cos_log_15", "first_layer_lr_factor": 0.25,
+                       "embedding_size": 5, "max_one_hot_cat_size": 16,
+                       "hidden_sizes": [512, 256, 128], "act": "silu",
+                       "p_drop": 0.05, "p_drop_sched": "pow5",
+                       "plr_hidden_1": 16, "plr_hidden_2": 8, "plr_act_name": "gelu",
+                       "plr_lr_factor": 0.1151, "plr_sigma": 0.75,
+                       "ls_eps": 0.01, "ls_eps_sched": "sqrt_cos",
+                       "add_front_scale": False, "bias_init_mode": "neg-uniform-dynamic-2",
+                       "tfms": ["one_hot", "median_center", "robust_scale",
+                                "smooth_clip", "embedding", "l2_normalize"]},
     "tabpfn_params": {"batch": 32768, "chunk": 16384,
                       "ckpt": "tabpfn-v3.5-20260909.safetensors"},
     # Phase 5 TabICL v2 (learners._fit_predict_tabicl): stratified context rows per fold,

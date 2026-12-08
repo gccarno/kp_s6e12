@@ -1,0 +1,11 @@
+experiments/preds/7fd9d5cc: residual chi2/df by key (groups with n>=30)
+  commute_minutes x work_mode        groups    138  chi2/df   1.81  z    6.7
+  commute_minutes x job_level        groups    338  chi2/df   1.26  z    3.4
+  commute_minutes x department       groups    529  chi2/df   1.25  z    4.1
+  overtime_hours_per_week x job_level groups    910  chi2/df   1.05  z    1.0
+  commute_minutes x job_role         groups   1515  chi2/df   1.03  z    0.7
+  monthly_income x num_prior_companies groups   4710  chi2/df   1.01  z    0.6
+  monthly_income x stock_option_level groups   4474  chi2/df   0.98  z   -0.9
+  monthly_income x job_level         groups   4357  chi2/df   0.97  z   -1.3
+  monthly_income x overtime_hours_per_week groups   1114  chi2/df   0.95  z   -1.2
+  monthly_income x performance_rating groups   4048  chi2/df   0.94  z   -2.9

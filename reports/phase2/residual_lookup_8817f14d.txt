@@ -1,0 +1,58 @@
+experiments/preds/8817f14d: residual chi2/df by key (groups with n>=30)
+  commute_minutes                    groups     71  chi2/df   2.14  z    6.8
+  age                                groups     44  chi2/df   1.62  z    2.9
+  education_level                    groups      4  chi2/df   1.42  z    0.6
+  num_prior_companies                groups      8  chi2/df   1.33  z    0.7
+  years_since_promotion              groups     91  chi2/df   1.22  z    1.5
+  work_life_balance_score            groups     79  chi2/df   1.22  z    1.4
+  last_review_score                  groups     52  chi2/df   1.20  z    1.0
+  total_working_years x gender       groups    474  chi2/df   1.15  z    2.3
+  overtime_hours_per_week x work_mode groups    589  chi2/df   1.12  z    2.1
+  monthly_income x education_level   groups   4209  chi2/df   1.10  z    4.8
+  training_hours                     groups     50  chi2/df   1.10  z    0.5
+  monthly_income                     groups   2805  chi2/df   1.10  z    3.7
+  overtime_hours_per_week            groups    221  chi2/df   1.09  z    1.0
+  engagement_score                   groups     83  chi2/df   1.08  z    0.5
+  burnout_score                      groups     86  chi2/df   1.08  z    0.5
+  monthly_income x work_mode         groups   4394  chi2/df   1.08  z    3.7
+  monthly_income x marital_status    groups   4182  chi2/df   1.07  z    3.4
+  total_working_years                groups    237  chi2/df   1.07  z    0.8
+  years_at_company                   groups    164  chi2/df   1.07  z    0.6
+  overtime_hours_per_week x department groups   1342  chi2/df   1.07  z    1.8
+  monthly_income x gender            groups   4024  chi2/df   1.07  z    3.0
+  years_at_company x education_level groups    579  chi2/df   1.07  z    1.1
+  years_at_company x department      groups   1131  chi2/df   1.06  z    1.5
+  overtime_hours_per_week x marital_status groups    568  chi2/df   1.06  z    1.0
+  monthly_income x department        groups   5082  chi2/df   1.05  z    2.6
+  overtime_hours_per_week x education_level groups    705  chi2/df   1.04  z    0.8
+  total_working_years x marital_status groups    590  chi2/df   1.03  z    0.5
+  overtime_hours_per_week x gender   groups    505  chi2/df   1.03  z    0.4
+  years_at_company x job_role        groups   2894  chi2/df   1.03  z    1.0
+  monthly_income x job_role          groups   5452  chi2/df   1.02  z    1.0
+  total_working_years x work_mode    groups    621  chi2/df   1.02  z    0.3
+  total_working_years x education_level groups    733  chi2/df   1.01  z    0.3
+  years_at_company x marital_status  groups    447  chi2/df   1.00  z    0.0
+  salary_hike_pct x job_role         groups   3012  chi2/df   1.00  z   -0.0
+  overtime_hours_per_week x job_role groups   3291  chi2/df   1.00  z   -0.1
+  total_working_years x department   groups   1414  chi2/df   0.99  z   -0.2
+  salary_hike_pct x work_mode        groups    512  chi2/df   0.98  z   -0.3
+  salary_hike_pct x department       groups   1183  chi2/df   0.98  z   -0.4
+  years_at_company x work_mode       groups    462  chi2/df   0.98  z   -0.4
+  total_working_years x job_role     groups   3256  chi2/df   0.97  z   -1.3
+  years_at_company x gender          groups    395  chi2/df   0.96  z   -0.6
+  marital_status                     groups      3  chi2/df   0.95  z   -0.1
+  salary_hike_pct x education_level  groups    619  chi2/df   0.93  z   -1.2
+  business_travel_days_per_year      groups     37  chi2/df   0.92  z   -0.3
+  salary_hike_pct x gender           groups    458  chi2/df   0.92  z   -1.2
+  salary_hike_pct x marital_status   groups    488  chi2/df   0.90  z   -1.5
+  department                         groups      8  chi2/df   0.89  z   -0.2
+  salary_hike_pct                    groups    192  chi2/df   0.89  z   -1.1
+  manager_support_score              groups     88  chi2/df   0.84  z   -1.1
+  perceived_ai_job_risk              groups     91  chi2/df   0.81  z   -1.3
+  gender                             groups      4  chi2/df   0.71  z   -0.4
+  performance_rating                 groups      4  chi2/df   0.63  z   -0.5
+  job_role                           groups     25  chi2/df   0.56  z   -1.6
+  uses_ai_tools_at_work              groups      2  chi2/df   0.53  z   -0.5
+  job_level                          groups      5  chi2/df   0.48  z   -0.8
+  stock_option_level                 groups      4  chi2/df   0.48  z   -0.7
+  work_mode                          groups      3  chi2/df   0.11  z   -1.1

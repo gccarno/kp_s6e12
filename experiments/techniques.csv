@@ -1,2 +1,3 @@
 technique,family,match,planned,columns,what_it_does,note
 Raw columns,baseline,,A0,all 27,"Each column given to the model as-is: 20 numerics and 1 flag as magnitudes, 6 categoricals as native categories.",A0 = 0.835054 OOF. Every probe descends from this.
+RealMLP-TD,family,learner=realmlp,RM0 RM1,all 27,"pytabkit's RealMLP: robust-scaled, smooth-clipped numerics through PLR embeddings, an ensemble of 8 MLPs trained jointly, best epoch picked on the validation fold.","Public recipe (yekenot). realmlp_params in DEFAULTS."

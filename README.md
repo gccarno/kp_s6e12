@@ -52,8 +52,8 @@ Every OOF file is aligned to this split. `compare_oof.py` refuses to compare fil
 |---|---|---|
 | Seed-noise floor | **OOF SD 0.000044** over 6 A0 seeds (range 0.000124, mean 0.835039). S6E11: 0.000133 | `vm_dec01_p0.sh` |
 | Paired dAUC SD (A0 vs A0s1) | **public 0.000219**, private 0.000112, full OOF 0.000061 (S6E11 public 0.000787) | `split_resolution.py` |
-| OOF→public fit | TBD (~20 pairs) | `oof_lb_fit.py` |
-| **SHIPPING GATE** | TBD, frozen at Checkpoint 1 (Dec 6). Default rule: max(σ/slope, 4× seed SD). | |
+| OOF→public fit | 27 runs (D1–D3 excluded): slope 0.850, residual σ 0.000205 LB, **σ/slope 0.000242**. All 30: σ/slope 0.000418 | `oof_lb_fit.py`, CP1 Dec 7 |
+| **SHIPPING GATE** | **0.00025 OOF** = max(σ/slope 0.000242, 4× seed SD 0.000176), frozen at Checkpoint 1 (Dec 7). Gate 1 = OOF over the strict twin; Gate 2 = ADD > 2 SD and SWAP > 0 | CP1 |
 
 ## 5. Standing decisions (2026-12-01)
 
@@ -226,7 +226,8 @@ That is the case for the target-first LM.
   **Axis closed:** the original is a teacher's training set, not a lookup.
 - **Residual lookup on A0:** a modest lookup in **monthly_income** (2,805 groups, chi²/df 1.43, z 16; its crosses
   with the categoricals z 12–13), and weaker in **overtime_hours_per_week** (chi²/df 1.48, z 5). Nothing else
-  clears z 3.5. Far weaker than S6E11's age key (chi²/df 6.5). *Phase 2 candidates:* per-value TE/profiles of
+  clears z 3.5 *(correction, Dec 7: wrong — commute_minutes z 11.5, work_life_balance z 5.7, training_hours
+  z 4.2 also clear it; see Phase 2 step 1a)*. Far weaker than S6E11's age key (chi²/df 6.5). *Phase 2 candidates:* per-value TE/profiles of
   monthly_income and overtime. Expect +0.0001–0.0005, not S6E11-sized.
 
 **Calibration batch, results (2026-12-02, oci-free, all banked):** OOF G1 0.831056 · D2 0.756372 · D1 0.804969 ·
@@ -432,3 +433,55 @@ M0 and MTE: Kaggle T4 queue, still QUEUED 7 h after launch (Kaggle meter 19:47 /
 *Default if unanswered by Dec 7 12:00 UTC: gate 0.00025, base L3TEI, Phase 2 starts with this plan.*
 - **GPU part (09:05Z):** M0 and MTE waited 7.4 h in Kaggle's T4 queue and then ran in 7 minutes. **M0 MLP 0.832705** (below the predicted 0.833–0.836); **MTE 0.832759**, +0.00005 vs M0, miss: the MLP gets nothing from the income TE. Both fail Gate 2 (ADD −0.00050 / −0.00043). No leg passed, so B5's rule took CB1 and B5 (c901f44d) = B4: removed from the queue and marked NOSUBMIT.
 - **Queue:** Dec 7 B3 TP1 TD1 CB1 B4 · Dec 8 CBTE G1TE M0 MTE CB0 · Dec 9 L3TEI.
+
+### Phase 2: lookup hunt + representation (started 2026-12-07, user approved the plan; README 2026-12-07 d)
+Plan: `C:\Users\gccar\.claude\plans\review-current-progress-review-curious-ripple-of-d94183a2-98fe-4c22-aa9e-9b353f27dbfd.md`.
+Base **L3TEI**, gate **0.00025**, Gate 2 pool {TE1, TF1}. CP2 Dec 12 (default by Dec 13 12:00 UTC).
+Housekeeping: README §4 filled with the frozen numbers; `dashboard.py` GATE1 = 0.00025; the Phase 1 residual line corrected;
+Kaggle-touching scripts run under `uv run` (bare `python` has no `kaggle` module).
+
+**Step 1a: residual lookup on L3TEI and B2** (`reports/phase2/residual_*.txt`):
+- **Income is used up.** On L3TEI, monthly_income and every income pair (× each categorical, × job_level,
+  × stock_option_level, × num_prior_companies, × performance_rating, × overtime) sit at noise, z ≤ 0.6.
+  *Pair-key TE is therefore predicted null and is not run* (`te_combo_cols` was written, smoke-tested and reverted
+  unused). On B2, income keeps z 3.7 and its pairs z 3–5: the C 0.01 stack doesn't pass all of TE1's lookup
+  through. That's a stack question, not a feature one.
+- **commute_minutes is a real lookup worth nothing.** z 7.8 on L3TEI (value 10: rate 0.053 vs predicted 0.088,
+  z −7.1; 39 and 60 off too), commute × work_mode z 6.7. But TEN (TE of age + commute on L7) **removes it
+  entirely** (z 8.1 → 0.1) and moved OOF by −0.000002. *Lesson:* the residual z measures how *detectable* a
+  value effect is, not what it's *worth* in AUC. Value 10 is 0.4% of rows. A flagged key needs a size
+  estimate before a probe.
+- **Lookup axis: exhausted at the representation level.** Nothing left over z 3.5 on L3TEI except commute.
+
+**Step 1b: public notebooks, read for ideas only** (no artifacts enter a final before Phase 4):
+- The top public scores (0.83897) are **nested stacks of 240–270 public OOF banks**. Public nested OOF is ~0.83773
+  (lucifer19), against our B2 0.83701. **The gap to #100 is pool breadth, not a missing feature.** It is
+  Phase 4 (Final B) material.
+- Single models, on the same split as ours (StratifiedKFold 5, seed 42), from evgendvorkin: RealMLP 0.836801,
+  XGBoost (depth 2, 126 features incl. 22 "fingerprint" features) 0.836777, CatBoost 0.836690,
+  LightGBM 0.836606. Our best tree is L3TEI at 0.836357.
+- "The staircase" (goodpjw2008, lucifer19): the 1-decimal scores' label rate is flat within each whole number and
+  jumps at the boundaries (burnout 4.9 → 5.0: 0.237 → 0.333). It's a GReaT trace (the integer token comes
+  first). Our residual test says the trees already have it (burnout chi²/df ≈ 1.1). No probe.
+- **Diagnostic (not a member):** the public RealMLP OOF (yekenot/ps-s6-e12-realmlp-pytabkit, pytabkit
+  RealMLP-TD, sklearn TargetEncoder on *every* column plus floor-value categoricals) added to the {TE1, TF1}
+  nested stack at C 0.01: **ADD +0.000176 ± 0.000024 (7 SD)**, rank corr 0.995 with each leg. **The first leg
+  to pass Gate 2 since B2.** Our MLP (M0) failed at 0.8327. *Mechanism:* RealMLP's input pipeline (robust
+  scale, smooth clip, PLR embeddings) and an all-column TE representation give a smooth model a lookup view
+  of every column. It's a different view from trees on raw values and from the LM on text.
+
+**Pre-registered batch Phase 2 (a)** (before running):
+
+| Tag | Change | Twin | Where | Hypothesis → PREDICT | Gate |
+|---|---|---|---|---|---|
+| RM1 | `learner: realmlp` (public recipe as `realmlp_params`) + `te_cols` = all 27 raw columns | RM0 | Kaggle T4 | The all-column TE view is what the public RealMLP adds → solo 0.8360–0.8370; +0.0003–0.0010 over RM0 | Gate 2 ADD to {TE1, TF1} > 2 SD (diagnostic said +0.00018) |
+| RM0 | `learner: realmlp` on the raw columns | M0 | Kaggle T4 | RealMLP's input pipeline beats our MLP's → 0.834–0.836 (M0 0.832705) | Gate 1 vs M0; Gate 2 |
+| TF4f0 | TF1f0 with `llm_params.epochs` 4 (and `save_weights`, which doesn't change outputs) | TF1f0 | Kaggle T4 | TF1 stopped before converging → fold-0 AUC ≥ TF1f0 0.836789 + 0.0003 | Pass → folds 1–4 in GPU week Dec 12–18 (~21 h) |
+| L3OX | L3TEI + `use_origin_extra` (5,000 original rows in every training fold) | L3TEI | oci-free | Never tested; the source rows are clean labels → +0.0000–0.0002 (null likely) | Gate 1 |
+| L3T0 | L3TEI + `teacher` | L3TEI | oci-free | T0 hurt on 63 leaves; 3-leaf trees use the logit additively → null to +0.0002. Closes the teacher axis either way | Gate 1 |
+| B6 | nested stack TE1 + TF1 + every Phase 2 (a) leg with Gate-2 ADD > 2 SD, C 0.01 | B2 | oci-free | +0.0001–0.0002 over B2 if RM1 passes | — |
+
+GPU: ~9.9 h left this week (meter 19:47 at 03:35Z + M0/MTE). RM1 and TF4f0 launch together, RM0 after RM1.
+Projected ~1 h each for RM0/RM1 (unmeasured; the first fold's time is the check) and ~5.5 h for TF4f0 (TF1f0 took 4.1 h).
+`realmlp` pip-installs `pytabkit==1.8.0` in the kernel behind the pinned-stack guard. It wasn't smoke-tested on the
+laptop (an ad hoc package install there is against the `uv add` rule), so RM1's fold 0 is the smoke test.

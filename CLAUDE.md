@@ -44,6 +44,7 @@ python scripts/collect_run.py --cfg '{...}' --description "..." --notes "..." [-
 #   run collect_run as a harness background task (never shell &); up to ~5 at once
 #   tabpfn/tabicl also need --projected-hours (full-context projection; refused above 11 h)
 
+# Kaggle-touching scripts need the project env: `uv run python ...` (bare python has no kaggle module)
 python scripts/submit_run.py <run_tag|run_id>   # submit an archived run later
 python scripts/submit_run.py --today            # slots used since 00:00 UTC
 python scripts/submit_run.py --fill-missing     # backfill pending public scores

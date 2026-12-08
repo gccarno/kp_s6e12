@@ -128,6 +128,9 @@ def fit_predict(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
     if name == "mlp":
         return _fit_predict_mlp(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat)
 
+    if name == "realmlp":
+        return _fit_predict_realmlp(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat)
+
     if name == "tabpfn":
         return _fit_predict_tabpfn(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat)
 
@@ -139,6 +142,38 @@ def fit_predict(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
         return fit_predict_llm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat)
 
     raise ValueError(f"unknown learner {name!r}")
+
+
+def _fit_predict_realmlp(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
+    """pytabkit's RealMLP-TD (Holzmueller et al. 2024) with the public S6E12 recipe
+    (yekenot/ps-s6-e12-realmlp-pytabkit): robust scale + smooth clip + PLR embeddings for
+    numerics, one-hot/embeddings for categoricals, an ensemble of n_ens MLPs trained jointly.
+
+    Phase 2 (README 2026-12-07 d): that notebook's OOF passed Gate 2 next to {TE1, TF1}
+    (ADD +0.000176, 7 SD), the first leg to do so since B2, where our own MLP (M0) failed.
+    The validation fold picks the best epoch (use_best_epoch, val_metric 1-AUC): the same
+    use of the validation fold as GBDT early stopping. pip-installed by the kernel cell
+    behind the pinned-stack guard (make_probe_kernel.PIP)."""
+    import torch
+    from pytabkit import RealMLP_TD_Classifier
+    p = dict(cfg["realmlp_params"])
+    p.setdefault("device", "cuda" if torch.cuda.is_available() else "cpu")
+    cats = [c for c in feats_cat if c in Xtr.columns]
+
+    def frame(X):
+        # Native categoricals stay pandas 'category' (pytabkit one-hots <= max_one_hot_cat_size
+        # levels and embeds the rest); everything else goes in as float32.
+        D = X.copy()
+        for c in D.columns:
+            if c not in cats:
+                D[c] = D[c].astype("float32")
+        return D
+
+    m = RealMLP_TD_Classifier(random_state=cfg["model_seed"], **p)
+    m.fit(frame(Xtr), np.asarray(ytr), frame(Xva), np.asarray(yva))
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    return m.predict_proba(frame(Xva))[:, 1], m.predict_proba(frame(Xte))[:, 1], 0
 
 
 def _fit_predict_tabpfn(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):

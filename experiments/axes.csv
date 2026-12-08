@@ -3,10 +3,12 @@ baseline,open,,Raw LightGBM reference (A0) that every probe descends from.
 parity,closed,A0k A0v,Laptop = Kaggle kernel = oci-free: OOF and test probabilities equal to 2.2e-16.
 calibration,open,,"Seed floor, paired public SD and OOF->LB fit: the instrument (README section 4)."
 leak,closed,,No row copies of the original; original-label AUC on value hits ~0.50; nudging A0 toward it lowers OOF (Dec 2).
-lookup,open,,"monthly_income is a key. TE gain ~+0.00035 in every family: lgb +0.00036, xgb +0.00036, CatBoost CTR +0.00035 (CB1) / our TE +0.00029 (CBTE), GLM +0.00035. Income alone = income+overtime (L3TEI tie). Profile +0.00017, lgb native categorical -0.0027, digits null."
+lookup,open,,"Phase 2 1a: on L3TEI, income and all income pairs at noise (z<=0.6); commute z 7.8 but TEN removes it for 0 AUC. Exhausted at the representation level. monthly_income is a key. TE gain ~+0.00035 in every family: lgb +0.00036, xgb +0.00036, CatBoost CTR +0.00035 (CB1) / our TE +0.00029 (CBTE), GLM +0.00035. Income alone = income+overtime (L3TEI tie). Profile +0.00017, lgb native categorical -0.0027, digits null."
 lm,open,,TF1 (GPT-2) carries B2; TD1 (distilgpt2) solo 0.836278 but Gate 2 null next to TF1. A second LM backbone adds nothing; next LM only with new inputs.
 teacher,open,,T0 (A0 + teacher logit): -0.00024 vs A0; teacher alone AUC 0.788. Hurts at default capacity; a shallow-tree retest is the only open variant.
 capacity,open,,"num_leaves curve: L3 +0.0010, L7 +0.0008 over A0 (63), L255 -0.0009; lr/GLM-offset add nothing on L7."
 blend,open,,"Stacks, C 0.01: B2 (TE1+TF1) 0.837006, public 0.83807 (best). B3 (L3TE) null, B4 (+CB1) 0.837034 null. Every new leg (TD1, TP1, CB0/1, CBTE, G1TE, L3TEI) fails Gate 2 vs {TE1, TF1}: the stack is saturated with what these inputs carry."
 tfm,open,,"TP1 TabPFN 3.5 raw cols: solo 0.834878, Gate 2 fail (ADD -0.00021). 8.5 GPU-h for a null; TabPFN on TE/profile inputs is the only open variant."
 catboost,open,,"CB0 0.835767 (+0.0007 vs A0, the best untuned single tree model); CB1/CBTE carry the lookup. Gate 2 null next to TE1+TF1."
+realmlp,open,,"RealMLP-TD (pytabkit). Public OOF (all-column TE) passes Gate 2 vs {TE1, TF1}: ADD +0.000176, 7 SD. RM0/RM1 in our harness."
+origin_extra,open,,"Original rows appended to training folds (L3OX). Never tested before Phase 2."
