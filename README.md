@@ -470,6 +470,14 @@ Kaggle-touching scripts run under `uv run` (bare `python` has no `kaggle` module
   scale, smooth clip, PLR embeddings) and an all-column TE representation give a smooth model a lookup view
   of every column. It's a different view from trees on raw values and from the LM on text.
 
+**Step 1c: the wall as a number** (`blend.py disagree --ref B2 --all`, `reports/phase2/disagree_B2.txt`):
+Spearman(solo AUC, disagreement with B2) = **−0.971** over 39 of our legs (S6E7: −0.84). Every leg we own sits on
+one strength-for-diversity curve. The public RealMLP sits **off** it: solo 0.836801 (above TF1) with disagreement
+0.0033 (TF1 0.0012, L3TEI 0.0027). That's the useful quadrant, which is why it passes Gate 2.
+
+**Public, Dec 7 slots** (scheduler 23:15Z): B3 0.83802 · TP1 0.83605 · TD1 0.83751 · CB1 0.83747 · B4 0.83807 (= B2).
+All signs agree with OOF; B4's +0.00003 OOF over B2 reads as a public tie, as expected. Rank 423 / 1065.
+
 **Pre-registered batch Phase 2 (a)** (before running):
 
 | Tag | Change | Twin | Where | Hypothesis → PREDICT | Gate |
@@ -485,3 +493,4 @@ GPU: ~9.9 h left this week (meter 19:47 at 03:35Z + M0/MTE). RM1 and TF4f0 launc
 Projected ~1 h each for RM0/RM1 (unmeasured; the first fold's time is the check) and ~5.5 h for TF4f0 (TF1f0 took 4.1 h).
 `realmlp` pip-installs `pytabkit==1.8.0` in the kernel behind the pinned-stack guard. It wasn't smoke-tested on the
 laptop (an ad hoc package install there is against the `uv add` rule), so RM1's fold 0 is the smoke test.
+**Launched Dec 8 03:20Z** (`aded566`, oci-free tmux `gpu2` and `cpu2`): RM1 and TF4f0 running on Kaggle T4; L3OX running on the VM.

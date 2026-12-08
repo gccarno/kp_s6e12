@@ -1,0 +1,54 @@
+  skip 5660483a: 5660483a: fold assignment differs from B2 -- not blendable
+  skip f881e1e6: f881e1e6: fold assignment differs from B2 -- not blendable
+  skip 84b1b139: 84b1b139: fold assignment differs from B2 -- not blendable
+  skip 5e52f519: 5e52f519: fold assignment differs from B2 -- not blendable
+  skip fb462cde: fb462cde: fold assignment differs from B2 -- not blendable
+  skip 30447b32: 30447b32: fold assignment differs from B2 -- not blendable
+  skip f5993acc: f5993acc: fold assignment differs from B2 -- not blendable
+  skip c7d77be8: c7d77be8: fold assignment differs from B2 -- not blendable
+  skip 2adec89f: 2adec89f: fold assignment differs from B2 -- not blendable
+  skip bab2a0a7: bab2a0a7: fold assignment differs from B2 -- not blendable
+  skip 8284eafa: 8284eafa: fold assignment differs from B2 -- not blendable
+  skip 96611a1f: 96611a1f: fold assignment differs from B2 -- not blendable
+  leg     solo  disagree
+  TF1 0.836653  0.001168
+ L3TE 0.836385  0.002640
+L3TEI 0.836357  0.002669
+  TD1 0.836278  0.002796
+  TE1 0.836210  0.002523
+  TEI 0.836189  0.003119
+  CB1 0.836119  0.004030
+   L3 0.836058  0.002768
+ CBTE 0.836052  0.004361
+  PK1 0.836018  0.003597
+  DG1 0.835935  0.003208
+ L7LR 0.835919  0.002776
+  GB1 0.835912  0.003996
+   L7 0.835850  0.003321
+  TEN 0.835848  0.003269
+  CB0 0.835767  0.004417
+ X1TE 0.835499  0.005422
+ LR02 0.835412  0.004764
+MC500 0.835228  0.005398
+   X1 0.835139  0.005624
+ A0s1 0.835096  0.006047
+ A0s2 0.835068  0.006045
+   A0 0.835054  0.005844
+  A0k 0.835054  0.005844
+  A0v 0.835054  0.005844
+ A0s5 0.835033  0.006030
+ A0s3 0.835008  0.005944
+ A0s4 0.834972  0.006238
+  TP1 0.834878  0.007791
+   T0 0.834817  0.007084
+ L255 0.834119  0.009533
+   D3 0.833679  0.009741
+  NC1 0.833139  0.012408
+  MTE 0.832759  0.018272
+   M0 0.832705  0.015672
+ G1TE 0.831408  0.017447
+   G1 0.831056  0.017522
+   D1 0.804969  0.114788
+   D2 0.756372  0.268069
+
+Spearman(solo, disagreement) = -0.971 (p=1.7e-24, n=39)
