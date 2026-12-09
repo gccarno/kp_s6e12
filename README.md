@@ -612,3 +612,21 @@ B7 = B6's legs + the best passing leg.
 | GTA | te_cols = all 27 raw (GLM on per-value logits) | G1TE | 0.834–0.836: weak but different, so Gate 2 is the test |
 
 Ops note: the CPU chain sleeps 3 min before its `vm_sync`. In batch (b), the two chains' simultaneous `git pull`s collided and the CPU chain exited ("Cannot fast-forward to multiple branches"); it was relaunched by hand.
+
+### 2026-12-09 (e) — Phase 2 (c) results: the RealMLP recipe is saturated; all-column TE doesn't help trees
+
+Ran 03:07–03:40Z. Gate 2 vs {TE1, TF1, RM5}:
+
+| Tag | OOF | vs twin | ADD ± sd | Verdict |
+|---|---|---|---|---|
+| RM7 (RM5 + n_ens 16) | 0.836838 | +0.000027 | +0.000009 ± 0.000010 | null |
+| RM5e4 (4 epochs) | 0.836704 | −0.000107 | +0.000035 ± 0.000013 | marginal pass → B7 |
+| RM5s1 (seed 1) | 0.836782 | −0.000029 | −0.000001 | seed pair |
+| L3TA (trees, TE of all 27) | 0.836369 | +0.000012 vs L3TEI | −0.000057 | null |
+| L3TP (trees, public TE list) | 0.836278 | +0.000088 vs L3FL | −0.000064 | null |
+| GTA (GLM, TE logits of all 27) | 0.834825 | +0.0034 vs G1TE | −0.000228 | Gate 1 only |
+
+- **RealMLP seed SD ≈ 0.00002** (pairs 0.000001, 0.000029). So RM5's +0.000081 and RM6's +0.000098 were ~4–5 seed SD: real, just below the shipping gate. More ensembling or epochs on top of RM5 adds nothing. The recipe is saturated.
+- **B7** (B6 + RM5e4) 0.837223 = +0.00004 over B6: a tie, so B6 stays.
+- **Pool pruning:** in {TE1, TF1, RM5}, TE1's rank-mean leave-one-out is −0.000001. In the nested stack, **B8 = TF1 + RM5 is 0.837148, 0.000035 below B6**. TE1 still earns a little at the stack level. B6 vs B8 is a near-tie, left to CP2/CP3 (Final A's pool rule).
+- **All-column TE is a RealMLP thing, not a tree thing:** trees +0.000012, GLM a big Gate-1 gain but no Gate-2 value. Same lesson as L3FL: the value of a view depends on the learner.

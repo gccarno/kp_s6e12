@@ -71,9 +71,11 @@ L3RI,2,fingerprint,L3TEI,probe,NULL,0.836334: -0.000023 vs L3TEI. Gate 2 fail
 L3CD,2,fingerprint,L3TEI,probe,NULL,0.836361: +0.000004 vs L3TEI (as predicted). Gate 2 fail
 L3FL,2,fingerprint,L3TEI,probe,FAIL,0.836190: -0.000167 vs L3TEI. Floor categoricals hurt trees (they already have the staircase) while helping RealMLP +0.000264
 B6,2,blend,B2,blend,GATE2 STACK,"0.837183: nested L2 logit stack TE1 + TF1 + RM5, C 0.01. +0.000177 over B2 (8 SD paired) but below the 0.00025 shipping gate: public cannot confirm it"
-RM7,2,realmlp,RM5,probe,RUNNING,RM5 with n_ens 16. PREDICT +0.00005-0.0001
-RM5e4,2,realmlp,RM5,probe,RUNNING,RM5 with n_epochs 4. PREDICT null to +0.0001
-RM5s1,2,realmlp,RM5,seed,RUNNING,RM5 at seed 1: second RM seed pair + bag member
-L3TA,2,lookup,L3TEI,probe,RUNNING,L3TEI with TE of all 27 columns. PREDICT -0.0001 to +0.0002
-L3TP,2,lookup,L3FL,probe,RUNNING,L3FL with the public te_cols (floor cats TE-d). PREDICT +0.0001-0.0003 over L3FL
-GTA,2,glm,G1TE,family,RUNNING,GLM on per-value logits of all 27 columns. PREDICT 0.834-0.836; Gate 2 is the test
+RM7,2,realmlp,RM5,probe,NULL,"0.836838: +0.000027 vs RM5 (n_ens 16 adds nothing on top of the int flags). Gate 2 ADD +0.000009 vs {TE1, TF1, RM5}: fail"
+RM5e4,2,realmlp,RM5,probe,GATE2 PASS (marginal),0.836704: -0.000107 vs RM5 (4 epochs overfits). ADD +0.000035 +/- 0.000013 (2.7 SD): B7
+RM5s1,2,realmlp,RM5,seed,SEED,"0.836782 vs RM5 0.836811 (-0.000029). Two RM seed pairs: 0.000001, 0.000029 -> RM seed SD ~0.00002"
+L3TA,2,lookup,L3TEI,probe,NULL,0.836369: +0.000012 vs L3TEI. All-column TE adds nothing to trees. Gate 2 fail
+L3TP,2,lookup,L3FL,probe,NULL,"0.836278: +0.000088 vs L3FL, still below L3TEI. Gate 2 fail"
+GTA,2,glm,G1TE,family,GATE1 PASS / GATE2 FAIL,0.834825: +0.0034 over G1TE (GLM on 27 per-value logits). Gate 2 ADD -0.000228: fail
+B7,2,blend,B6,blend,TIE,"0.837223: B6 legs + RM5e4. +0.00004 over B6, a tie: B6 stays (ties go to the simpler)"
+B8,2,blend,B6,blend,NEAR-TIE,0.837148: TF1 + RM5 only (B6 minus TE1). -0.000035 vs B6. B6 vs B8 is a CP2/CP3 pool question
