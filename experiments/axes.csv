@@ -10,6 +10,6 @@ capacity,open,,"num_leaves curve: L3 +0.0010, L7 +0.0008 over A0 (63), L255 -0.0
 blend,open,,"Stacks, C 0.01: B2 (TE1+TF1) 0.837006, public 0.83807 (best). B3 (L3TE) null, B4 (+CB1) 0.837034 null. Every new leg (TD1, TP1, CB0/1, CBTE, G1TE, L3TEI) fails Gate 2 vs {TE1, TF1}: the stack is saturated with what these inputs carry."
 tfm,open,,"TP1 TabPFN 3.5 raw cols: solo 0.834878, Gate 2 fail (ADD -0.00021). 8.5 GPU-h for a null; TabPFN on TE/profile inputs is the only open variant."
 catboost,open,,"CB0 0.835767 (+0.0007 vs A0, the best untuned single tree model); CB1/CBTE carry the lookup. Gate 2 null next to TE1+TF1."
-realmlp,open,,"RM1 (all-col TE) 0.836417, +0.00115 over RM0, but Gate 2 ADD +0.000017 (fail). Public RealMLP 0.836801, same ranks (corr 0.998), passes. Open question: what makes the public one 0.0004 stronger"
+realmlp,open,,RM ladder: RM1 0.836417 -> RM2 (+floor categoricals) 0.836681 (Gate 1) -> RM3 (public TE list) 0.836730 -> RM5 (+int flags) 0.836811 / RM6 (n_ens 16) 0.836828. RM2-RM6 pass Gate 2 (ADD up to +0.000165). B6 = TE1+TF1+RM5 0.837183. Seed noise one pair: 0.000001.
 origin_extra,closed,,"L3OX +0.000038 (null); Gate 2 ADD -0.000042. 5,000 rows add nothing next to 700k."
-fingerprint,open,,"GReaT generator traces as features (Phase 2 b): whole-number flags (n_int z 6.7 on L3TEI), score gaps, relative income, career diffs, floor categoricals."
+fingerprint,open,,"On trees (L3TEI twins) all null or worse: int flags +0.000013, score gaps -0.000115, rel income -0.000023, career diffs +0.000004, floor cats -0.000167. On RealMLP int flags +0.000081 (below gate). Detectable (z 6.7) but not worth on trees."

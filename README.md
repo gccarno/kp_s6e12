@@ -565,3 +565,50 @@ Then Gate 2 vs {TE1, TF1} for every RM leg. **B6** = TE1 + TF1 + the single RM l
 | L3FL | `fe_floor_cat_cols` = 11 one-decimal columns | null (trees have the staircase) |
 
 Gate 1: OOF ≥ L3TEI + 0.00025. Then Gate 2 vs {TE1, TF1}. Gate-1 passers get combined in a follow-up (a combination isn't a strict twin, so it's pre-registered separately).
+
+### 2026-12-09 (c) — Phase 2 (b) results: RealMLP ladder passes Gate 2; B6 0.837183; fingerprints null on trees
+
+Both chains ran 01:42–03:01Z. L3TEI bit-check after the new code: OOF and test max diff 0.0.
+
+**GPU, RealMLP ladder** (Gate 2 vs {TE1, TF1}, C 0.01):
+
+| Tag | OOF | Step vs twin | ADD ± sd | Gate 2 |
+|---|---|---|---|---|
+| RM1s (seed 1) | 0.836418 | +0.000001 vs RM1 | +0.000017 ± 0.000019 | fail |
+| RM2 (+floor categoricals) | 0.836681 | **+0.000264** vs RM1 (Gate 1) | +0.000127 ± 0.000020 | pass |
+| RM3 (public te_cols) | 0.836730 | +0.000049 vs RM2 | +0.000137 ± 0.000019 | pass |
+| RM5 (+int flags) | 0.836811 | +0.000081 vs RM3 | **+0.000165 ± 0.000020** | pass |
+| RM6 (n_ens 16) | 0.836828 | +0.000098 vs RM3 | +0.000164 ± 0.000019 | pass |
+
+**B6 = TE1 + TF1 + RM5 (nested L2 logit, C 0.01): OOF 0.837183, +0.000177 over B2.** That's 8 paired SD in OOF, but under the 0.00025 shipping gate, so public can neither confirm nor deny it. Its public read is provisional; the finals choose by OOF.
+
+What it means:
+- **The floor categorical was the missing input.** RealMLP gets the integer part as a category (one-hot or embedding) and moves +0.000264. That step alone takes RM1 from fail to pass. The remaining steps each sit below the gate but add up: RM5 (0.836811) matches the public 0.836801.
+- **The same input hurts trees** (L3FL −0.000167). Trees read the staircase from magnitude splits already; a smooth net can't put a step at every integer, so the category helps it. A representation's value depends on the learner's inductive bias (playbook §7).
+- **RealMLP seed noise is tiny** (one pair, 0.000001), so each RM step of 0.00005–0.0001 is likely real but below the gate. RM5 and RM6 changed different keys from RM3, so a combination is the next probe.
+
+**CPU, fingerprint blocks on L3TEI:** L3NI +0.000013, L3SG −0.000115, L3RI −0.000023, L3CD +0.000004, L3FL −0.000167. All fail Gate 2. The fingerprint axis is closed on trees: n_int's z 6.7 was detectable, not worth (the commute lesson, a second time).
+
+### 2026-12-09 (d) — Phase 2 (c) pre-registered (user: "run more experiments")
+
+New Gate-2 pool: **{TE1, TF1, RM5}** (B6's legs). A new leg has to add to B6, not to B2. Ledger rows are RUNNING.
+
+**GPU (`scripts/vm_dec09_p2c_gpu.sh`), ~0.6 GPU-h:**
+
+| Tag | Change vs RM5 | Prediction |
+|---|---|---|
+| RM7 | n_ens 16 | +0.00005–0.0001 (RM5 and RM6 moved different keys) |
+| RM5e4 | n_epochs 4 | null to +0.0001 |
+| RM5s1 | model_seed 1 | \|Δ\| ≤ 0.0001: second RM seed pair, and a bag member |
+
+B7 = B6's legs + the best passing leg.
+
+**CPU (`scripts/vm_dec09_p2c_cpu.sh`): the view that made RealMLP pass, tried on other learners.**
+
+| Tag | Change | Twin | Prediction |
+|---|---|---|---|
+| L3TA | te_cols = all 27 raw | L3TEI | −0.0001 to +0.0002 |
+| L3TP | te_cols = the public list (floor categoricals TE'd) | L3FL | +0.0001–0.0003 over L3FL |
+| GTA | te_cols = all 27 raw (GLM on per-value logits) | G1TE | 0.834–0.836: weak but different, so Gate 2 is the test |
+
+Ops note: the CPU chain sleeps 3 min before its `vm_sync`. In batch (b), the two chains' simultaneous `git pull`s collided and the CPU chain exited ("Cannot fast-forward to multiple branches"); it was relaunched by hand.
