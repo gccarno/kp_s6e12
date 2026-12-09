@@ -494,3 +494,28 @@ Projected ~1 h each for RM0/RM1 (unmeasured; the first fold's time is the check)
 `realmlp` pip-installs `pytabkit==1.8.0` in the kernel behind the pinned-stack guard. It wasn't smoke-tested on the
 laptop (an ad hoc package install there is against the `uv add` rule), so RM1's fold 0 is the smoke test.
 **Launched Dec 8 03:20Z** (`aded566`, oci-free tmux `gpu2` and `cpu2`): RM1 and TF4f0 running on Kaggle T4; L3OX running on the VM.
+
+### 2026-12-09 — Phase 2 (a) results; Dec 8 public reads
+
+All six legs finished by Dec 8 08:12Z (RM1 and RM0 took ~10 min each on T4; TF4f0 4.7 h). They were collected at Dec 9 01:00Z, ~17 h late: the chains finished, but nobody read the logs.
+
+| Tag | OOF | vs twin | Gate 1 | Gate 2 ADD vs {TE1, TF1} | Verdict |
+|---|---|---|---|---|---|
+| RM1 (RealMLP + all-column TE) | 0.836417 | +0.001152 vs RM0 | pass | +0.000017 ± 0.000020 | fail |
+| RM0 (RealMLP raw) | 0.835265 | +0.00256 vs M0 | pass | −0.000223 | fail |
+| L3OX (+original rows) | 0.836395 | +0.000038 vs L3TEI | null | −0.000042 | origin_extra closed |
+| L3T0 (+teacher, 3 leaves) | 0.836291 | −0.000066 vs L3TEI | fail | −0.000045 | teacher closed |
+| TF4f0 (TF1 fold 0, 4 epochs) | 0.837021 (fold 0) | +0.000232 vs TF1f0 | < 0.0003 pilot gate | — | lm capacity closed |
+
+B6 not built (no leg passed Gate 2). The base stays **L3TEI**.
+
+What it means:
+- **RealMLP is a real family gain, not a pool gain.** All-column TE is worth +0.00115 to RealMLP (4.6× the gate), and RM0 beats our own MLP by +0.0026. But RM1 lands on the strength/disagreement wall like everything else.
+- **The public RealMLP passes Gate 2 through strength, not diversity.** Rank corr RM1↔public 0.998, and both correlate with TE1 alike (0.9955 vs 0.9953). The public one is just 0.0004 stronger (0.836801). So the open question is a recipe diff (its TE scheme, epochs/ensembling, the original data?), not a new representation.
+- **TF4:** +0.000232 sits between the seed floor and the gate. Pre-registered rule applies: folds 1–4 are not run.
+
+Dec 8 public: CB0 0.83713, CBTE 0.83746, G1TE 0.83316, M0 0.83469, MTE 0.83542. Trees sit on the usual offset (~0.0014). The MLPs sit high (M0 +0.0020, MTE +0.0027): MTE−M0 is +0.00073 public vs +0.000054 OOF, 3.3 public SD. That's a public-only effect with no OOF movement, so it's **provisional** (§5) and changes nothing.
+
+Harness fix: `eligible()` now keeps fold parts (`only_folds` non-empty) out of auto-fill. Tonight's auto-fill would have sent TF4f0, whose "OOF" is one fold's AUC, into the OOF→LB fit. Dec 9 queue: L3TEI, RM1, L3OX, L3T0, RM0.
+
+GPU week Dec 5–11: ~25 h of 30 used (TF4f0 4.7 h, RM1+RM0 ~0.4 h); ~5 h left before Sat Dec 12 00:00 UTC.

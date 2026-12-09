@@ -55,8 +55,8 @@ G1TE,2,lookup,G1,probe,BANKED,0.831408: +0.00035 vs G1 (pred +0.0005-0.0015 miss
 M0,2,family,A0,family,BANKED,"0.832705: below pred 0.833-0.836, -0.0024 vs A0; Gate 2 ADD -0.00050 fail. 7.4 h in the T4 queue, 7 min to run. Dec 8"
 MTE,2,lookup,M0,probe,BANKED,0.832759: +0.00005 vs M0 (pred +0.0002-0.0004 miss): the MLP does not use the income TE. Gate 2 fail. Dec 8
 B5,2,blend,B2,blend,NOSUBMIT,"0.837034: no leg passed Gate 2, so the rule picked CB1: same legs as B4, a duplicate. Not submitted"
-RM1,2,realmlp,RM0,family,RUNNING,"RealMLP (pytabkit, public recipe) + per-fold TE of all 27 columns. Public diagnostic: ADD +0.000176 (7 SD) to {TE1, TF1}. PREDICT 0.8360-0.8370"
-RM0,2,realmlp,M0,family,RUNNING,"RealMLP (pytabkit, public recipe) on the raw columns; twin for RM1. PREDICT 0.834-0.836"
-TF4f0,2,lm,TF1f0,probe,RUNNING,"TF1f0 at 4 epochs (weights saved): does TF1 gain from longer training? Gate fold-0 >= 0.836789 + 0.0003"
-L3OX,2,origin_extra,L3TEI,probe,RUNNING,"L3TEI + 5,000 original rows in every training fold. PREDICT +0.0000-0.0002"
-L3T0,2,teacher,L3TEI,probe,RUNNING,"L3TEI + teacher logit on 3-leaf trees. PREDICT null to +0.0002"
+RM1,2,realmlp,RM0,family,GATE1 PASS / GATE2 FAIL,"0.836417: +0.001152 over RM0 (all-column TE is worth 4.6x the gate to RealMLP). Gate 2 ADD +0.000017 +/- 0.000020: fail. Rank corr 0.998 with the public RealMLP but 0.0004 weaker solo; the public one's ADD comes from strength, not diversity"
+RM0,2,realmlp,M0,family,GATE1 PASS,0.835265: +0.00256 over M0 (RealMLP >> our MLP on raw). Gate 2 ADD -0.000223: fail
+TF4f0,2,lm,TF1f0,probe,FAIL (pilot gate),fold 0 0.837021 vs TF1f0 0.836789: +0.000232 < 0.0003 pre-registered. Folds 1-4 not run; lm_capacity closed. Fold part: kept out of auto-fill
+L3OX,2,origin_extra,L3TEI,probe,NULL,0.836395: +0.000038 vs L3TEI (gate 0.00025). Gate 2 ADD -0.000042. origin_extra closed
+L3T0,2,teacher,L3TEI,probe,FAIL,0.836291: -0.000066 vs L3TEI. Teacher hurts at 3 leaves too; teacher axis closed

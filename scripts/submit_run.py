@@ -11,7 +11,7 @@ Slots are 10 a day and do not roll over; an unspent slot is a lost paired OOF<->
 
 Every submission message starts with "[run_id]"; scores are matched ONLY by that prefix.
 """
-import argparse, sys
+import argparse, json, sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -47,6 +47,11 @@ def eligible(row, submitted, root=REPO_ROOT, ignore_nosubmit=False):
         return False, "submission.csv missing"
     if not ignore_nosubmit and "NOSUBMIT" in (row.get("notes") or ""):
         return False, "NOSUBMIT in notes"
+    cfg = root / row.get("preds_dir", "") / "cfg.json"
+    if not ignore_nosubmit and cfg.is_file() and json.loads(cfg.read_text()).get("only_folds"):
+        # a fold part (e.g. TF4f0): its "OOF" is one fold's AUC, so its public pair would put
+        # a mismatched point into the OOF->LB fit. Submit it only by name.
+        return False, "fold part (only_folds)"
     return True, ""
 
 

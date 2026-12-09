@@ -25,6 +25,13 @@ def test_eligible_reasons(tmp_path):
     assert not eligible(make_row(tmp_path, "b", "t", frac="0.05"), set(), tmp_path)[0]
     assert not eligible(make_row(tmp_path, "c", "t", with_sub=False), set(), tmp_path)[0]
     assert not eligible(make_row(tmp_path, "d", "t", notes="x NOSUBMIT y"), set(), tmp_path)[0]
+    f = make_row(tmp_path, "e", "t")
+    (tmp_path / f["preds_dir"] / "cfg.json").write_text('{"only_folds": [0]}')
+    assert eligible(f, set(), tmp_path) == (False, "fold part (only_folds)")
+    assert eligible(f, set(), tmp_path, ignore_nosubmit=True)[0]
+    g = make_row(tmp_path, "g", "t")
+    (tmp_path / g["preds_dir"] / "cfg.json").write_text('{"only_folds": []}')
+    assert eligible(g, set(), tmp_path)[0]
 
 
 def test_queue_first_then_newest_autofill(tmp_path):
