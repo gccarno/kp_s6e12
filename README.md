@@ -519,3 +519,49 @@ Dec 8 public: CB0 0.83713, CBTE 0.83746, G1TE 0.83316, M0 0.83469, MTE 0.83542. 
 Harness fix: `eligible()` now keeps fold parts (`only_folds` non-empty) out of auto-fill. Tonight's auto-fill would have sent TF4f0, whose "OOF" is one fold's AUC, into the OOF→LB fit. Dec 9 queue: L3TEI, RM1, L3OX, L3T0, RM0.
 
 GPU week Dec 5–11: ~25 h of 30 used (TF4f0 4.7 h, RM1+RM0 ~0.4 h); ~5 h left before Sat Dec 12 00:00 UTC.
+
+### 2026-12-09 (b) — Phase 2 (b) pre-registered (user: "go ahead with that batch… feature exploration can continue on the oracle vm while we use the gpu for real MLP runs")
+
+**Why the public RealMLP is stronger (source diff, `yekenot/ps-s6-e12-realmlp-pytabkit`).** The RealMLP params are identical to ours key for key, and its TE (sklearn `TargetEncoder`, cv 5, smooth auto) is the same kind as ours (per value, cross-fitted). The inputs differ:
+1. every numeric's `floor(v)` enters as a **categorical** (`_cat_`), and 11 of those are also TE'd;
+2. its TE list drops the raw TE of 4 tenure/hike columns in favour of their floor versions;
+3. a 400-quantile income bin is TE'd (not replicated: income already has an exact-value TE).
+
+**Fingerprint screen** (conditioned residual test on L3TEI and B2 OOFs, 30-row groups; `scripts/fingerprint_screen.py`):
+
+| Key | L3TEI z | B2 z |
+|---|---|---|
+| n_int (row count of whole-number values among the 11 one-decimal columns) | **6.7** | 3.0 |
+| work_life_balance is a whole number | **6.0** | **5.3** |
+| support − engagement (tenths) | 3.1 | 2.2 |
+| income rank in job level × experience band | 1.4 | 2.5 |
+| entry clock (tenure ≤ 3, no prior employer, promoted ≤ 0.5 y) | 0.6 | 3.1 |
+| age − experience, experience − tenure, tenure − promotion | ≤ 2.2 | ≤ 1.9 |
+
+total_working_years is a whole number in 49% of rows (other 1-decimal columns 9–24%): the fingerprint the public EDA (evgendvorkin) names. *Mechanism:* GReaT writes a number as tokens, so a whole number is a different token path; whether a row took it is a row-level trace, a comb pattern that a magnitude split can't see. The commute lesson applies: z says detectable, not worth.
+
+**New code** (default off; L3TEI bit-check first in the CPU chain): `fe_floor_cat_cols` (pipeline), and four `dataset.py` blocks `fe_int_flags`, `fe_score_gaps`, `fe_rel_income`, `fe_career_diffs`.
+
+**GPU (Kaggle T4, `scripts/vm_dec09_p2b_gpu.sh`), RealMLP ladder, ~10 min each, ~1.2 GPU-h of the ~5.4 left:**
+
+| Tag | Change (one key) | Twin | Prediction | Gate |
+|---|---|---|---|---|
+| RM1s | model_seed 1 | RM1 | \|Δ\| ≤ 0.0001: the RM noise yardstick | — |
+| RM2 | `fe_floor_cat_cols` = 20 numerics | RM1 | +0.0001–0.0003 | Gate 1, Gate 2 |
+| RM3 | te_cols = the public list | RM2 | 0.8366–0.8369 (≈ public 0.836801) | Gate 2 ADD > 2 SD |
+| RM5 | `fe_int_flags` | RM3 | +0.0000–0.0002 | Gate 1, Gate 2 |
+| RM6 | n_ens 16 | RM3 | null | Gate 1 |
+
+Then Gate 2 vs {TE1, TF1} for every RM leg. **B6** = TE1 + TF1 + the single RM leg with the largest passing ADD (RM legs are near-copies, so only one), C 0.01.
+
+**CPU (oci-free, `scripts/vm_dec09_p2b_cpu.sh`), strict twins of L3TEI, ~10 min each:**
+
+| Tag | Change | Prediction |
+|---|---|---|
+| L3NI | `fe_int_flags` | +0.00005–0.0002 |
+| L3SG | `fe_score_gaps` | +0.0000–0.0002 |
+| L3RI | `fe_rel_income` | +0.0000–0.0002 |
+| L3CD | `fe_career_diffs` | null (exploration point) |
+| L3FL | `fe_floor_cat_cols` = 11 one-decimal columns | null (trees have the staircase) |
+
+Gate 1: OOF ≥ L3TEI + 0.00025. Then Gate 2 vs {TE1, TF1}. Gate-1 passers get combined in a follow-up (a combination isn't a strict twin, so it's pre-registered separately).

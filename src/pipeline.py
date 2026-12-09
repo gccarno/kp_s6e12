@@ -79,6 +79,15 @@ DEFAULTS = {
     # of the rows and a validation row's from 4/5), this count is the same quantity on every
     # row. It tells the learner how far to trust the rate next to it (megayak's KCNT).
     "fe_key_freq": False,
+    # floor(v) of each listed column as a CATEGORICAL fl_<col> (value identity of the integer
+    # part: the GReaT "staircase" step), as in the public RealMLP (yekenot). Listed in
+    # te_cols as fl_<col> they are also target-encoded.
+    "fe_floor_cat_cols": [],
+    # dataset.py fingerprint blocks (Phase 2 b), each default off:
+    "fe_int_flags": False,
+    "fe_score_gaps": False,
+    "fe_rel_income": False,
+    "fe_career_diffs": False,
     "fe_quant_cols": [],             # quantisation ladder floor(v / d)
     "fe_quant_divisors": [5, 25, 100],
     "fe_quant_divisors_by_col": {},
@@ -384,6 +393,11 @@ def base_features(train, test, cfg):
     if cfg["teacher"]:
         add_teacher(tr, te, cfg)
         feats_num.append("teacher_logit")
+
+    for c in cfg["fe_floor_cat_cols"]:
+        for df in (tr, te):
+            df[f"fl_{c}"] = np.floor(df[c].to_numpy(np.float64)).astype(np.int64)
+        feats_cat.append(f"fl_{c}")
 
     for c in cfg["num_as_cat"]:
         # Value IDENTITY handed to the learner as a categorical (LightGBM groups levels by

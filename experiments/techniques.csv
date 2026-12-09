@@ -1,3 +1,8 @@
 technique,family,match,planned,columns,what_it_does,note
 Raw columns,baseline,,A0,all 27,"Each column given to the model as-is: 20 numerics and 1 flag as magnitudes, 6 categoricals as native categories.",A0 = 0.835054 OOF. Every probe descends from this.
 RealMLP-TD,family,learner=realmlp,RM0 RM1,all 27,"pytabkit's RealMLP: robust-scaled, smooth-clipped numerics through PLR embeddings, an ensemble of 8 MLPs trained jointly, best epoch picked on the validation fold.","Public recipe (yekenot). realmlp_params in DEFAULTS."
+Floor categoricals,features,fe_floor_cat_cols,RM2 RM3 L3FL,listed numerics,"floor(v) as a categorical fl_<col>: the integer part's identity (the GReaT staircase step). In te_cols as fl_<col> it is also target-encoded.",From the public RealMLP (yekenot _cat_ columns).
+Whole-number flags,features,fe_int_flags,L3NI RM5,11 one-decimal columns,"Per column: is the value a whole number. Plus n_int, the row's count of them: a row-level trace of the generator's token choice.",Residual screen z 6.7 on L3TEI.
+Score gaps,features,fe_score_gaps,L3SG,5 scores,"Pairwise differences of the five 1-decimal scores, in tenths.",Residual screen (support - engagement) z 3.1.
+Relative income,features,fe_rel_income,L3RI,monthly_income,"Income percentile within job level, level x experience band, job role; income / level median (train + test).",Public EDA: low-paid-for-level leave more.
+Career diffs,features,fe_career_diffs,L3CD,age + tenure columns,"age - experience, experience - tenure, tenure - time since promotion, the entry clock flag.",Residual screen z <= 2.2.
