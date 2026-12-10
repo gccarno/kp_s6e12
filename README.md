@@ -630,3 +630,20 @@ Ran 03:07–03:40Z. Gate 2 vs {TE1, TF1, RM5}:
 - **B7** (B6 + RM5e4) 0.837223 = +0.00004 over B6: a tie, so B6 stays.
 - **Pool pruning:** in {TE1, TF1, RM5}, TE1's rank-mean leave-one-out is −0.000001. In the nested stack, **B8 = TF1 + RM5 is 0.837148, 0.000035 below B6**. TE1 still earns a little at the stack level. B6 vs B8 is a near-tie, left to CP2/CP3 (Final A's pool rule).
 - **All-column TE is a RealMLP thing, not a tree thing:** trees +0.000012, GLM a big Gate-1 gain but no Gate-2 value. Same lesson as L3FL: the value of a view depends on the learner.
+
+### 2026-12-10 — Dec 9 public reads
+
+The Dec 9 slots were spent by the nightly scheduler; scores were backfilled at 01:37Z. Public paired SD is 0.000219.
+
+| Tag | OOF | Public | vs B2 public (0.83807) |
+|---|---|---|---|
+| B6 (stack TE1+TF1+RM5) | 0.837183 | **0.83829** | +0.00022 (1.0 SD) |
+| RM5 (RealMLP) | 0.836811 | 0.83816 | +0.00009 |
+| RM2 | 0.836681 | 0.83807 | 0 |
+| RM1 | 0.836417 | 0.83769 | −0.00038 |
+| L3TEI | 0.836357 | 0.83760 | −0.00047 |
+
+- The public order matches the OOF order across the five runs. B6's public gain agrees in sign with its OOF gain of +0.000177, but at 1 paired SD it proves nothing (§5: trust the sign, halve the size). B2 stays champion on record until CP2.
+- RM5 is the first single model of ours to beat the B2 stack on public. That fits RealMLP, not trees, being where this contest's movement is.
+- Rank 438 / 1286 (B6). The #100 line is 0.83897, 0.00068 above us.
+- The Dec 10 queue is unchanged: RM6 RM3 B8 RM5s1 GTA.

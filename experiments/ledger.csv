@@ -48,29 +48,29 @@ TD1f4,1,lm,,component,DONE,fold part of TD1
 TD1,1,lm,TF1,family,BANKED,"0.836278 solo (in band, -0.00038 vs TF1); Gate 2 fail: ADD -0.000009, stack +TD1 0.837005 = B2. Second LM is redundant with TF1. Dec 7 slot 3"
 CB0,2,family,A0,family,BANKED,"0.835767: +0.00071 vs A0 (pred +-0.0005, a bit above); Gate 2 ADD -0.00011 fail. Dec 9"
 CB1,2,lookup,CB0,probe,BANKED,0.836119: +0.00035 vs CB0 (pred +0.0002-0.0004 hit). CatBoost CTR uses income where lgb native-cat overfit. Gate 2 ADD -0.00002 fail. Dec 7 slot 4
-L3TEI,2,lookup,L3TE,probe,BANKED,0.836357: -0.00003 vs L3TE (pred |d|<0.0001 hit). Tie -> simpler L3TEI is the Phase 2 base. Dec 9
+L3TEI,2,lookup,L3TE,probe,BANKED,0.836357: -0.00003 vs L3TE (pred |d|<0.0001 hit). Tie -> simpler L3TEI is the Phase 2 base. Dec 9. Public 0.83760
 B4,2,blend,B2,blend,BANKED,0.837034: +0.00003 vs B2 (pred +0.0001-0.0003 miss; noise). CB1 adds nothing next to TE1+TF1. Dec 7 slot 5
 CBTE,2,lookup,CB0,probe,BANKED,"0.836052: -0.00007 vs CB1, +0.00029 vs CB0 (pred = CB1 hit). Our TE = CatBoost CTR. Gate 2 fail. Dec 8"
 G1TE,2,lookup,G1,probe,BANKED,0.831408: +0.00035 vs G1 (pred +0.0005-0.0015 miss). Lookup gain is the same ~0.00035 in every family. Gate 2 fail. Dec 8
 M0,2,family,A0,family,BANKED,"0.832705: below pred 0.833-0.836, -0.0024 vs A0; Gate 2 ADD -0.00050 fail. 7.4 h in the T4 queue, 7 min to run. Dec 8"
 MTE,2,lookup,M0,probe,BANKED,0.832759: +0.00005 vs M0 (pred +0.0002-0.0004 miss): the MLP does not use the income TE. Gate 2 fail. Dec 8
 B5,2,blend,B2,blend,NOSUBMIT,"0.837034: no leg passed Gate 2, so the rule picked CB1: same legs as B4, a duplicate. Not submitted"
-RM1,2,realmlp,RM0,family,GATE1 PASS / GATE2 FAIL,"0.836417: +0.001152 over RM0 (all-column TE is worth 4.6x the gate to RealMLP). Gate 2 ADD +0.000017 +/- 0.000020: fail. Rank corr 0.998 with the public RealMLP but 0.0004 weaker solo; the public one's ADD comes from strength, not diversity"
+RM1,2,realmlp,RM0,family,GATE1 PASS / GATE2 FAIL,"0.836417: +0.001152 over RM0 (all-column TE is worth 4.6x the gate to RealMLP). Gate 2 ADD +0.000017 +/- 0.000020: fail. Rank corr 0.998 with the public RealMLP but 0.0004 weaker solo; the public one's ADD comes from strength, not diversity. Public 0.83769"
 RM0,2,realmlp,M0,family,GATE1 PASS,0.835265: +0.00256 over M0 (RealMLP >> our MLP on raw). Gate 2 ADD -0.000223: fail
 TF4f0,2,lm,TF1f0,probe,FAIL (pilot gate),fold 0 0.837021 vs TF1f0 0.836789: +0.000232 < 0.0003 pre-registered. Folds 1-4 not run; lm_capacity closed. Fold part: kept out of auto-fill
 L3OX,2,origin_extra,L3TEI,probe,NULL,0.836395: +0.000038 vs L3TEI (gate 0.00025). Gate 2 ADD -0.000042. origin_extra closed
 L3T0,2,teacher,L3TEI,probe,FAIL,0.836291: -0.000066 vs L3TEI. Teacher hurts at 3 leaves too; teacher axis closed
 RM1s,2,realmlp,RM1,seed,SEED,"0.836418 vs RM1 0.836417 (+0.000001); predictions differ (corr 0.9995, max 0.05). Gate 2 ADD +0.000017: fail like RM1"
-RM2,2,realmlp,RM1,probe,GATE1 PASS / GATE2 PASS,0.836681: +0.000264 over RM1 (floor categoricals). Gate 2 ADD +0.000127 +/- 0.000020 (6 SD)
+RM2,2,realmlp,RM1,probe,GATE1 PASS / GATE2 PASS,0.836681: +0.000264 over RM1 (floor categoricals). Gate 2 ADD +0.000127 +/- 0.000020 (6 SD). Public 0.83807
 RM3,2,realmlp,RM2,probe,GATE2 PASS,0.836730: +0.000049 over RM2 (public te_cols; null step). ADD +0.000137. Replica of the public RealMLP reached (0.836801 incl. its income bin)
-RM5,2,fingerprint,RM3,probe,GATE2 PASS (in B6),"0.836811: +0.000081 over RM3 (int flags; below gate). ADD +0.000165 +/- 0.000020 (8 SD), largest: B6 leg"
+RM5,2,fingerprint,RM3,probe,GATE2 PASS (in B6),"0.836811: +0.000081 over RM3 (int flags; below gate). ADD +0.000165 +/- 0.000020 (8 SD), largest: B6 leg. Public 0.83816 (best single; above B2)"
 RM6,2,realmlp,RM3,probe,GATE2 PASS,0.836828: +0.000098 over RM3 (n_ens 16; below gate). ADD +0.000164
 L3NI,2,fingerprint,L3TEI,probe,NULL,"0.836370: +0.000013 vs L3TEI. Residual z 6.7 was detectable, not worth (the commute lesson again). Gate 2 ADD -0.000045"
 L3SG,2,fingerprint,L3TEI,probe,FAIL,0.836242: -0.000115 vs L3TEI. Gate 2 fail
 L3RI,2,fingerprint,L3TEI,probe,NULL,0.836334: -0.000023 vs L3TEI. Gate 2 fail
 L3CD,2,fingerprint,L3TEI,probe,NULL,0.836361: +0.000004 vs L3TEI (as predicted). Gate 2 fail
 L3FL,2,fingerprint,L3TEI,probe,FAIL,0.836190: -0.000167 vs L3TEI. Floor categoricals hurt trees (they already have the staircase) while helping RealMLP +0.000264
-B6,2,blend,B2,blend,GATE2 STACK,"0.837183: nested L2 logit stack TE1 + TF1 + RM5, C 0.01. +0.000177 over B2 (8 SD paired) but below the 0.00025 shipping gate: public cannot confirm it"
+B6,2,blend,B2,blend,GATE2 STACK,"0.837183: nested L2 logit stack TE1 + TF1 + RM5, C 0.01. +0.000177 over B2 (8 SD paired) but below the 0.00025 shipping gate: public cannot confirm it. Public 0.83829 (+0.00022 vs B2, 1.0 paired SD: sign agrees, not proof)"
 RM7,2,realmlp,RM5,probe,NULL,"0.836838: +0.000027 vs RM5 (n_ens 16 adds nothing on top of the int flags). Gate 2 ADD +0.000009 vs {TE1, TF1, RM5}: fail"
 RM5e4,2,realmlp,RM5,probe,GATE2 PASS (marginal),0.836704: -0.000107 vs RM5 (4 epochs overfits). ADD +0.000035 +/- 0.000013 (2.7 SD): B7
 RM5s1,2,realmlp,RM5,seed,SEED,"0.836782 vs RM5 0.836811 (-0.000029). Two RM seed pairs: 0.000001, 0.000029 -> RM seed SD ~0.00002"
