@@ -47,6 +47,7 @@ td.num, th.num { text-align: right; }
 .v-PASS { color: var(--pass); } .v-FAIL { color: var(--fail); } .v-NULL { color: var(--null); }
 .v-LEG { color: var(--leg); } .v-RUNNING, .v-PLANNED { color: var(--run); } .v-CHAMPION, .v-FINAL { color: var(--champ); background: var(--accent-soft); }
 .v-INFO, .v-SUPERSEDED { color: var(--muted); border-style: dashed; }
+.v-QUEUED { color: var(--pass); } .v-GAP { color: var(--fail); } .v-PROPOSED, .v-DECISION { color: var(--champ); border-style: dashed; }
 .s-closed { color: var(--null); } .s-open { color: var(--pass); } .s-running { color: var(--run); } .s-info { color: var(--muted); border-style: dashed; }
 .st-tried { color: var(--pass); } .st-running { color: var(--run); } .st-not-tried { color: var(--fail); border-style: dashed; }
 .axes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 12px; }
@@ -267,7 +268,10 @@ $("#gates").innerHTML = [
 const fl = D.rows.filter(r => r.verdict === "RUNNING" || r.verdict === "PLANNED");
 $("#flight").innerHTML = fl.length ? fl.map(r =>
   `<div><span class="mono"><b>${esc(r.tag)}</b></span>${pill(r.verdict)}<span>${esc(r.note)}${r.twin ? ` <span class="sub">(twin ${esc(r.twin)})</span>` : ""}</span></div>`).join("")
-  : `<span class="sub">Nothing running. Next step: see STATUS.md.</span>`;
+  : `<span class="sub">Nothing running.</span>`;
+const ns = D.next_steps || [];
+if (ns.length) $("#flight").innerHTML += `<h3 style="margin:10px 0 2px">Planned next</h3>` + ns.map(s =>
+  `<div><span class="mono"><b>${esc(s.when)}</b> <span class="sub">${esc(s.track)}</span></span>${pill(s.status)}<span>${esc(s.item)}</span></div>`).join("");
 
 $("#comp").innerHTML = `<thead><tr><th>Leg</th><th>Learner</th><th>Axis</th><th style="text-align:right">Solo OOF</th><th>Why it's in</th></tr></thead><tbody>` +
   D.comp.map(l => `<tr><td class="tag">${esc(l.tag)}</td><td>${esc(l.learner)}</td><td>${esc(l.axis)}</td><td class="n">${f6(l.oof)}</td><td>${esc(l.note)}</td></tr>`).join("") + "</tbody>";

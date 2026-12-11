@@ -14,7 +14,7 @@ The user's entry point is **STATUS.md** (one screen, rewritten in place) plus th
 
 **Dashboard ritual (every pre-registration, every batch collection, every checkpoint):**
 1. Add or update the run's `experiments/ledger.csv` row: phase, axis, twin, role, verdict, one-liner. A new run gets verdict RUNNING when it's pre-registered.
-2. Update `experiments/axes.csv` when an axis opens or closes, and `experiments/techniques.csv` when a new technique (config key) appears. Re-run `python scripts/eda_report.py` whenever the champion changes.
+2. Rewrite `experiments/next_steps.csv` (planned submissions, GPU, checkpoints; shown under "In flight and next"). Update `experiments/axes.csv` when an axis opens or closes, and `experiments/techniques.csv` when a new technique (config key) appears. Re-run `python scripts/eda_report.py` whenever the champion changes.
 3. Run `python scripts/lb_snapshot.py` (public rank; one row per day in `experiments/lb_history.csv`) and `python scripts/gpu_snapshot.py` (this week's GPU hours; add kaggle.com/settings readings to `experiments/gpu_quota.csv` when you see them), then `python scripts/dashboard.py`. dashboard.py refuses if any runs.csv tag lacks a ledger row.
 4. Rewrite STATUS.md.
 5. Republish the artifact.

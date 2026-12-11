@@ -165,6 +165,11 @@ def build(runs, led, axes, tech, cfgs):
     gf = ROOT / "reports" / "gpu_latest.json"
     gpu = json.loads(gf.read_text()) if gf.exists() else None
 
+    # planned next steps, hand-maintained at each checkpoint (optional)
+    ns_f = ROOT / "experiments" / "next_steps.csv"
+    next_steps = (pd.read_csv(ns_f, dtype=str).fillna("").to_dict("records")
+                  if ns_f.exists() else [])
+
     eda_f = ROOT / "reports" / "eda.json"
     eda = json.loads(eda_f.read_text()) if eda_f.exists() else None
 
@@ -182,7 +187,7 @@ def build(runs, led, axes, tech, cfgs):
         "champ": champ, "comp": comp, "rows": rows, "axes": ax, "phases": phases,
         "gate1": GATE1, "public_sd": PUBLIC_SD, "seed_floor": SEED_FLOOR,
         "n_runs": len(runs), "techs": techs, "see": see, "eda": eda, "lb": lb, "gpu": gpu,
-        "daily_limit": DAILY_LIMIT,
+        "daily_limit": DAILY_LIMIT, "next_steps": next_steps,
     }
 
 

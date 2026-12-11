@@ -62,9 +62,9 @@ L3OX,2,origin_extra,L3TEI,probe,NULL,0.836395: +0.000038 vs L3TEI (gate 0.00025)
 L3T0,2,teacher,L3TEI,probe,FAIL,0.836291: -0.000066 vs L3TEI. Teacher hurts at 3 leaves too; teacher axis closed
 RM1s,2,realmlp,RM1,seed,SEED,"0.836418 vs RM1 0.836417 (+0.000001); predictions differ (corr 0.9995, max 0.05). Gate 2 ADD +0.000017: fail like RM1"
 RM2,2,realmlp,RM1,probe,GATE1 PASS / GATE2 PASS,0.836681: +0.000264 over RM1 (floor categoricals). Gate 2 ADD +0.000127 +/- 0.000020 (6 SD). Public 0.83807
-RM3,2,realmlp,RM2,probe,GATE2 PASS,0.836730: +0.000049 over RM2 (public te_cols; null step). ADD +0.000137. Replica of the public RealMLP reached (0.836801 incl. its income bin)
+RM3,2,realmlp,RM2,probe,GATE2 PASS,0.836730: +0.000049 over RM2 (public te_cols; null step). ADD +0.000137. Replica of the public RealMLP reached (0.836801 incl. its income bin). Public 0.83810
 RM5,2,fingerprint,RM3,probe,GATE2 PASS (in B6),"0.836811: +0.000081 over RM3 (int flags; below gate). ADD +0.000165 +/- 0.000020 (8 SD), largest: B6 leg. Public 0.83816 (best single; above B2)"
-RM6,2,realmlp,RM3,probe,GATE2 PASS,0.836828: +0.000098 over RM3 (n_ens 16; below gate). ADD +0.000164
+RM6,2,realmlp,RM3,probe,GATE2 PASS,0.836828: +0.000098 over RM3 (n_ens 16; below gate). ADD +0.000164. Public 0.83812
 L3NI,2,fingerprint,L3TEI,probe,NULL,"0.836370: +0.000013 vs L3TEI. Residual z 6.7 was detectable, not worth (the commute lesson again). Gate 2 ADD -0.000045"
 L3SG,2,fingerprint,L3TEI,probe,FAIL,0.836242: -0.000115 vs L3TEI. Gate 2 fail
 L3RI,2,fingerprint,L3TEI,probe,NULL,0.836334: -0.000023 vs L3TEI. Gate 2 fail
@@ -73,9 +73,9 @@ L3FL,2,fingerprint,L3TEI,probe,FAIL,0.836190: -0.000167 vs L3TEI. Floor categori
 B6,2,blend,B2,blend,GATE2 STACK,"0.837183: nested L2 logit stack TE1 + TF1 + RM5, C 0.01. +0.000177 over B2 (8 SD paired) but below the 0.00025 shipping gate: public cannot confirm it. Public 0.83829 (+0.00022 vs B2, 1.0 paired SD: sign agrees, not proof)"
 RM7,2,realmlp,RM5,probe,NULL,"0.836838: +0.000027 vs RM5 (n_ens 16 adds nothing on top of the int flags). Gate 2 ADD +0.000009 vs {TE1, TF1, RM5}: fail"
 RM5e4,2,realmlp,RM5,probe,GATE2 PASS (marginal),0.836704: -0.000107 vs RM5 (4 epochs overfits). ADD +0.000035 +/- 0.000013 (2.7 SD): B7
-RM5s1,2,realmlp,RM5,seed,SEED,"0.836782 vs RM5 0.836811 (-0.000029). Two RM seed pairs: 0.000001, 0.000029 -> RM seed SD ~0.00002"
+RM5s1,2,realmlp,RM5,seed,SEED,"0.836782 vs RM5 0.836811 (-0.000029). Two RM seed pairs: 0.000001, 0.000029 -> RM seed SD ~0.00002. Public 0.83815 (RM5 0.83816: public seed pair 0.00001)"
 L3TA,2,lookup,L3TEI,probe,NULL,0.836369: +0.000012 vs L3TEI. All-column TE adds nothing to trees. Gate 2 fail
 L3TP,2,lookup,L3FL,probe,NULL,"0.836278: +0.000088 vs L3FL, still below L3TEI. Gate 2 fail"
-GTA,2,glm,G1TE,family,GATE1 PASS / GATE2 FAIL,0.834825: +0.0034 over G1TE (GLM on 27 per-value logits). Gate 2 ADD -0.000228: fail
+GTA,2,glm,G1TE,family,GATE1 PASS / GATE2 FAIL,0.834825: +0.0034 over G1TE (GLM on 27 per-value logits). Gate 2 ADD -0.000228: fail. Public 0.83654
 B7,2,blend,B6,blend,TIE,"0.837223: B6 legs + RM5e4. +0.00004 over B6, a tie: B6 stays (ties go to the simpler)"
-B8,2,blend,B6,blend,NEAR-TIE,0.837148: TF1 + RM5 only (B6 minus TE1). -0.000035 vs B6. B6 vs B8 is a CP2/CP3 pool question
+B8,2,blend,B6,blend,NEAR-TIE,"0.837148: TF1 + RM5 only (B6 minus TE1). -0.000035 vs B6. B6 vs B8 is a CP2/CP3 pool question. Public 0.83827 (vs B6 0.83829: tie, as OOF said)"

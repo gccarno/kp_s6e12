@@ -647,3 +647,13 @@ The Dec 9 slots were spent by the nightly scheduler; scores were backfilled at 0
 - RM5 is the first single model of ours to beat the B2 stack on public. That fits RealMLP, not trees, being where this contest's movement is.
 - Rank 438 / 1286 (B6). The #100 line is 0.83897, 0.00068 above us.
 - The Dec 10 queue is unchanged: RM6 RM3 B8 RM5s1 GTA.
+
+### 2026-12-11 — Dec 10 public reads; next steps on the dashboard
+
+Scheduler 23:15Z Dec 10: RM6 0.83812 · RM3 0.83810 · **B8 0.83827** · RM5s1 0.83815 · GTA 0.83654.
+- B8 (TF1 + RM5) vs B6 (+TE1): 0.83827 vs 0.83829, a public tie, matching the OOF gap of −0.000035. It stays a CP2/CP3 pool question.
+- RM5 vs RM5s1 on public: 0.83816 vs 0.83815. The seed noise is as small on public as on OOF.
+- Rank 477 / 1390: the field grew, and our best is still 0.83829.
+- **Banked backlog:** tonight's auto-fill (L3TP B7 L3TA RM5e4 RM7) uses the last 5 banked runs. Dec 12 has nothing yet.
+- **GPU:** ~5.4 h are left this week, reset Dec 12 00:00Z, and nothing is planned. Proposed but not pre-registered: TabM on RM5's input view.
+- Dashboard: the "In flight and next" panel now also lists `experiments/next_steps.csv` (when / track / status / item), which is updated at every ritual.
