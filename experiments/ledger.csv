@@ -77,5 +77,10 @@ RM5s1,2,realmlp,RM5,seed,SEED,"0.836782 vs RM5 0.836811 (-0.000029). Two RM seed
 L3TA,2,lookup,L3TEI,probe,NULL,0.836369: +0.000012 vs L3TEI. All-column TE adds nothing to trees. Gate 2 fail
 L3TP,2,lookup,L3FL,probe,NULL,"0.836278: +0.000088 vs L3FL, still below L3TEI. Gate 2 fail"
 GTA,2,glm,G1TE,family,GATE1 PASS / GATE2 FAIL,0.834825: +0.0034 over G1TE (GLM on 27 per-value logits). Gate 2 ADD -0.000228: fail. Public 0.83654
-B7,2,blend,B6,blend,TIE,"0.837223: B6 legs + RM5e4. +0.00004 over B6, a tie: B6 stays (ties go to the simpler)"
+B7,2,blend,B6,blend,TIE,"0.837223: B6 legs + RM5e4. +0.00004 over B6, a tie: B6 stays (ties go to the simpler). Public 0.83833 (+0.00004 vs B6, 0.2 SD: tie)"
 B8,2,blend,B6,blend,NEAR-TIE,"0.837148: TF1 + RM5 only (B6 minus TE1). -0.000035 vs B6. B6 vs B8 is a CP2/CP3 pool question. Public 0.83827 (vs B6 0.83829: tie, as OOF said)"
+B9,3,blend,B7,blend,RUNNING,"Pre-reg: stack TE1 + TF1 + all 7 RealMLP runs, C 0.01. PREDICT +0.00002 to +0.00008 over B7"
+B10,3,blend,B9,blend,RUNNING,"Pre-reg: Caruana climb on B9's legs (method twin). PREDICT |diff| <= 0.00003"
+B11,3,blend,B9,blend,RUNNING,"Pre-reg: B9 + every Gate-2 failure (TD1 CB0 CB1 L3TEI GTA). PREDICT tie with B9"
+RMNT,3,realmlp,RM5,probe,RUNNING,"Pre-reg: RM5 with no TE (raw + floor cats + int flags). PREDICT solo 0.8355-0.8363, Gate 2 ADD +0.00002 to +0.00008"
+RM5e2,3,realmlp,RM5,probe,RUNNING,"Pre-reg: RM5 at 2 epochs (RM5e4's other side). PREDICT solo -0.0001 to -0.0003, ADD +0.00002 to +0.00005"

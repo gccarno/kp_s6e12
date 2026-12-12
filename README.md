@@ -657,3 +657,24 @@ Scheduler 23:15Z Dec 10: RM6 0.83812 · RM3 0.83810 · **B8 0.83827** · RM5s1 0
 - **Banked backlog:** tonight's auto-fill (L3TP B7 L3TA RM5e4 RM7) uses the last 5 banked runs. Dec 12 has nothing yet.
 - **GPU:** ~5.4 h are left this week, reset Dec 12 00:00Z, and nothing is planned. Proposed but not pre-registered: TabM on RM5's input view.
 - Dashboard: the "In flight and next" panel now also lists `experiments/next_steps.csv` (when / track / status / item), which is updated at every ritual.
+
+### 2026-12-12 — Dec 11 public reads; Phase 3 (a) pre-registered (fill the Dec 12 slots)
+
+Scheduler 23:15Z Dec 11: **B7 0.83833** (new public best) · RM7 0.83815 · RM5e4 0.83811 · L3TA 0.83789 · L3TP 0.83778.
+- B7 vs B6: +0.00004 on public (0.2 paired SD), +0.00004 on OOF. A tie on both, so B6 stays (ties go to the simpler).
+- RM7/RM5e4 sit at RM5's level, and L3TA/L3TP below L3TEI, all as OOF said. Rank 506 / 1491.
+- GPU: about 5.4 h of the Dec 5–11 week went unused (the TabM proposal was never approved). The new week has 30 h and resets Dec 19.
+
+**Phase 3 (a), pre-registered** (the user asked for more models to fill the idle slots). The aim is to put every slot to use while testing the one thing Gate 2 has rewarded: diversity among smooth models.
+
+| Tag | Where | What | Twin | Prediction | Gate |
+|---|---|---|---|---|---|
+| B9 | oci-free CPU | stack TE1 TF1 + all 7 RealMLP runs, C 0.01 | B7 | +0.00002 to +0.00008 over B7 | vs B7 (informative) |
+| B10 | oci-free CPU | Caruana climb on B9's legs | B9 | \|diff\| ≤ 0.00003 | method check |
+| B11 | oci-free CPU | B9 + every Gate-2 failure (TD1 CB0 CB1 L3TEI GTA) | B9 | tie ±0.00003 | vs B9 |
+| RMNT | Kaggle T4 | RM5 with te_cols [] | RM5 | solo 0.8355–0.8363; ADD +0.00002 to +0.00008 | Gate 2 vs {TE1, TF1, RM5} |
+| RM5e2 | Kaggle T4 | RM5 at 2 epochs | RM5 | solo −0.0001 to −0.0003; ADD +0.00002 to +0.00005 | Gate 2 |
+
+Mechanisms: (B9) RM5e4 added despite a worse solo score, so RealMLP runs carry partly independent errors. (B11) Gate 2 tests one leg at a time, and joint addition is untested. (RMNT) every pool leg sees the label through TE or the LM; a RealMLP that never sees a TE rate should err differently. (RM5e2) training length moved the error pattern in RM5e4.
+Why not more tree models on the VM: every tree feature probe in Phase 2 was null, and the 2-core VM is too slow for neural nets. The VM therefore does the stacks and the watching, and the GPU does the models.
+Scripts: `scripts/vm_dec12_p3a_cpu.sh` (cpu5) and `scripts/vm_dec12_p3a_gpu.sh` (gpu5). All five are auto-filled at 23:15Z. Next (Dec 13): a TabM learner on RM5's view, then B12.
