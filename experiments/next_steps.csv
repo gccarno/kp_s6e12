@@ -1,7 +1,7 @@
 when,track,status,item
-Dec 12 ~03Z,cpu,RUNNING,"oci-free cpu5: stacks B9 (wide RealMLP), B10 (climb twin), B11 (kitchen sink); minutes each"
-Dec 12 by ~22Z,gpu,RUNNING,"oci-free gpu5 -> Kaggle T4: RMNT (RealMLP without TE), RM5e2 (2 epochs); Gate 2 vs {TE1, TF1, RM5}"
-Dec 12 23:15Z,submissions,QUEUED,"Scheduler auto-fill: B9 B10 B11 + RMNT RM5e2 if they land (5/5)"
+Dec 12 02:42Z,cpu,DONE,"B9 0.837214, B10 0.837224, B11 0.837247: ties under gate"
+Dec 12 02:50Z,gpu,DONE,"RMNT 0.836556, RM5e2 0.836688: both Gate 2 fail vs {TE1, TF1, RM5}"
+Dec 12 23:15Z,submissions,QUEUED,"Scheduler auto-fill 5/5: RM5e2 RMNT B11 B10 B9"
 Dec 13,gpu,PLANNED,"TabM (pytabkit) learner on RM5's view: needs a new learner + pre-registration; B12 = B6 pool + Gate-2 passers"
 Dec 12,checkpoint,DECISION,"CP2: adopted tree base (L3TEI), Final-A pool (B6 {TE1, TF1, RM5}), Phase 4 timing. Default by Dec 13 12:00Z"
 Dec 12-18,gpu,PLANNED,"GPU W3 (30 h, resets Dec 19): smooth models on lookup views (RealMLP family, TabM, FT-Transformer)"

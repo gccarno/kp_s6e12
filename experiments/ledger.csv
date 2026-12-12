@@ -82,5 +82,5 @@ B8,2,blend,B6,blend,NEAR-TIE,"0.837148: TF1 + RM5 only (B6 minus TE1). -0.000035
 B9,3,blend,B7,blend,TIE,0.837214: -0.000009 vs B7 (pred +0.00002 to +0.00008: miss). Adding RealMLP runs past RM5e4 adds nothing; the rank-mean curve falls after leg 4. Dec 12 slot
 B10,3,blend,B9,blend,TIE,"0.837224: = B7; the climb keeps 4 legs (TF1 x2, TE1, RM7, RM5e4). |B10-B9| 0.00001 (pred hit). Dec 12 slot"
 B11,3,blend,B9,blend,TIE (best OOF),"0.837247: +0.000033 vs B9 (pred tie +-0.00003: edge), +0.000024 vs B7. Failures add a little jointly (TD1, CB1, L3TEI get weight), well under the 0.00025 gate. Dec 12 slot"
-RMNT,3,realmlp,RM5,probe,RUNNING,"Pre-reg: RM5 with no TE (raw + floor cats + int flags). PREDICT solo 0.8355-0.8363, Gate 2 ADD +0.00002 to +0.00008"
-RM5e2,3,realmlp,RM5,probe,RUNNING,"Pre-reg: RM5 at 2 epochs (RM5e4's other side). PREDICT solo -0.0001 to -0.0003, ADD +0.00002 to +0.00005"
+RMNT,3,realmlp,RM5,probe,GATE2 FAIL,"0.836556: -0.000255 vs RM5 (pred 0.8355-0.8363: hit). Gate 2 ADD -0.000022, SWAP -0.000050: no TE makes it weaker, not different enough. Dec 12 slot"
+RM5e2,3,realmlp,RM5,probe,GATE2 FAIL,0.836688: -0.000123 vs RM5 (pred -0.0001 to -0.0003: hit). Gate 2 ADD -0.000035: fail. Training length is not a diversity axis on its own. Dec 12 slot
