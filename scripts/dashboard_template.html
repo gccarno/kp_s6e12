@@ -137,6 +137,15 @@ nav.tabs a:hover, nav.tabs a:focus-visible { color: var(--accent); outline: none
       </section>
     </div>
 
+    <section id="subsec">
+      <h2>Daily submissions</h2>
+      <p class="how" id="subnote"></p>
+      <div class="grid2">
+        <div class="chart"><canvas id="subdays" aria-label="Submissions used and left per day"></canvas></div>
+        <div class="scroll"><table id="subtab"></table></div>
+      </div>
+    </section>
+
     <section id="gpusec">
       <h2>Kaggle GPU quota</h2>
       <p class="how" id="gpunote"></p>
@@ -254,6 +263,8 @@ $("#tiles").innerHTML = [
   D.lb ? ["", "Public rank", `${D.lb.rank} / ${D.lb.teams}`, `top ${Math.round(100 * D.lb.rank / D.lb.teams)}% · ours ${f5(D.lb.score)} · #1 ${f5(D.lb.top1)} · ${D.lb.snapshot_utc}`] : null,
   D.gpu ? [(D.gpu.quota_hours - D.gpu.used_hours) > 6 && gpuDaysLeft() <= 2 ? "warn" : "", "GPU this week", `${D.gpu.used_hours.toFixed(1)} / ${D.gpu.quota_hours} h`,
            `resets ${gpuReset()} · ${(D.gpu.quota_hours - D.gpu.used_hours).toFixed(1)} h left · ${D.gpu.in_flight.filter(k => k.status === "RUNNING").length} running`] : null,
+  D.subs ? [D.subs.tonight.length < D.subs.left_today ? "warn" : "", "Slots today", `${D.subs.used_today} / ${D.subs.daily_limit} used`,
+            `${D.subs.left_today} left · ${D.subs.tonight.length} banked for 23:15 UTC · ${D.subs.left_overall} left in the contest`] : null,
   ["", "Submissions", D.subs_used, D.final ? `${D.subs_unique} distinct runs, of ${D.subs_total} possible` : `of ${D.subs_total} possible (${D.daily_limit} per day)`],
   ["", "Runs logged", D.n_runs, `${D.rows.filter(r => r.verdict === "RUNNING").length} running now`],
 ].filter(Boolean).map(([k, l, b, s]) => `<div class="tile ${k}"><span>${l}</span><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join("");
@@ -408,6 +419,34 @@ function drawExp() {
       plugins: { legend: { labels: { boxWidth: 12, filter: i => i.text !== "" } }, tooltip: { callbacks: { label: i => i.raw.tag ? `${i.raw.tag}: OOF ${i.raw.x.toFixed(6)} · public ${i.raw.y.toFixed(5)}` : "" } } } }
   }));
 }
+function drawSubs() {
+  const S = D.subs;
+  if (!S) { $("#subsec").hidden = true; return; }
+  const acc = css("--accent"), muted = css("--muted"), line = css("--line");
+  const idle = S.left_today - S.tonight.length;
+  $("#subnote").textContent = `Today (${S.today} UTC): ${S.used_today} of ${S.daily_limit} slots used, ${S.left_today} left. `
+    + `The 23:15 UTC scheduler on oci-free would submit ${S.tonight.length} tonight`
+    + (idle > 0 ? `, so ${idle} slot(s) go idle unless more runs are banked. ` : ". ")
+    + `Contest so far: ${S.total_used} submissions, ${S.total_unused} slot(s) left idle on past days, ${S.left_overall} still available to Dec 31. `
+    + `Slots don't roll over; days are UTC. Counts come from the Kaggle submissions table (errors count too), snapshot ${S.snapshot_utc} UTC; `
+    + `tonight's list is from the ${S.tonight_source}.`;
+  charts.push(new Chart($("#subdays"), {
+    type: "bar",
+    data: { labels: S.days.map(d => d.date.slice(5)), datasets: [
+      { label: "used", data: S.days.map(d => d.used), backgroundColor: acc, stack: "s" },
+      { label: "left / unused", data: S.days.map(d => d.left), backgroundColor: line, stack: "s" },
+    ] },
+    options: { maintainAspectRatio: false, animation: false,
+      scales: { x: { stacked: true }, y: { stacked: true, min: 0, max: S.daily_limit, ticks: { stepSize: 1 }, title: { display: true, text: "slots" } } },
+      plugins: { legend: { labels: { boxWidth: 12 } } } }
+  }));
+  const r = S.tonight.map((p, i) => [i + 1, p.tag, p.oof.toFixed(6), p.src, p.description]);
+  $("#subtab").innerHTML = "<thead><tr><th>#</th><th>Tonight</th><th class=num>OOF</th><th>Source</th><th>Description</th></tr></thead><tbody>"
+    + (r.length ? r.map(x => `<tr><td>${x[0]}</td><td class=mono>${esc(x[1])}</td><td class="num mono">${x[2]}</td><td>${esc(x[3])}</td><td>${esc(x[4])}</td></tr>`).join("")
+                : `<tr><td colspan=5>Nothing banked for tonight.</td></tr>`)
+    + (idle > 0 ? `<tr><td colspan=5><b>${idle} slot(s) idle</b></td></tr>` : "")
+    + (S.banked_beyond.length ? `<tr><td colspan=5>${S.banked_beyond.length} more banked for later nights</td></tr>` : "") + "</tbody>";
+}
 function drawGpu() {
   const G = D.gpu;
   if (!G) { $("#gpusec").hidden = true; return; }
@@ -488,7 +527,7 @@ function draw() {
   if (!window.Chart) return;
   charts.forEach(ch => ch.destroy()); charts = [];
   theme();
-  if (cur === "experiments") { drawExp(); drawGpu(); drawLb(); } else if (cur === "eda") drawEda();
+  if (cur === "experiments") { drawExp(); drawSubs(); drawGpu(); drawLb(); } else if (cur === "eda") drawEda();
 }
 
 // ================= tabs

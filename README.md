@@ -682,3 +682,18 @@ Scripts: `scripts/vm_dec12_p3a_cpu.sh` (cpu5) and `scripts/vm_dec12_p3a_gpu.sh` 
 **Phase 3 (a) CPU results** (02:42Z, oci-free): B9 **0.837214** (−0.000009 vs B7; prediction missed) · B10 **0.837224** (climb keeps TF1×2, TE1, RM7, RM5e4; method check passed) · B11 **0.837247** (+0.000033 vs B9, at the edge of the predicted tie). All are under the 0.00025 gate. The rank-mean curve peaks at 4 legs (TE1 TF1 RM5 RM5e4) and falls after that. More RealMLP runs carry nothing new, and the failed legs add only jointly and only a little. All three go out tonight as OOF→LB fit points. GPU legs RMNT and RM5e2 launched 02:40Z.
 
 **Phase 3 (a) GPU results** (02:50Z, Kaggle T4): RMNT **0.836556** (solo prediction hit) and RM5e2 **0.836688** (−0.000123 vs RM5, prediction hit). **Both fail Gate 2** vs {TE1, TF1, RM5} (ADD −0.000022 / −0.000035). Taking TE away makes RealMLP weaker without making it different enough, and a shorter training run adds nothing (RM5e4's marginal pass looks like noise at 2.7 SD). The realmlp axis is closed for input and length variants. The next diversity has to come from a new model type (TabM). All five Phase 3 (a) runs go out tonight.
+
+### 2026-12-13 — Dec 12 public reads; slot panel on the dashboard; TabM pre-registered (Phase 3 a2)
+
+Scheduler 23:15Z Dec 12: B9 **0.83832** · B10 **0.83832** · B11 **0.83832** · RM5e2 0.83802 · RMNT 0.83787. The three stacks tie B7 (0.83833) on public, as their OOF said (all within 0.000033). RMNT and RM5e2 sit below RM5 (0.83816), in the same order as OOF.
+
+**Dashboard:** new `scripts/subs_snapshot.py` (a ritual step, before dashboard.py) writes `reports/subs_latest.json`. It holds slots used and left per UTC day, taken from the Kaggle submissions table, and tonight's run order, read from the oci-free scheduler (`submit_scheduler.py list`) with a laptop estimate as fallback. The dashboard shows a "Slots today" tile (it turns amber when tonight's banked runs don't fill the slots that are left) and a "Daily submissions" section with the per-day chart and tonight's list. Contest so far: 60 of 60 slots used, none idle.
+**Fix:** `GPU_LEARNERS` lacked `realmlp`, so gpu_snapshot never counted RealMLP kernels. Added `realmlp` and `tabm`.
+
+**TM1, pre-registered.** TabM-D (pytabkit 1.8.0, the package the RealMLP kernels already install), on RM5's exact input view. Strict twin of RM5: `learner` is the only key that changes.
+- HYPOTHESIS: TabM is a second smooth family. It has 32 BatchEnsemble members sharing one backbone, with piecewise-linear numeric embeddings; RealMLP has 8 jointly trained MLPs with PLR embeddings. On the same lookup view, TabM should err differently from RM5.
+- MECHANISM: Gate 2 has only rewarded smooth models on lookup views, and the RealMLP variants are exhausted (RM7, RM5e4, RM5s1, RMNT, RM5e2). New diversity has to come from a new family.
+- PREDICT: solo 0.8360–0.8368; Gate 2 ADD +0.00003 to +0.00012 vs {TE1, TF1, RM5}.
+- GATE: Gate 2 (ADD > 2 SD, SWAP > 0). **B12** = TE1 + TF1 + RM5 + TM1 (C 0.01) is built only if it passes; its prediction is +0.00003 to +0.00012 over B6.
+- Settings (`tabm_params`): tabm-mini, k 32, PWL embeddings (48 bins, d 16), 3×512 blocks, dropout 0.1, lr 2e-3, batch 1024, at most 20 epochs with patience 4, AMP. The best epoch is chosen on the validation fold by 1−AUC. TabM one-hots categoricals, so categoricals over 128 levels are dropped: on this view that is only `fl_monthly_income` (5,446 levels), and `monthly_income` stays in as a numeric and through its TE.
+- Smoke test (laptop CPU, 5%, 2 folds, 2 epochs): OOF 0.830778, end to end. Chain: `scripts/vm_dec13_p3a2_gpu.sh` (gpu6). TM1 and B12 are auto-filled tonight ahead of the old L3 probes.

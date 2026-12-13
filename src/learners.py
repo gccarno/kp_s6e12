@@ -131,6 +131,9 @@ def fit_predict(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
     if name == "realmlp":
         return _fit_predict_realmlp(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat)
 
+    if name == "tabm":
+        return _fit_predict_tabm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat)
+
     if name == "tabpfn":
         return _fit_predict_tabpfn(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat)
 
@@ -170,6 +173,43 @@ def _fit_predict_realmlp(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
         return D
 
     m = RealMLP_TD_Classifier(random_state=cfg["model_seed"], **p)
+    m.fit(frame(Xtr), np.asarray(ytr), frame(Xva), np.asarray(yva))
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    return m.predict_proba(frame(Xva))[:, 1], m.predict_proba(frame(Xte))[:, 1], 0
+
+
+def _fit_predict_tabm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
+    """pytabkit's TabM-D (Gorishniy et al. 2025): one MLP backbone shared by k ensemble
+    members that differ only by rank-1 adapters (BatchEnsemble), trained jointly, with
+    piecewise-linear embeddings for numerics. Phase 3 (README 2026-12-13): a second smooth
+    family on RealMLP's (RM5's) input view, because Gate 2 has only ever rewarded smooth
+    models on lookup views. Same package as RealMLP (pytabkit==1.8.0).
+
+    TabM one-hot encodes every categorical, so a categorical with more than max_cat_levels
+    levels is dropped from the TabM input (on RM5's view that is fl_monthly_income, 5,446
+    levels; monthly_income itself stays in as a numeric and through its TE). The validation
+    fold picks the best epoch (val_metric 1-AUC, early stopping on patience), like GBDT
+    early stopping."""
+    import torch
+    from pytabkit import TabM_D_Classifier
+    p = dict(cfg["tabm_params"])
+    max_lv = p.pop("max_cat_levels")
+    p.setdefault("device", "cuda" if torch.cuda.is_available() else "cpu")
+    cats = [c for c in feats_cat if c in Xtr.columns]
+    drop = [c for c in cats if len(Xtr[c].cat.categories) > max_lv]
+    keep_cats = [c for c in cats if c not in drop]
+    if drop:
+        print(f"tabm: dropping {drop} (> {max_lv} levels)", flush=True)
+
+    def frame(X):
+        D = X.drop(columns=drop)
+        for c in D.columns:
+            if c not in keep_cats:
+                D[c] = D[c].astype("float32")
+        return D
+
+    m = TabM_D_Classifier(random_state=cfg["model_seed"], **p)
     m.fit(frame(Xtr), np.asarray(ytr), frame(Xva), np.asarray(yva))
     if torch.cuda.is_available():
         torch.cuda.empty_cache()

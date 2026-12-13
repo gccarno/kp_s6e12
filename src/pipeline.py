@@ -44,7 +44,7 @@ OUT_DIR = Path(os.environ.get("KOUT", "/kaggle/working" if ON_KAGGLE else
 # ---------------------------------------------------------------------- config
 DEFAULTS = {
     "run_tag": "baseline",
-    "learner": "lgb",                # lgb | xgb | cat | glm | mlp | realmlp | tabpfn | tabicl | llm
+    "learner": "lgb",                # lgb | xgb | cat | glm | mlp | realmlp | tabm | tabpfn | tabicl | llm
     "model_seed": SEED,
     "seed_bag": 1,                   # average this many model seeds inside each fold
     "n_folds": N_FOLDS,
@@ -221,6 +221,17 @@ DEFAULTS = {
                        "add_front_scale": False, "bias_init_mode": "neg-uniform-dynamic-2",
                        "tfms": ["one_hot", "median_center", "robust_scale",
                                 "smooth_clip", "embedding", "l2_normalize"]},
+    # tabm (learners._fit_predict_tabm): pytabkit TabM-D. tabm-mini (shared first layer, k=32
+    # members) with piecewise-linear numeric embeddings, the pytabkit HPO-space centre;
+    # batch 1024 and a 20-epoch cap (patience 4) bound a 560k-row fold to ~10 T4-minutes.
+    # max_cat_levels is ours, not pytabkit's: categoricals above it are dropped (see learner).
+    "tabm_params": {"verbosity": 0, "val_metric_name": "1-auc_ovr",
+                    "arch_type": "tabm-mini", "tabm_k": 32,
+                    "num_emb_type": "pwl", "num_emb_n_bins": 48, "d_embedding": 16,
+                    "d_block": 512, "n_blocks": 3, "dropout": 0.1,
+                    "lr": 2e-3, "weight_decay": 0.0, "batch_size": 1024,
+                    "n_epochs": 20, "patience": 4, "allow_amp": True,
+                    "tfms": ["quantile_tabr"], "max_cat_levels": 128},
     "tabpfn_params": {"batch": 32768, "chunk": 16384,
                       "ckpt": "tabpfn-v3.5-20260909.safetensors"},
     # Phase 5 TabICL v2 (learners._fit_predict_tabicl): stratified context rows per fold,
