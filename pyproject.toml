@@ -21,3 +21,8 @@ dependencies = [
 dev = [
     "pytest>=9.1.1",
 ]
+nn = [
+    "pytabkit==1.8.0",
+    "skorch==1.4.0",
+    "torch==2.15.0",
+]

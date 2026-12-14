@@ -44,7 +44,7 @@ OUT_DIR = Path(os.environ.get("KOUT", "/kaggle/working" if ON_KAGGLE else
 # ---------------------------------------------------------------------- config
 DEFAULTS = {
     "run_tag": "baseline",
-    "learner": "lgb",                # lgb | xgb | cat | glm | mlp | realmlp | tabm | tabpfn | tabicl | llm
+    "learner": "lgb",                # lgb | xgb | cat | glm | mlp | realmlp | tabm | ftt | tabr | node | tabpfn | tabicl | llm
     "model_seed": SEED,
     "seed_bag": 1,                   # average this many model seeds inside each fold
     "n_folds": N_FOLDS,
@@ -232,6 +232,19 @@ DEFAULTS = {
                     "lr": 2e-3, "weight_decay": 0.0, "batch_size": 1024,
                     "n_epochs": 20, "patience": 4, "allow_amp": True,
                     "tfms": ["quantile_tabr"], "max_cat_levels": 128},
+    # Phase 3 (b) families (README 2026-12-14), all on RM5's view. ftt / tabr: pytabkit
+    # FTT_D and RealTabR_D defaults except batch 1024 (FTT lr scaled 1e-4 -> 3e-4 with it)
+    # and a 12-epoch cap with patience 3, which bound a 560k-row fold on a T4. tabr
+    # freezes its retrieval contexts after 4 epochs (pytabkit's FREEZE variant: speed).
+    "ftt_params": {"verbosity": 0, "val_metric_name": "1-auc_ovr", "batch_size": 1024,
+                   "lr": 3e-4, "max_epochs": 12, "es_patience": 3, "max_cat_levels": None},
+    "tabr_params": {"verbosity": 0, "val_metric_name": "1-auc_ovr", "batch_size": 1024,
+                    "n_epochs": 12, "patience": 3, "freeze_contexts_after_n_epochs": 4,
+                    "max_cat_levels": 16, "onehot_cats": True},
+    # node (src/node.py): our torch NODE, sized for the 2-core oci-free CPU.
+    "node_params": {"n_layers": 2, "n_trees": 256, "depth": 6, "tree_dim": 2,
+                    "input_dropout": 0.0, "lr": 1e-3, "batch_size": 1024, "epochs": 10,
+                    "patience": 2, "max_onehot": 16, "init_rows": 4096, "threads": 0},
     "tabpfn_params": {"batch": 32768, "chunk": 16384,
                       "ckpt": "tabpfn-v3.5-20260909.safetensors"},
     # Phase 5 TabICL v2 (learners._fit_predict_tabicl): stratified context rows per fold,
@@ -263,7 +276,8 @@ DEFAULTS = {
                       "kv_cache": False, "ckpt": "tabicl-classifier-v2-20260212.ckpt"},
 }
 DICT_KEYS = ["lgb_params", "xgb_params", "cat_params", "glm_params", "teacher_params",
-             "teacher_cat_params", "mlp_params", "tabpfn_params", "tabicl_params", "llm_params"]
+             "teacher_cat_params", "mlp_params", "tabpfn_params", "tabicl_params", "llm_params",
+             "ftt_params", "tabr_params", "node_params"]
 
 
 def load_cfg(override=None):

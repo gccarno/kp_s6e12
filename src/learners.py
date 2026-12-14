@@ -134,6 +134,18 @@ def fit_predict(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
     if name == "tabm":
         return _fit_predict_tabm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat)
 
+    if name == "ftt":
+        return _fit_predict_pytabkit(cfg, "FTT_D_Classifier", "ftt_params",
+                                     Xtr, ytr, Xva, yva, Xte, feats_cat)
+
+    if name == "tabr":
+        return _fit_predict_pytabkit(cfg, "RealTabR_D_Classifier", "tabr_params",
+                                     Xtr, ytr, Xva, yva, Xte, feats_cat)
+
+    if name == "node":
+        from node import fit_predict_node
+        return fit_predict_node(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat)
+
     if name == "tabpfn":
         return _fit_predict_tabpfn(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat)
 
@@ -210,6 +222,46 @@ def _fit_predict_tabm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
         return D
 
     m = TabM_D_Classifier(random_state=cfg["model_seed"], **p)
+    m.fit(frame(Xtr), np.asarray(ytr), frame(Xva), np.asarray(yva))
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    return m.predict_proba(frame(Xva))[:, 1], m.predict_proba(frame(Xte))[:, 1], 0
+
+
+def _fit_predict_pytabkit(cfg, cls_name, key, Xtr, ytr, Xva, yva, Xte, feats_cat):
+    """Phase 3 (b): further pytabkit families on RM5's view, set up like TabM (validation
+    fold picks the best epoch by 1-AUC; categoricals stay pandas 'category', everything else
+    float32). `max_cat_levels` (ours; None keeps all) drops wider categoricals.
+      ftt  FTT_D (Gorishniy et al. 2021): every column becomes a token and self-attention
+           mixes them, so interactions are learned per row instead of by fixed layers.
+      tabr RealTabR_D (Gorishniy et al. 2024 + Holzmueller's RealMLP tricks): each row
+           retrieves its nearest training rows in a learned space and reads their labels,
+           i.e. an explicit learned lookup, the structure this dataset keeps rewarding."""
+    import torch
+    import pytabkit
+    p = dict(cfg[key])
+    max_lv = p.pop("max_cat_levels", None)
+    # onehot_cats: we one-hot categoricals (<= max_cat_levels) as float columns and pass no
+    # native categorical. tabr needs it: pytabkit 1.8.0's TabR imputes categoricals with
+    # SimpleImputer(fill_value=nan), which sklearn 1.9 answers by dropping every column.
+    onehot = p.pop("onehot_cats", False)
+    p.setdefault("device", "cuda" if torch.cuda.is_available() else "cpu")
+    cats = [c for c in feats_cat if c in Xtr.columns]
+    drop = [c for c in cats if max_lv is not None and len(Xtr[c].cat.categories) > max_lv]
+    keep_cats = [c for c in cats if c not in drop]
+    if drop:
+        print(f"{cfg['learner']}: dropping {drop} (> {max_lv} levels)", flush=True)
+
+    def frame(X):
+        D = X.drop(columns=drop)
+        for c in D.columns:
+            if c not in keep_cats:
+                D[c] = D[c].astype("float32")
+        if onehot and keep_cats:
+            D = pd.get_dummies(D, columns=keep_cats, dtype="float32")
+        return D
+
+    m = getattr(pytabkit, cls_name)(random_state=cfg["model_seed"], **p)
     m.fit(frame(Xtr), np.asarray(ytr), frame(Xva), np.asarray(yva))
     if torch.cuda.is_available():
         torch.cuda.empty_cache()

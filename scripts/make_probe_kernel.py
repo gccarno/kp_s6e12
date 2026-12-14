@@ -50,14 +50,15 @@ INSTALL = """import importlib.metadata as _md
 def _vers():
     return {p: _md.version(p) for p in ("numpy", "pandas", "scikit-learn", "torch")}
 _before = _vers()
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", PIP_SPEC], check=True)
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", *PIP_SPEC.split()], check=True)
 _after = _vers()
 print("pip installed", PIP_SPEC, "| pinned stack", _before)
 if _after != _before:
     raise RuntimeError(f"pip changed the pinned stack: {_before} -> {_after}")
 
 """
-PIP = {"tabpfn": "tabpfn==9.0.0", "tabicl": "tabicl==2.1.1", "realmlp": "pytabkit==1.8.0", "tabm": "pytabkit==1.8.0"}
+PIP = {"tabpfn": "tabpfn==9.0.0", "tabicl": "tabicl==2.1.1", "realmlp": "pytabkit==1.8.0", "tabm": "pytabkit==1.8.0",
+       "ftt": "pytabkit==1.8.0 skorch==1.4.0", "tabr": "pytabkit==1.8.0"}
 # Learners that need no pip install but download weights from Hugging Face (GPT-2).
 NET = {"llm"}
 

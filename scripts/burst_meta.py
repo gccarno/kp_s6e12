@@ -15,7 +15,7 @@ logit becomes LightGBM's init_score, so the trees (lr 0.01, 7 leaves) only learn
 linear stack is systematically wrong, from the logits plus the raw columns. The stopping
 fold is outside the stack's fit, so early stopping stays honest.
 """
-import json, sys, time
+import json, os, sys, time
 from pathlib import Path
 
 import lightgbm as lgb
@@ -25,7 +25,8 @@ from scipy.stats import rankdata
 
 PARAMS = {"objective": "binary", "metric": "auc", "learning_rate": 0.03, "num_leaves": 15,
           "min_data_in_leaf": 200, "feature_fraction": 0.5, "bagging_fraction": 0.8,
-          "bagging_freq": 1, "lambda_l2": 10.0, "num_threads": 16, "verbose": -1, "seed": 42}
+          "bagging_freq": 1, "lambda_l2": 10.0,
+          "num_threads": int(os.environ.get("META_THREADS", 16)), "verbose": -1, "seed": 42}
 
 
 def auc(s, y):

@@ -697,3 +697,35 @@ Scheduler 23:15Z Dec 12: B9 **0.83832** · B10 **0.83832** · B11 **0.83832** ·
 - GATE: Gate 2 (ADD > 2 SD, SWAP > 0). **B12** = TE1 + TF1 + RM5 + TM1 (C 0.01) is built only if it passes; its prediction is +0.00003 to +0.00012 over B6.
 - Settings (`tabm_params`): tabm-mini, k 32, PWL embeddings (48 bins, d 16), 3×512 blocks, dropout 0.1, lr 2e-3, batch 1024, at most 20 epochs with patience 4, AMP. The best epoch is chosen on the validation fold by 1−AUC. TabM one-hots categoricals, so categoricals over 128 levels are dropped: on this view that is only `fl_monthly_income` (5,446 levels), and `monthly_income` stays in as a numeric and through its TE.
 - Smoke test (laptop CPU, 5%, 2 folds, 2 epochs): OOF 0.830778, end to end. Chain: `scripts/vm_dec13_p3a2_gpu.sh` (gpu6). TM1 and B12 are auto-filled tonight ahead of the old L3 probes.
+
+**TM1 result** (02:41Z Dec 13, Kaggle T4): **0.836610** solo (prediction hit). **Gate 2 fail** vs {TE1, TF1, RM5}: ADD +0.000025 ± 0.000013 (1.9 SD), SWAP +0.000026. B12 not built. A second MLP family on RM5's view is too close to RM5; the tabm axis is closed. The CP2 default applied at Dec 13 12:00Z (tree base L3TEI; Final-A pool = B6's legs).
+
+### 2026-12-14 — Dec 13 public reads; Phase 3 (b) pre-registered (user: "run more jobs… start the next model family… keep running things on the oracle VM… NODE… model combinations on the VM")
+
+Scheduler 23:15Z Dec 13: TM1 · L3RI **0.83758** · L3CD 0.83756 · L3FL 0.83752 · L3SG 0.83734. Rank 601 / 1702 (B7 0.83833; #100 0.83900).
+Nothing ran from 02:41Z Dec 13 to now, and only ~2 of the week's 30 GPU hours are used (resets Dec 19).
+
+**Environment:** a new optional dependency group `nn` (`torch==2.15.0`, `pytabkit==1.8.0`, `skorch==1.4.0`). The lock only adds packages; the pinned stack (numpy, pandas, sklearn, lightgbm…) is unchanged. On oci-free (aarch64, 2 cores): `uv sync --group nn --inexact`. Kernels pip-install the same packages behind the pinned-stack guard (multi-package `PIP_SPEC` now splits).
+
+**Phase 3 (b), pre-registered.** Three new families on RM5's exact view (strict twins of RM5: only `learner` changes), plus combinations on the VM.
+
+| Tag | Where | What | Twin | Prediction | Gate |
+|---|---|---|---|---|---|
+| FT1 | Kaggle T4 | FT-Transformer (pytabkit FTT_D, d 192, 3 layers, 8 heads) | RM5 | solo 0.8358–0.8368; ADD 0 to +0.00010 | Gate 2 vs {TE1, TF1, RM5} |
+| TR1 | Kaggle T4 | RealTabR (retrieval of 96 nearest rows) | RM5 | solo 0.8350–0.8368; ADD +0.00003 to +0.00015 | Gate 2 |
+| NO1 | oci-free CPU | NODE (our torch code, 2 × 256 oblivious trees, depth 6) | RM5 | solo 0.8340–0.8365; ADD 0 to +0.00010 | Gate 2 |
+| B13 | oci-free | stack B11's 14 legs + TM1, C 0.01 | B11 | +0 to +0.00003 | informative |
+| M1 | oci-free | L2 stack TE1 TF1 RM5 + LightGBM on its residual (logits + raw columns), nested | B6 | −0.00005 to +0.00008 | 0.00025 |
+| M2 | oci-free | M1's method on B13's 15 legs | B13 | −0.00005 to +0.00008 | 0.00025 |
+| B14 | oci-free | B6 legs + every Phase 3 (b) leg passing Gate 2 (only if one passes) | B6 | +0.00003 to +0.00015 | 0.00025 |
+| B15 | oci-free | B13's legs + FT1 TR1 NO1 | B13 | +0 to +0.00008 | informative |
+
+Mechanisms:
+- (FT1) Attention mixes column tokens per row, so the interactions it learns are row-specific; RealMLP and TabM learn fixed ones. TM1 failed for being an MLP like RM5, and FTT's mixing is structurally different.
+- (TR1) Retrieval: each row finds its nearest training rows and reads their labels. That is an explicit learned lookup, the structure this dataset keeps rewarding (TE1, the floor categoricals in RM2+).
+- (NO1) NODE is a tree ensemble trained by gradient descent. It splits on thresholds like the GBDT legs, but learns them jointly like the NN legs. No differentiable-tree model is in the pool. Our own implementation (`src/node.py`, unit-tested in `tests/test_node.py`, including a gradient check of entmax-1.5).
+- (M1/M2) The L2 stack gives each leg one weight everywhere. Trees fit on the stack's residual, from the logits plus the raw columns, could learn where each leg is trustworthy. The prior is weak: S6E11's meta-stackers lost to the L2 stack (playbook §14), but that pool was 180 public legs and this one is 3 (M1) or 15 (M2) of our own.
+- (B13/B15) B11 showed that Gate-2 failures add a little jointly; these test whether TabM and the new families do too.
+
+Settings: `ftt_params` batch 1024, lr 3e-4, ≤ 12 epochs, patience 3. `tabr_params` batch 1024, ≤ 12 epochs, patience 3, contexts frozen after 4 epochs, categoricals ≤ 16 levels one-hot by us (pytabkit 1.8.0's TabR drops every native categorical under sklearn 1.9: its `SimpleImputer(fill_value=nan)` empties the block), wider ones dropped (their information is in the TE columns). `node_params` 2 layers × 256 trees, depth 6, tree_dim 2, Adam lr 1e-3, batch 1024, ≤ 10 epochs, patience 2; numerics rank-gauss, categoricals ≤ 16 levels one-hot. The epoch is always picked on the validation fold by AUC.
+Scripts: `scripts/vm_dec14_p3b_gpu.sh` (gpu7: FT1 and TR1 on two T4s at once, then Gate 2) and `scripts/vm_dec14_p3b_cpu.sh` (cpu6: B13, M1, M2, NO1, then Gate 2 of NO1, B14, B15 after GPU7_DONE). Everything is auto-filled by the scheduler, newest first.
