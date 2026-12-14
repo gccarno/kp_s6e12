@@ -1,7 +1,7 @@
 {
- "snapshot_utc": "2026-12-13 01:12",
+ "snapshot_utc": "2026-12-14 04:04",
  "daily_limit": 5,
- "today": "2026-12-13",
+ "today": "2026-12-14",
  "used_today": 0,
  "left_today": 5,
  "days": [
@@ -67,41 +67,39 @@
   },
   {
    "date": "2026-12-13",
+   "used": 5,
+   "left": 0
+  },
+  {
+   "date": "2026-12-14",
    "used": 0,
    "left": 5
   }
  ],
- "total_used": 60,
+ "total_used": 65,
  "total_unused": 0,
- "left_overall": 95,
+ "left_overall": 90,
  "tonight": [
   {
-   "run_id": "f4acf93a",
-   "tag": "L3FL",
-   "oof": 0.83619,
+   "run_id": "96ff652f",
+   "tag": "M2",
+   "oof": 0.837253,
    "src": "auto",
-   "description": "L3FL: L3TEI + floor(v) of the 11 one-decimal columns as lgb"
+   "description": "M2: M1's method on B13's 15 legs (L2 stack + LightGBM residu"
   },
   {
-   "run_id": "656a6c52",
-   "tag": "L3CD",
-   "oof": 0.836361,
+   "run_id": "6b5400df",
+   "tag": "M1",
+   "oof": 0.837182,
    "src": "auto",
-   "description": "L3CD: L3TEI + fe_career_diffs (age - experience, experience"
+   "description": "M1: L2 stack of TE1 TF1 RM5 (C 0.01) + LightGBM on its resid"
   },
   {
-   "run_id": "4d8225b0",
-   "tag": "L3RI",
-   "oof": 0.836334,
+   "run_id": "cbb6f44e",
+   "tag": "B13",
+   "oof": 0.837259,
    "src": "auto",
-   "description": "L3RI: L3TEI + fe_rel_income (income rank within job level, l"
-  },
-  {
-   "run_id": "43f2ed23",
-   "tag": "L3SG",
-   "oof": 0.836242,
-   "src": "auto",
-   "description": "L3SG: L3TEI + fe_score_gaps (10 pairwise differences of the"
+   "description": "B13: nested L2 logit stack of B11's 14 legs + TM1 (TabM), C"
   },
   {
    "run_id": "0da4739c",
@@ -109,6 +107,13 @@
    "oof": 0.83637,
    "src": "auto",
    "description": "L3NI: L3TEI + fe_int_flags (11 is-whole-number flags + n_int"
+  },
+  {
+   "run_id": "2e64d2c7",
+   "tag": "RM1s",
+   "oof": 0.836418,
+   "src": "auto",
+   "description": "RM1s: RM1 at model_seed 1 (RealMLP seed noise), Kaggle T4"
   }
  ],
  "banked_beyond": [],

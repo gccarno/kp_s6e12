@@ -17,4 +17,4 @@ tabm,closed,,"TM1 (TabM-D on RM5's view) 0.836610, Gate 2 ADD +0.000025 (1.9 SD)
 ftt,open,,"Phase 3 (b): FT-Transformer on RM5's view (FT1), Kaggle T4. Attention mixes column tokens per row; a structurally different smooth model from RealMLP/TabM."
 tabr,open,,"Phase 3 (b): RealTabR on RM5's view (TR1), Kaggle T4. Retrieves the 96 nearest training rows and reads their labels: an explicit learned lookup."
 node,open,,"Phase 3 (b): NODE on RM5's view (NO1), oci-free CPU. Differentiable oblivious trees trained end to end."
-meta,open,,Phase 3 (b): non-linear combinations. M1/M2 = L2 stack + LightGBM on its residual from the logits and raw columns (S6E11's F13 method; meta-stackers lost there on 180 public legs).
+meta,closed,,"M1 (resid+raw LightGBM on the B6 pool) 0.837182 = B6; M2 (same on 15 legs) 0.837253 = B13. Both early-stopped within a minute: past the L2 logit stack, the raw columns carry nothing learnable. S6E11's lesson holds."

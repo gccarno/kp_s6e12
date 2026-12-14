@@ -84,13 +84,13 @@ B10,3,blend,B9,blend,TIE,"0.837224: = B7; the climb keeps 4 legs (TF1 x2, TE1, R
 B11,3,blend,B9,blend,TIE (best OOF),"0.837247: +0.000033 vs B9 (pred tie +-0.00003: edge), +0.000024 vs B7. Failures add a little jointly (TD1, CB1, L3TEI get weight), well under the 0.00025 gate. Public 0.83832"
 RMNT,3,realmlp,RM5,probe,GATE2 FAIL,"0.836556: -0.000255 vs RM5 (pred 0.8355-0.8363: hit). Gate 2 ADD -0.000022, SWAP -0.000050: no TE makes it weaker, not different enough. Public 0.83787"
 RM5e2,3,realmlp,RM5,probe,GATE2 FAIL,0.836688: -0.000123 vs RM5 (pred -0.0001 to -0.0003: hit). Gate 2 ADD -0.000035: fail. Training length is not a diversity axis on its own. Public 0.83802
-TM1,3,tabm,RM5,family,GATE2 FAIL,0.836610 solo (in band). Gate 2 ADD +0.000025 +/- 0.000013 (1.9 SD): fail. A second MLP family on RM5's view is too close to RM5. Dec 13 slot 1
+TM1,3,tabm,RM5,family,GATE2 FAIL,0.836610 solo (in band). Gate 2 ADD +0.000025 +/- 0.000013 (1.9 SD): fail. A second MLP family on RM5's view is too close to RM5. Public 0.83813 (= RM5 0.83816)
 B12,3,blend,B6,blend,NOT BUILT,"Conditional on TM1 passing Gate 2; TM1 failed, so B12 was never built"
 FT1,3,ftt,RM5,family,RUNNING,"Pre-reg: FT-Transformer (FTT_D) on RM5's view, Kaggle T4. PREDICT solo 0.8358-0.8368, ADD 0 to +0.00010 vs {TE1, TF1, RM5}"
 TR1,3,tabr,RM5,family,RUNNING,"Pre-reg: RealTabR (retrieval, 96 neighbours) on RM5's view, Kaggle T4. PREDICT solo 0.8350-0.8368, ADD +0.00003 to +0.00015"
 NO1,3,node,RM5,family,RUNNING,"Pre-reg: NODE (2x256 oblivious trees, depth 6) on RM5's view, oci-free CPU. PREDICT solo 0.8340-0.8365, ADD 0 to +0.00010"
-B13,3,blend,B11,blend,RUNNING,"Pre-reg: stack B11's 14 legs + TM1, C 0.01. PREDICT +0.00000 to +0.00003 over B11"
-M1,3,meta,B6,blend,RUNNING,Pre-reg: L2 stack TE1 TF1 RM5 + LightGBM on its residual from logits + raw columns (nested). PREDICT -0.00005 to +0.00008 vs B6
-M2,3,meta,B13,blend,RUNNING,Pre-reg: M1's method on B13's 15 legs. PREDICT -0.00005 to +0.00008 vs B13
+B13,3,blend,B11,blend,TIE,0.837259: +0.000012 vs B11 (pred +0 to +0.00003: hit). TabM adds a hair jointly; far under the 0.00025 gate
+M1,3,meta,B6,blend,NULL,0.837182: = B6 (0.837183). LightGBM on the stack's residual stopped almost at once (0.8 min): nothing learnable in the raw columns past the linear stack
+M2,3,meta,B13,blend,NULL,0.837253: = B13 (-0.000006). Same: the residual meta-stacker finds nothing on 15 legs either. Meta axis closed (S6E11 lesson holds)
 B14,3,blend,B6,blend,RUNNING,Pre-reg: stack TE1 TF1 RM5 + every Phase 3 (b) leg passing Gate 2; built only if one passes. PREDICT +0.00003 to +0.00015 over B6
 B15,3,blend,B13,blend,RUNNING,Pre-reg: stack B13's legs + FT1 TR1 NO1 (everything). PREDICT +0.00000 to +0.00008 over B13
