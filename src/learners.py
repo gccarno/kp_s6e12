@@ -261,6 +261,10 @@ def _fit_predict_pytabkit(cfg, cls_name, key, Xtr, ytr, Xva, yva, Xte, feats_cat
             D = pd.get_dummies(D, columns=keep_cats, dtype="float32")
         return D
 
+    if cfg["learner"] == "tabr":
+        import faiss_torch
+        if faiss_torch.install():
+            print("tabr: neighbour search by torch (faiss_torch), not faiss", flush=True)
     m = getattr(pytabkit, cls_name)(random_state=cfg["model_seed"], **p)
     m.fit(frame(Xtr), np.asarray(ytr), frame(Xva), np.asarray(yva))
     if torch.cuda.is_available():
