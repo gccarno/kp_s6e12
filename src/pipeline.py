@@ -236,7 +236,9 @@ DEFAULTS = {
     # FTT_D and RealTabR_D defaults except batch 1024 (FTT lr scaled 1e-4 -> 3e-4 with it)
     # and a 12-epoch cap with patience 3, which bound a 560k-row fold on a T4. tabr
     # freezes its retrieval contexts after 4 epochs (pytabkit's FREEZE variant: speed).
-    "ftt_params": {"verbosity": 0, "val_metric_name": "1-auc_ovr", "batch_size": 1024,
+    # (FTT's skorch interface knows only class_error / cross_entropy: it picks the epoch by
+    # validation log-loss, not 1-AUC.)
+    "ftt_params": {"verbosity": 0, "val_metric_name": "cross_entropy", "batch_size": 1024,
                    "lr": 3e-4, "max_epochs": 12, "es_patience": 3, "max_cat_levels": None},
     "tabr_params": {"verbosity": 0, "val_metric_name": "1-auc_ovr", "batch_size": 1024,
                     "n_epochs": 12, "patience": 3, "freeze_contexts_after_n_epochs": 4,
