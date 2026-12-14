@@ -243,9 +243,11 @@ DEFAULTS = {
     "tabr_params": {"verbosity": 0, "val_metric_name": "cross_entropy", "batch_size": 1024,
                     "n_epochs": 12, "patience": 3, "freeze_contexts_after_n_epochs": 4,
                     "max_cat_levels": 16, "onehot_cats": True},
-    # node (src/node.py): our torch NODE, sized for the 2-core oci-free CPU.
+    # node (src/node.py): our torch NODE, sized for the 2-core oci-free CPU. Batch 256: the VM
+    # smoke (10%) ran 4x the steps of batch 1024 in the same time, and NODE is step-bound
+    # (0.72 after ~100 steps, 0.826 after ~550). ~12 min/epoch on a full fold.
     "node_params": {"n_layers": 2, "n_trees": 256, "depth": 6, "tree_dim": 2,
-                    "input_dropout": 0.0, "lr": 1e-3, "batch_size": 1024, "epochs": 10,
+                    "input_dropout": 0.0, "lr": 1e-3, "batch_size": 256, "epochs": 8,
                     "patience": 2, "max_onehot": 16, "init_rows": 4096, "threads": 0},
     "tabpfn_params": {"batch": 32768, "chunk": 16384,
                       "ckpt": "tabpfn-v3.5-20260909.safetensors"},
