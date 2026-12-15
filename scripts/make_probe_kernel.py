@@ -58,7 +58,7 @@ if _after != _before:
 
 """
 PIP = {"tabpfn": "tabpfn==9.0.0", "tabicl": "tabicl==2.1.1", "realmlp": "pytabkit==1.8.0", "tabm": "pytabkit==1.8.0",
-       "ftt": "pytabkit==1.8.0 skorch==1.4.0", "tabr": "pytabkit==1.8.0"}
+       "ftt": "pytabkit==1.8.0 skorch==1.4.0", "tabr": "pytabkit==1.8.0 skorch==1.4.0"}
 # Learners that need no pip install but download weights from Hugging Face (GPT-2).
 NET = {"llm"}
 
