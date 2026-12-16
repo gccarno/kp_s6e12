@@ -100,3 +100,7 @@ GA0,3,gam,A0,family,GATE2 FAIL,"0.835235: +0.00018 vs A0 (under the gate), -0.00
 GA1,3,gam,A0,family,GATE2 FAIL,"0.836299: +0.00125 vs A0 and +0.00024 vs L3 on the same raw columns (EBM: per-feature curves + 10 pairs), ~ L3TEI without any TE. Gate 2 ADD -0.000065, SWAP -0.000072: fail. Strong alone, redundant in the pool"
 B16,3,blend,B13,blend,TIE,"0.837253: = B13 (-0.000006). Weights TR1c -0.015, GA0 -0.021, GA1 -0.025: pushed out"
 TP2,3,tfm,TP1,family,RUNNING,"Pre-reg: TabPFN 3.5 on TE1's view (TP1 + te_cols income, overtime), Kaggle T4 ~9 h. PREDICT solo 0.8355-0.8366; ADD -0.00010 to +0.00005 (likely fail)"
+R6,3,blend,B6,blend,RUNNING,Pre-reg: unfitted rank-mean of TE1 TF1 RM5 (Final-A recipe candidate). PREDICT -0.00010 to 0 vs B6; informs CP3
+R13,3,blend,B13,blend,RUNNING,Pre-reg: unfitted rank-mean of B13's 15 legs. PREDICT -0.00030 to -0.00005 vs B13; informs CP3
+L3TEIs1,3,calibration,L3TEI,seed,RUNNING,Pre-reg: L3TEI at model_seed 1: LightGBM seed floor on public
+GA1s1,3,calibration,GA1,seed,RUNNING,Pre-reg: GA1 (EBM) at model_seed 1; 8 bags -> OOF within 0.00002

@@ -803,3 +803,13 @@ TabM, FTT and NODE all saw RM5's exact input view and learned the same smooth fu
 
 - Mechanism: TP1 lacked the income lookup that every passing leg has. Given the TE columns, an in-context learner reads the per-value rates by attention, not by splits or MLP layers.
 - Script: `scripts/vm_dec16_gpu10.sh`. It enqueues TP2 for Dec 17 if it lands.
+
+### 2026-12-16 (c) — Dec 17 slots banked on the idle VM CPU (pre-registered)
+
+Phase 3 has hit the wall, so the CPU banks runs that inform CP3 and the instrument, not new families:
+- **R6**: an unfitted rank-mean of B6's legs. Predict −0.00010 to 0 vs B6.
+- **R13**: the same over B13's 15 legs. Predict −0.00030 to −0.00005 vs B13, because equal weights let weak legs dilute.
+- These two are the playbook's "rank-mean own legs" Final-A recipe against the C 0.01 stack. Their public reads go to the Final A decision at CP3.
+- **L3TEIs1** and **GA1s1** are seed twins (model_seed 1). They measure the public seed floor for LightGBM and for EBM (with 8 bags, EBM should be within 0.00002 OOF).
+- Script: `scripts/vm_dec16_cpu8.sh`.
+- Dec 17's 5: TP2 R6 R13 L3TEIs1 GA1s1.

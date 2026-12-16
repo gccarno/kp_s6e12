@@ -5,9 +5,10 @@ when,track,status,item,check
 every 2 h (cron),checkin,RUNNING,"VM cron check-in (scripts/vm_checkin.py): GPU busy?, chains alive?, tonight's fill, failed chains",alerts column empty
 2026-12-16 09:00,checkin,DONE,09:03Z: read TR1c/GA0/GA1/B16 (all fail / tie); GPU idle since 07:08Z -> launched TP2,GPU busy again; Gate 2 verdicts logged
 2026-12-16 09:15,gpu,RUNNING,"gpu10: TP2 TabPFN 3.5 on TE1's view, Kaggle T4 ~9 h; Gate 2; enqueue for Dec 17",kernel tp2 RUNNING; done ~18:30Z
-2026-12-16 15:00,checkin,PLANNED,Mid-run check: TP2 still RUNNING; dashboard ritual,GPU busy
-2026-12-16 20:00,checkin,PLANNED,"Fill guard: tonight must show 5/5 eligible; if not, bank seed twins before 23:15Z",would_fill = slots_free
+2026-12-16 15:00,checkin,DONE,"15:04Z: B16 built, tonight 5/5 eligible, TP2 RUNNING, no alerts since 09:12Z. VM CPU idle since 07:11Z -> cpu8 banks Dec 17 (R6 R13 L3TEIs1 GA1s1)",GPU busy
+2026-12-16 15:10,cpu,RUNNING,"cpu8: R6 + R13 (rank-means, minutes), L3TEIs1 (lgb seed twin), GA1s1 (EBM seed twin, ~4 h)",4 new rows in the VM runs.csv by ~20Z
+2026-12-16 20:00,checkin,PLANNED,Fill guard: tonight 5/5 (queued); also confirm cpu8 banked R6 R13 L3TEIs1 GA1s1 for Dec 17,would_fill = slots_free
 2026-12-16 23:15,submissions,QUEUED,Scheduler 5/5: B16 TR1c GA1 GA0 L3OX (queued in that order),scheduler.log: 0 slot(s) unfilled
 2026-12-17 00:30,checkin,PLANNED,Backfill public scores (sync_runs pull + --fill-missing); lb + gpu snapshots,public scores for Dec 16's 5
-2026-12-17 to 18,gpu,PLANNED,Phase 3 at the wall (7 families fail Gate 2). Dec 17 slots: TP2 + seed twins of the Final-A legs; GPU after TP2: RM5/TE1 seed bag for Final A,GPU busy at every check-in
+2026-12-17 to 18,gpu,PLANNED,Phase 3 at the wall (7 families fail Gate 2). Dec 17 slots: TP2 R6 R13 L3TEIs1 GA1s1; GPU after TP2: RM5/TE1 seed bag for Final A,GPU busy at every check-in
 2026-12-19,phase,PLANNED,CP3: Phase 3 write-up; freeze the Final A recipe (default: B13-style own-leg stack); approve Phase 4 (public pool) -- may be brought forward,user approval or default by Dec 19
