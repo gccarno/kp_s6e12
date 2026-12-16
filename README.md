@@ -780,3 +780,26 @@ TabM, FTT and NODE all saw RM5's exact input view and learned the same smooth fu
 - Environment: `uv add interpret-core==0.7.3`; the lock adds only that package. VM smoke test: EBM at 5% × 2 folds × 2 bags, 0.830392 in 22 s, 0.46 GB.
 - Scripts: `scripts/vm_dec16_gpu9.sh` (TR1c) and `scripts/vm_dec16_cpu7.sh` (GA0, GA1, Gate 2, then B16 after GPU9_DONE).
 - Tonight's queue, in order: B16, TR1c, GA1, GA0, L3OX.
+
+### 2026-12-16 (b) — Phase 3 (c) results: GAMs and retrieval fail Gate 2; TP2 pre-registered
+
+| Tag | OOF | Gate 2 ADD / SWAP vs {TE1, TF1, RM5} | Verdict |
+|---|---|---|---|
+| GA0 (LightGBM, one feature per tree) | 0.835235 | −0.000153 (SD 0.000022) / −0.000215 | fail |
+| GA1 (EBM, GA2M) | 0.836299 | −0.000065 (SD 0.000013) / −0.000072 | fail |
+| TR1c (RealTabR, memory_efficient; 5.2 T4-h) | 0.835832 | −0.000099 (SD 0.000016) / −0.000153 | fail |
+| B16 (B13's legs + all three) | 0.837253 | = B13 (−0.000006); weights −0.015 to −0.025 | tie |
+
+**What was learned.**
+- **The signal is nearly additive.** EBM on the 27 raw columns, with per-feature curves plus 10 pairs and no target encoding, scores 0.836299. That beats 3-leaf LightGBM (0.836058) and matches L3TEI (0.836357), which needs the income TE. EBM's 1024-bin per-feature curves *are* a per-value lookup, learned inside the model. Main effects alone (GA0) reach 0.835235; the gap to GA1 is what about 10 pairs add.
+- **That structure is already in the pool.** Every family since Phase 3 (a) (TabM, FTT, NODE, RealTabR, GAM, EBM) fails Gate 2 by about −0.0001. The stack gives each a small negative weight. Phase 3 has hit the wall on our own legs.
+- **The fixes worked.** TR1c ran to completion, and the check-ins caught the idle state early.
+
+**Phase 3 (c2), pre-registered: TP2.** This is the plan's fallback for a TR1c failure, and the last open tfm variant. The weekly GPU quota is use-it-or-lose-it (about 22 h left before the Dec 19 reset).
+
+| Tag | Where | What | Twin | Prediction | Gate |
+|---|---|---|---|---|---|
+| TP2 | Kaggle T4, ~9 h | TabPFN 3.5, full fold context, on TE1's view (TP1 + `te_cols` [monthly_income, overtime_hours_per_week]) | TP1 | solo 0.8355–0.8366; ADD −0.00010 to +0.00005 (likely fail) | Gate 2 |
+
+- Mechanism: TP1 lacked the income lookup that every passing leg has. Given the TE columns, an in-context learner reads the per-value rates by attention, not by splits or MLP layers.
+- Script: `scripts/vm_dec16_gpu10.sh`. It enqueues TP2 for Dec 17 if it lands.

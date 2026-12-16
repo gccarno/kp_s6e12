@@ -1,13 +1,13 @@
 when,track,status,item,check
 2026-12-16 01:50,checkin,DONE,"First VM check-in: GPU idle; CPU idle; 4 unfilled; vm_dec15_tr1b FAILED -> fixed TabR, launched gpu9 + cpu7",tonight 5/5 once cpu7 finishes
-2026-12-16 01:54,gpu,RUNNING,"gpu9: TR1c (RealTabR, memory_efficient) on a Kaggle T4, still RUNNING at 02:27Z (TR1b died at ~20 min), ~5 h; then Gate 2 vs {TE1, TF1, RM5}","kernel tr1c RUNNING within 30 min; no OutOfMemory in the log"
-2026-12-16 01:57,cpu,RUNNING,"cpu7: GA0 DONE 02:05Z (OOF 0.835235, +0.00018 vs A0); now GA1 (EBM GA2M, A0 twin), Gate 2 each; B16 stack when TR1c lands","tmux cpu7 alive; GA0 in runs.csv by ~03Z"
-every 2 h (cron),checkin,RUNNING,"VM cron check-in (scripts/vm_checkin.py): GPU busy?, chains alive?, tonight's fill, failed chains","alerts column empty"
-2026-12-16 09:00,checkin,PLANNED,"Read TR1c + GA1; launch the next GPU job so the T4 is never idle","GPU busy again; Gate 2 verdicts logged"
-2026-12-16 09:00,gpu,PLANNED,"Next GPU (pre-register first): TR1c passes -> TR1c on a second input view; fails -> TP2 TabPFN on L3TEI's TE inputs (the last open tfm variant, ~8 GPU-h)",GPU W3 quota resets Dec 19; ~27 h left
-2026-12-16 15:00,checkin,PLANNED,"B16 built; dashboard ritual for Phase 3 (b)+(c)","B16 in runs.csv; dashboard republished"
-2026-12-16 20:00,checkin,PLANNED,"Fill guard: tonight must show 5/5 eligible; if not, bank seed twins before 23:15Z","would_fill = slots_free"
-2026-12-16 23:15,submissions,PLANNED,"Scheduler 5/5: B16 TR1c GA1 GA0 L3OX (queued in that order)","scheduler.log: 0 slot(s) unfilled"
-2026-12-17 00:30,checkin,PLANNED,"Backfill public scores (sync_runs pull + --fill-missing); lb + gpu snapshots",public scores for Dec 16's 5
-2026-12-17 to 18,gpu,PLANNED,"Phase 3 tail: re-seed or re-view whatever passed; otherwise Final A seed bag",GPU busy at every check-in
-2026-12-19,phase,PLANNED,"CP3: Phase 3 write-up; freeze the Final A recipe (default: B13-style own-leg stack)",user approval or default by Dec 19
+2026-12-16 01:54,gpu,DONE,gpu9: TR1c 0.835832 (no OOM; 5.2 T4-h); Gate 2 ADD -0.000099: fail,kernel tr1c RUNNING within 30 min; no OutOfMemory in the log
+2026-12-16 01:57,cpu,DONE,"cpu7: GA0 0.835235, GA1 (EBM) 0.836299; Gate 2 both fail; B16 0.837253 (= B13); tonight's queue set 5/5",tmux cpu7 alive; GA0 in runs.csv by ~03Z
+every 2 h (cron),checkin,RUNNING,"VM cron check-in (scripts/vm_checkin.py): GPU busy?, chains alive?, tonight's fill, failed chains",alerts column empty
+2026-12-16 09:00,checkin,DONE,09:03Z: read TR1c/GA0/GA1/B16 (all fail / tie); GPU idle since 07:08Z -> launched TP2,GPU busy again; Gate 2 verdicts logged
+2026-12-16 09:15,gpu,RUNNING,"gpu10: TP2 TabPFN 3.5 on TE1's view, Kaggle T4 ~9 h; Gate 2; enqueue for Dec 17",kernel tp2 RUNNING; done ~18:30Z
+2026-12-16 15:00,checkin,PLANNED,Mid-run check: TP2 still RUNNING; dashboard ritual,GPU busy
+2026-12-16 20:00,checkin,PLANNED,"Fill guard: tonight must show 5/5 eligible; if not, bank seed twins before 23:15Z",would_fill = slots_free
+2026-12-16 23:15,submissions,QUEUED,Scheduler 5/5: B16 TR1c GA1 GA0 L3OX (queued in that order),scheduler.log: 0 slot(s) unfilled
+2026-12-17 00:30,checkin,PLANNED,Backfill public scores (sync_runs pull + --fill-missing); lb + gpu snapshots,public scores for Dec 16's 5
+2026-12-17 to 18,gpu,PLANNED,Phase 3 at the wall (7 families fail Gate 2). Dec 17 slots: TP2 + seed twins of the Final-A legs; GPU after TP2: RM5/TE1 seed bag for Final A,GPU busy at every check-in
+2026-12-19,phase,PLANNED,CP3: Phase 3 write-up; freeze the Final A recipe (default: B13-style own-leg stack); approve Phase 4 (public pool) -- may be brought forward,user approval or default by Dec 19
