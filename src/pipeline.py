@@ -44,7 +44,7 @@ OUT_DIR = Path(os.environ.get("KOUT", "/kaggle/working" if ON_KAGGLE else
 # ---------------------------------------------------------------------- config
 DEFAULTS = {
     "run_tag": "baseline",
-    "learner": "lgb",                # lgb | xgb | cat | glm | mlp | realmlp | tabm | ftt | tabr | node | tabpfn | tabicl | llm
+    "learner": "lgb",                # lgb | xgb | cat | glm | mlp | realmlp | tabm | ftt | tabr | node | ebm | tabpfn | tabicl | llm
     "model_seed": SEED,
     "seed_bag": 1,                   # average this many model seeds inside each fold
     "n_folds": N_FOLDS,
@@ -242,10 +242,17 @@ DEFAULTS = {
                    "lr": 3e-4, "max_epochs": 12, "es_patience": 3, "max_cat_levels": None},
     "tabr_params": {"verbosity": 0, "val_metric_name": "cross_entropy", "batch_size": 1024,
                     "n_epochs": 12, "patience": 3, "freeze_contexts_after_n_epochs": 4,
-                    "max_cat_levels": 16, "onehot_cats": True},
+                    "max_cat_levels": 16, "onehot_cats": True,
+                    # TR1b ran out of T4 memory: by default TabR encodes every candidate row
+                    # with gradients each step. memory_efficient encodes candidates without
+                    # gradients and back-propagates only through each row's retrieved context
+                    # (the TabR paper's own setting).
+                    "memory_efficient": True, "candidate_encoding_batch_size": 8192},
     # node (src/node.py): our torch NODE, sized for the 2-core oci-free CPU. Batch 256: the VM
     # smoke (10%) ran 4x the steps of batch 1024 in the same time, and NODE is step-bound
     # (0.72 after ~100 steps, 0.826 after ~550). ~12 min/epoch on a full fold.
+    # EBM (GA2M): interpret's defaults except bags (2 cores) and n_jobs.
+    "ebm_params": {"outer_bags": 8, "interactions": 10, "max_bins": 1024, "n_jobs": -1},
     "node_params": {"n_layers": 2, "n_trees": 256, "depth": 6, "tree_dim": 2,
                     "input_dropout": 0.0, "lr": 1e-3, "batch_size": 256, "epochs": 8,
                     "patience": 2, "max_onehot": 16, "init_rows": 4096, "threads": 0},
@@ -281,7 +288,7 @@ DEFAULTS = {
 }
 DICT_KEYS = ["lgb_params", "xgb_params", "cat_params", "glm_params", "teacher_params",
              "teacher_cat_params", "mlp_params", "tabpfn_params", "tabicl_params", "llm_params",
-             "ftt_params", "tabr_params", "node_params"]
+             "ftt_params", "tabr_params", "node_params", "ebm_params"]
 
 
 def load_cfg(override=None):

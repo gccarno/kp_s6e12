@@ -49,6 +49,32 @@ def _glm_logits(cfg, Xtr, ytr, Xva, Xte, feats_cat):
     return _glm_fit(cfg, Xtr, ytr, Xva, Xte, feats_cat)[:3]
 
 
+def _fit_predict_ebm(cfg, Xtr, ytr, Xva, Xte, feats_cat):
+    """Explainable Boosting Machine (interpret): a GA2M. One binned shape function per
+    feature plus a few detected pairwise terms, all summed on the logit scale; bagged.
+
+    Why it is a different model from the GBDT legs: a boosted tree can split on any
+    combination of features, so its errors come from interactions it fits or misses. EBM
+    can only add per-feature curves (and ~10 pairs), so where the true log-odds are a sum
+    over fields (the generator-writes-each-field-given-the-label hypothesis, README Phase 5)
+    it is the right shape, and where they are not its errors differ. It early-stops on its
+    own inner validation split, never on our validation fold.
+    """
+    from interpret.glassbox import ExplainableBoostingClassifier
+    cats = [c for c in feats_cat if c in Xtr.columns]
+
+    def prep(X):
+        X = X.copy()
+        for c in cats:   # strings: EBM bins them as nominal, one level per value
+            X[c] = X[c].astype(str)
+        return X
+    p = dict(cfg["ebm_params"])
+    types = ["nominal" if c in cats else "continuous" for c in Xtr.columns]
+    m = ExplainableBoostingClassifier(feature_types=types, random_state=cfg["model_seed"], **p)
+    m.fit(prep(Xtr), ytr)
+    return m.predict_proba(prep(Xva))[:, 1], m.predict_proba(prep(Xte))[:, 1], 0
+
+
 def fit_predict(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
     name = cfg["learner"]
     esr = cfg["early_stopping_rounds"]
@@ -141,6 +167,9 @@ def fit_predict(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
     if name == "tabr":
         return _fit_predict_pytabkit(cfg, "RealTabR_D_Classifier", "tabr_params",
                                      Xtr, ytr, Xva, yva, Xte, feats_cat)
+
+    if name == "ebm":
+        return _fit_predict_ebm(cfg, Xtr, ytr, Xva, Xte, feats_cat)
 
     if name == "node":
         from node import fit_predict_node

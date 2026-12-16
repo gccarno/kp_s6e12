@@ -380,6 +380,21 @@ wheels = [
 ]
 
 [[package]]
+name = "interpret-core"
+version = "0.7.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "joblib" },
+    { name = "numpy" },
+    { name = "pandas" },
+    { name = "scikit-learn" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/cc/7b/728b86a69c647675ccc3038d4df410bd785e2523ea27d504ef95d285af8c/interpret_core-0.7.3.tar.gz", hash = "sha256:01f94a353591755dcb3ea7016e7c6182f8cd63502e834b133b37acc16bf46378", size = 2302830, upload-time = "2025-10-14T06:25:54.783Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a0/44/a8114eabc204e559b6a99ca922b6337dfc472209059e34db4ab21e31cafb/interpret_core-0.7.3-py3-none-any.whl", hash = "sha256:f62563a5ff3fe0d72a01a3295487271107eb7e21c61d110e7c5a4c50552ee596", size = 16558951, upload-time = "2025-10-14T06:25:51.373Z" },
+]
+
+[[package]]
 name = "jinja2"
 version = "3.1.6"
 source = { registry = "https://pypi.org/simple" }
@@ -528,6 +543,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "catboost" },
+    { name = "interpret-core" },
     { name = "kaggle" },
     { name = "lightgbm" },
     { name = "numpy" },
@@ -550,6 +566,7 @@ nn = [
 [package.metadata]
 requires-dist = [
     { name = "catboost", specifier = "==1.2.10" },
+    { name = "interpret-core", specifier = "==0.7.3" },
     { name = "kaggle", specifier = "==2.2.3" },
     { name = "lightgbm", specifier = "==4.7.0" },
     { name = "numpy", specifier = "==2.4.6" },
