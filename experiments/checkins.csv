@@ -4,3 +4,7 @@ ts,gpu,kernels,vm_chains,slots_free,would_fill,tonight,alerts
 2026-12-16 01:58Z,busy,tr1c:RUNNING,cpu7 gpu9,5,1,L3OX,4 unfilled
 2026-12-16 02:00Z,busy,tr1c:RUNNING,cpu7 gpu9,5,1,L3OX,4 unfilled
 2026-12-16 02:27Z,busy,tr1c:RUNNING,cpu7 gpu9,5,2,GA0 L3OX,3 unfilled
+2026-12-16 04:00Z,busy,tr1c:RUNNING,cpu7 gpu9,5,2,GA0 L3OX,3 unfilled
+2026-12-16 06:00Z,busy,tr1c:RUNNING,cpu7 gpu9,5,2,GA0 L3OX,3 unfilled
+2026-12-16 08:00Z,idle,tr1c:COMPLETE,,5,5,B16 TR1c GA1 GA0 L3OX,GPU idle; CPU idle
+2026-12-16 09:12Z,busy,tp2:RUNNING tr1c:COMPLETE,gpu10,5,5,B16 TR1c GA1 GA0 L3OX,

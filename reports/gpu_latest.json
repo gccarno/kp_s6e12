@@ -1,15 +1,15 @@
 {
- "snapshot_utc": "2026-12-16 01:56",
+ "snapshot_utc": "2026-12-16 09:12",
  "week_start": "2026-12-12",
  "next_reset": "2026-12-19",
  "quota_hours": 30,
- "used_hours": 2.72,
+ "used_hours": 7.88,
  "in_flight": [
   {
-   "kernel": "s6e12-tr1c",
+   "kernel": "s6e12-tp2",
    "status": "RUNNING",
-   "started_utc": "2026-12-16 01:55",
-   "hours": 0.03
+   "started_utc": "2026-12-16 09:10",
+   "hours": 0.02
   }
  ],
  "weeks": [
@@ -23,7 +23,7 @@
   },
   {
    "week": "2026-12-12",
-   "hours": 2.72
+   "hours": 7.88
   }
  ],
  "this_week_runs": [
@@ -42,6 +42,10 @@
   {
    "run_tag": "FT1",
    "hours": 1.25
+  },
+  {
+   "run_tag": "TR1c",
+   "hours": 5.17
   }
  ],
  "readings": [

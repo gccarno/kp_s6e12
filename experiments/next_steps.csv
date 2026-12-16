@@ -1,7 +1,7 @@
 when,track,status,item
-Dec 16 01:54Z,gpu,RUNNING,"oci-free gpu9 -> Kaggle T4: TR1c (RealTabR, memory_efficient) on RM5's view; Gate 2 vs {TE1, TF1, RM5}"
-Dec 16 01:57Z,cpu,RUNNING,"oci-free cpu7: GA0 (LightGBM GAM) and GA1 (EBM) on raw columns, Gate 2 each; B16 after GPU9_DONE; then tonight's queue"
-Dec 16 23:15Z,submissions,PLANNED,"Scheduler 5/5: B16 TR1c GA1 GA0 L3OX"
-Dec 16-18,gpu,PLANNED,"GPU W3 (30 h, resets Dec 19): ~3 h used. Next: TR1c passes -> second view; fails -> TP2 TabPFN on TE inputs"
-Dec 12-19,phase,PLANNED,"Phase 3: families + Final A; CP3 Dec 19 freezes the Final A recipe"
+Dec 16 09:10Z,gpu,RUNNING,"oci-free gpu10 -> Kaggle T4: TP2 (TabPFN 3.5 on TE1's view), ~9 h; Gate 2 vs {TE1, TF1, RM5}; enqueued for Dec 17"
+Dec 16 23:15Z,submissions,QUEUED,"Scheduler 5/5: B16 TR1c GA1 GA0 L3OX"
+Dec 17 23:15Z,submissions,PLANNED,"TP2 + seed twins of the Final-A legs (bank by 20:00Z)"
+Dec 16-18,gpu,PLANNED,"GPU W3 (30 h, resets Dec 19): ~8 h used + TP2 ~9 h. After TP2: seed bag of the Final-A legs"
+Dec 19,phase,PLANNED,"CP3: Phase 3 at the wall (7 families fail Gate 2); freeze Final A; approve Phase 4 (public pool)"
 Dec 19-23,phase,PLANNED,"Phase 4: public pool + Final B (the gap to #100 is pool breadth, not features)"
