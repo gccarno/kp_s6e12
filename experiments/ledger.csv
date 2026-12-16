@@ -99,8 +99,10 @@ TR1c,3,tabr,RM5,family,GATE2 FAIL,"0.835832 solo (memory_efficient fixed the OOM
 GA0,3,gam,A0,family,GATE2 FAIL,"0.835235: +0.00018 vs A0 (under the gate), -0.00082 vs L3. Main effects carry almost all of it; the trees' few interactions still add. Gate 2 ADD -0.000153, SWAP -0.000215: fail"
 GA1,3,gam,A0,family,GATE2 FAIL,"0.836299: +0.00125 vs A0 and +0.00024 vs L3 on the same raw columns (EBM: per-feature curves + 10 pairs), ~ L3TEI without any TE. Gate 2 ADD -0.000065, SWAP -0.000072: fail. Strong alone, redundant in the pool"
 B16,3,blend,B13,blend,TIE,"0.837253: = B13 (-0.000006). Weights TR1c -0.015, GA0 -0.021, GA1 -0.025: pushed out"
-TP2,3,tfm,TP1,family,RUNNING,"Pre-reg: TabPFN 3.5 on TE1's view (TP1 + te_cols income, overtime), Kaggle T4 ~9 h. PREDICT solo 0.8355-0.8366; ADD -0.00010 to +0.00005 (likely fail)"
+TP2,3,tfm,TP1,family,GATE2 FAIL,"0.835014 solo (in band, low end). Gate 2 ADD -0.000136 +/- 0.000023, SWAP -0.000191: fail. TE columns did not rescue TabPFN; tfm axis closed. Dec 17 slot"
 R6,3,blend,B6,blend,BANKED,"0.837148: -0.000035 vs the B6 stack (pred -0.00010 to 0: hit). On 3 strong legs, equal ranks lose almost nothing to the fitted stack. Dec 17 slot"
 R13,3,blend,B13,blend,BANKED,0.837071: -0.000188 vs B13 (pred -0.00030 to -0.00005: hit). On 15 mixed legs equal weights dilute; the stack earns its fit here. Dec 17 slot
-L3TEIs1,3,calibration,L3TEI,seed,RUNNING,Pre-reg: L3TEI at model_seed 1: LightGBM seed floor on public
+L3TEIs1,3,calibration,L3TEI,seed,BANKED,0.836341 OOF: -0.000016 vs L3TEI 0.836357 (LightGBM seed floor ~0.00002 OOF). Public vs L3TEI 0.83760 measures the public seed floor. Dec 17 slot
 GA1s1,3,calibration,GA1,seed,RUNNING,Pre-reg: GA1 (EBM) at model_seed 1; 8 bags -> OOF within 0.00002
+TM1s1,3,tabm,TM1,seed,RUNNING,Pre-reg: TM1 at model_seed 1 (Kaggle T4 ~1.2 h). PREDICT solo within +/-0.0002 of 0.836610
+TMb,3,tabm,TM1,bag,RUNNING,Pre-reg: rank-mean TM1+TM1s1. PREDICT +0.00005..+0.00015 over TM1; Gate 2 ADD +0.00003..+0.00006; pass -> replaces TM1 in Final-A stack

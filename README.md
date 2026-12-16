@@ -813,3 +813,15 @@ Phase 3 has hit the wall, so the CPU banks runs that inform CP3 and the instrume
 - **L3TEIs1** and **GA1s1** are seed twins (model_seed 1). They measure the public seed floor for LightGBM and for EBM (with 8 bags, EBM should be within 0.00002 OOF).
 - Script: `scripts/vm_dec16_cpu8.sh`.
 - Dec 17's 5: TP2 R6 R13 L3TEIs1 GA1s1.
+
+### 2026-12-16 (d) — TP2 fails; GPU refilled with a TabM seed bag (pre-registered)
+
+**TP2** (TabPFN 3.5 on TE1's view) landed at 0.835014: Gate 2 ADD −0.000136 ± 0.000023, SWAP −0.000191. Fail. Giving TabPFN the income and overtime target encodings did not rescue it, so the tfm axis is closed. It is queued for Dec 17 (slot 1) so its public score is recorded.
+**L3TEIs1** (L3TEI at seed 1) 0.836341, −0.000016 vs L3TEI: the LightGBM seed floor in OOF is about 0.00002.
+
+**gpu11 (pre-registered):** the 20:00Z check-in flagged the GPU idle since 17:36Z, with about 14 h of this week's quota left before the Dec 19 reset.
+- **TM1s1** = TM1 (TabM, the largest weight in B16 at +0.206, and the near-pass at ADD 1.9 SD) with model_seed 1.
+- **TMb** = the rank-mean of TM1 and TM1s1.
+- *Hypothesis:* part of TM1's error is seed noise. *Mechanism:* neural fits vary with initialisation and batch order much more than GBDT fits, so two seeds keep the shared signal and halve the seed-specific variance.
+- *Predict:* TM1s1 within ±0.0002 of 0.836610; TMb +0.00005 to +0.00015 over TM1, ADD +0.00003 to +0.00006.
+- *Gate:* TMb passes Gate 2 → TMb replaces TM1 in the Final-A stack. This is a Final-A hardening step, not a new family.
