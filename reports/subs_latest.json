@@ -1,7 +1,7 @@
 {
- "snapshot_utc": "2026-12-14 04:04",
+ "snapshot_utc": "2026-12-16 01:57",
  "daily_limit": 5,
- "today": "2026-12-14",
+ "today": "2026-12-16",
  "used_today": 0,
  "left_today": 5,
  "days": [
@@ -72,48 +72,30 @@
   },
   {
    "date": "2026-12-14",
+   "used": 5,
+   "left": 0
+  },
+  {
+   "date": "2026-12-15",
+   "used": 5,
+   "left": 0
+  },
+  {
+   "date": "2026-12-16",
    "used": 0,
    "left": 5
   }
  ],
- "total_used": 65,
+ "total_used": 75,
  "total_unused": 0,
- "left_overall": 90,
+ "left_overall": 80,
  "tonight": [
   {
-   "run_id": "96ff652f",
-   "tag": "M2",
-   "oof": 0.837253,
+   "run_id": "4d1d0fdf",
+   "tag": "L3OX",
+   "oof": 0.836395,
    "src": "auto",
-   "description": "M2: M1's method on B13's 15 legs (L2 stack + LightGBM residu"
-  },
-  {
-   "run_id": "6b5400df",
-   "tag": "M1",
-   "oof": 0.837182,
-   "src": "auto",
-   "description": "M1: L2 stack of TE1 TF1 RM5 (C 0.01) + LightGBM on its resid"
-  },
-  {
-   "run_id": "cbb6f44e",
-   "tag": "B13",
-   "oof": 0.837259,
-   "src": "auto",
-   "description": "B13: nested L2 logit stack of B11's 14 legs + TM1 (TabM), C"
-  },
-  {
-   "run_id": "0da4739c",
-   "tag": "L3NI",
-   "oof": 0.83637,
-   "src": "auto",
-   "description": "L3NI: L3TEI + fe_int_flags (11 is-whole-number flags + n_int"
-  },
-  {
-   "run_id": "2e64d2c7",
-   "tag": "RM1s",
-   "oof": 0.836418,
-   "src": "auto",
-   "description": "RM1s: RM1 at model_seed 1 (RealMLP seed noise), Kaggle T4"
+   "description": "L3OX: L3TEI + the 5,000 original rows in every training fold"
   }
  ],
  "banked_beyond": [],

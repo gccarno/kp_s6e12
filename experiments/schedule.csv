@@ -1,7 +1,8 @@
 when,track,status,item,check
-2026-12-16 02:30,gpu,PLANNED,"gpu9: TR1c (RealTabR, memory_efficient) on a Kaggle T4, ~5 h; then Gate 2 vs {TE1, TF1, RM5}","kernel tr1c RUNNING within 30 min; no OutOfMemory in the log"
-2026-12-16 02:30,cpu,PLANNED,"cpu7: GA0 (LightGBM GAM, A0 twin) then GA1 (EBM GA2M, A0 twin), Gate 2 each; B16 stack when TR1c lands","tmux cpu7 alive; GA0 in runs.csv by ~03Z"
-2026-12-16 every 2 h,checkin,PLANNED,"VM cron check-in (scripts/vm_checkin.py): GPU busy?, chains alive?, tonight's fill, failed chains","alerts column empty"
+2026-12-16 01:50,checkin,DONE,"First VM check-in: GPU idle; CPU idle; 4 unfilled; vm_dec15_tr1b FAILED -> fixed TabR, launched gpu9 + cpu7",tonight 5/5 once cpu7 finishes
+2026-12-16 01:54,gpu,RUNNING,"gpu9: TR1c (RealTabR, memory_efficient) on a Kaggle T4, ~5 h; then Gate 2 vs {TE1, TF1, RM5}","kernel tr1c RUNNING within 30 min; no OutOfMemory in the log"
+2026-12-16 01:57,cpu,RUNNING,"cpu7: GA0 (LightGBM GAM, A0 twin) then GA1 (EBM GA2M, A0 twin), Gate 2 each; B16 stack when TR1c lands","tmux cpu7 alive; GA0 in runs.csv by ~03Z"
+every 2 h (cron),checkin,RUNNING,"VM cron check-in (scripts/vm_checkin.py): GPU busy?, chains alive?, tonight's fill, failed chains","alerts column empty"
 2026-12-16 09:00,checkin,PLANNED,"Read TR1c + GA1; launch the next GPU job so the T4 is never idle","GPU busy again; Gate 2 verdicts logged"
 2026-12-16 09:00,gpu,PLANNED,"Next GPU (pre-register first): TR1c passes -> TR1c on a second input view; fails -> TP2 TabPFN on L3TEI's TE inputs (the last open tfm variant, ~8 GPU-h)",GPU W3 quota resets Dec 19; ~27 h left
 2026-12-16 15:00,checkin,PLANNED,"B16 built; dashboard ritual for Phase 3 (b)+(c)","B16 in runs.csv; dashboard republished"
