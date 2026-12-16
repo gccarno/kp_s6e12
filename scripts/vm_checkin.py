@@ -41,7 +41,9 @@ def kernels():
     kag = str(ROOT / ".venv" / "bin" / "kaggle")
     out = sh([kag, "kernels", "list", "--mine", "--sort-by", "dateRun", "--page-size", "8", "--csv"])
     now, res = time.time(), []
-    for row in list(csv.DictReader(out.splitlines()))[:8]:
+    lines = out.splitlines()   # the CLI prints an "outdated version" warning above the header
+    lines = lines[next((i for i, l in enumerate(lines) if l.startswith("ref,")), len(lines)):]
+    for row in list(csv.DictReader(lines))[:8]:
         ref, ran = row.get("ref", ""), row.get("lastRunTime", "")
         try:
             t = datetime.fromisoformat(ran.replace("Z", "+00:00"))
