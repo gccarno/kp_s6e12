@@ -65,8 +65,8 @@ def _fit_predict_ebm(cfg, Xtr, ytr, Xva, Xte, feats_cat):
 
     def prep(X):
         X = X.copy()
-        for c in cats:   # strings: EBM bins them as nominal, one level per value
-            X[c] = X[c].astype(str)
+        for c in cats:   # integer codes marked nominal: one EBM level per category value
+            X[c] = X[c].cat.codes.astype("int64")   # (pandas 3 str dtype is unsupported)
         return X
     p = dict(cfg["ebm_params"])
     types = ["nominal" if c in cats else "continuous" for c in Xtr.columns]
