@@ -825,3 +825,11 @@ Phase 3 has hit the wall, so the CPU banks runs that inform CP3 and the instrume
 - *Hypothesis:* part of TM1's error is seed noise. *Mechanism:* neural fits vary with initialisation and batch order much more than GBDT fits, so two seeds keep the shared signal and halve the seed-specific variance.
 - *Predict:* TM1s1 within ±0.0002 of 0.836610; TMb +0.00005 to +0.00015 over TM1, ADD +0.00003 to +0.00006.
 - *Gate:* TMb passes Gate 2 → TMb replaces TM1 in the Final-A stack. This is a Final-A hardening step, not a new family.
+
+### 2026-12-16 (e) — gpu11 read: the TabM seed bag passes Gate 2 but does not move the stack
+
+- **TM1s1** 0.836689: +0.000079 vs TM1. Gate 2 ADD +0.000037 ± 0.000013 (2.8 SD), SWAP +0.000048: **pass**, where TM1 itself was 1.9 SD. One seed of the same model sits on each side of the gate. This is a lesson about the gate: a near miss on a neural leg can be seed noise, so a 2-seed read is the honest verdict.
+- **TMb** (rank-mean of TM1 and TM1s1) 0.836826: +0.000216 vs TM1, above the predicted +0.00005 to +0.00015. Gate 2 ADD +0.000042 (3.5 SD): **pass**.
+- **B17** = B13 with TMb in TM1's place (built under the (d) gate): 0.837261, **+0.000002 vs B13: a tie**. The stack gives TMb +0.053 where B16 gave TM1 +0.206. With 15 legs, including 6 RealMLP fits, the stack already averages out the seed noise that the 3-leg Gate-2 pool exposes. B13 stays the Final-A stack recipe, and B17 is not queued because public can't break an OOF tie.
+- **GA1s1** 0.836309: +0.000010 vs GA1, as predicted. EBM's 8 outer bags already make it seed-stable.
+- Dec 17 queue: TP2, TMb, R6, R13, L3TEIs1. TM1s1, GA1s1 and B17 go to Dec 18 by auto-fill.

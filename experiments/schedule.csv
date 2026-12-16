@@ -15,3 +15,6 @@ every 2 h (cron),checkin,RUNNING,"VM cron check-in (scripts/vm_checkin.py): GPU 
 2026-12-16 17:36,gpu,DONE,gpu10: TP2 0.835014; Gate 2 ADD -0.000136: fail; enqueued for Dec 17,tfm axis closed
 2026-12-16 20:02,checkin,DONE,Fill guard: tonight 5/5 (B16 TR1c GA1 GA0 L3OX); alert GPU idle -> gpu11,Dec 17: TP2 + R6 R13 L3TEIs1 GA1s1
 2026-12-16 20:15,gpu,RUNNING,"gpu11: TM1s1 (TabM seed 1, ~1.2 T4-h) then TMb rank-mean; Gate 2 both",GPU11_DONE by ~22:30Z
+2026-12-16 21:25,gpu,DONE,gpu11: TM1s1 0.836689 and TMb 0.836826 pass Gate 2; B17 (TMb in B13) 0.837261 = B13,tie: Final A unchanged
+2026-12-16 22:40,checkin,DONE,Tonight 5/5 confirmed; Dec 17 queue TP2 TMb R6 R13 L3TEIs1,scheduler 23:15Z
+2026-12-17 00:30,checkin,QUEUED,"Scheduler log, public backfill (B16 TR1c GA1 GA0 L3OX), snapshots, ritual","5 submitted, 0 unfilled"

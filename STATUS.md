@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-16 20:10 UTC · PHASE 3: every new family fails Gate 2 (tfm now closed too); GPU on a TabM seed bag for Final A · CP3 Dec 19 · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-16 22:45 UTC · PHASE 3: every new family fails Gate 2; the TabM seed bag passes Gate 2 but ties in the stack · CP3 Dec 19 · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ
 
 | | OOF | Public | Note |
@@ -13,19 +13,19 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ
 | GA1 EBM / GA0 LGB-GAM / TR1c RealTabR | 0.836299 / 0.835235 / 0.835832 | tonight | Gate 2 fail; gam, tabr closed |
 | B16 B13 + GA0 GA1 TR1c | 0.837253 | tonight | = B13 |
 | L3TEIs1 L3TEI at seed 1 | 0.836341 | Dec 17 | −0.000016 vs L3TEI: public seed floor read |
+| **TMb** TabM 2-seed rank-mean | 0.836826 | Dec 17 | Gate 2 **pass** (3.5 SD); TM1s1 alone passes (2.8 SD) where TM1 got 1.9 SD |
+| B17 B13 with TMb for TM1 | 0.837261 | — | +0.000002 vs B13: tie; the 15-leg stack already averages seed noise |
 
-**In flight:**
-- Kaggle T4 (gpu11, launched 20:04Z): **TM1s1**, TabM at seed 1, ~1.2 h. It is followed by **TMb**, the 2-seed rank-mean.
-  - Why this run: TM1 is the largest weight in the B16 stack and nearly passed Gate 2 (1.9 SD). Averaging two seeds should remove some of its seed noise.
-  - Gate: if TMb passes Gate 2, it replaces TM1 in Final A.
-- oci-free CPU (cpu8): **GA1s1**, the EBM seed twin, is the last Dec 17 bank. It is due ~20:30Z.
+**In flight:** nothing. GPU idle (~12.5 h left this week; next use to be pre-registered). oci-free idle.
 
-**Tonight (Dec 16 23:15Z):** 5/5 queued: B16 TR1c GA1 GA0 L3OX. The 20:02Z check-in raised one alert, "GPU idle", and gpu11 fixed it.
-**Dec 17:** TP2 (queued) + R6 R13 L3TEIs1 GA1s1 (auto-fill) = 5/5.
+**What gpu11 taught:** TM1's near-miss (1.9 SD) was seed noise: its seed-1 twin passes at 2.8 SD and the 2-seed bag at 3.5 SD. But putting the bag into the 15-leg stack moves nothing (B17 = B13), because the stack's other 14 legs already average that noise away. A Gate-2 pass in the 3-leg test pool does not guarantee a gain in the full stack. Final A stays the B13 recipe.
+
+**Tonight (Dec 16 23:15Z):** 5/5 queued: B16 TR1c GA1 GA0 L3OX.
+**Dec 17:** 5/5 queued: TP2 TMb R6 R13 L3TEIs1. **Dec 18:** TM1s1 GA1s1 B17 banked (2 more to bank).
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
-**GPU week Dec 12–18:** ~16.2 / 30 h; ~13.8 h left; resets Sat Dec 19 00:00 UTC.
+**GPU week Dec 12–18:** ~17.5 / 30 h; ~12.5 h left; resets Sat Dec 19 00:00 UTC.
 **Public rank:** 698 / 1914 · B13 0.83835 · #100 0.83906 · #1 0.84164.
 
 **Phase 3 verdict so far:** 8 families have failed Gate 2 by about −0.0001: FT, NODE, TabR, two GAMs, and TabPFN twice. The pool already carries the nearly additive structure plus the income lookup. Remaining gains are in Final-A hardening (seed bags, stack vs rank-mean) and Phase 4 (public pool). CP3 is Dec 19 and can come earlier.
 
-**Next check-ins (UTC):** ~22:30 gpu11 result · Dec 17 00:30 scheduler log + public backfill.
+**Next check-ins (UTC):** Dec 17 00:30 scheduler log + public backfill.

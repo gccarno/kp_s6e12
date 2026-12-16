@@ -1,7 +1,7 @@
 when,track,status,item
-Dec 16 09:10Z,gpu,RUNNING,"oci-free gpu10 -> Kaggle T4: TP2 (TabPFN 3.5 on TE1's view), ~9 h; Gate 2 vs {TE1, TF1, RM5}; enqueued for Dec 17"
 Dec 16 23:15Z,submissions,QUEUED,"Scheduler 5/5: B16 TR1c GA1 GA0 L3OX"
-Dec 17 23:15Z,submissions,PLANNED,"TP2 + seed twins of the Final-A legs (bank by 20:00Z)"
-Dec 16-18,gpu,PLANNED,"GPU W3 (30 h, resets Dec 19): ~8 h used + TP2 ~9 h. After TP2: seed bag of the Final-A legs"
-Dec 19,phase,PLANNED,"CP3: Phase 3 at the wall (7 families fail Gate 2); freeze Final A; approve Phase 4 (public pool)"
+Dec 17 23:15Z,submissions,QUEUED,"5/5 queued: TP2 TMb R6 R13 L3TEIs1 (stack vs rank-mean, TabM bag, public seed floor)"
+Dec 18 23:15Z,submissions,PLANNED,"Auto-fill has TM1s1 GA1s1 B17 banked; 2 more to bank by Dec 18 20:00Z"
+Dec 17-18,gpu,PLANNED,"GPU W3: ~17.4 / 30 h used, ~12.6 h left until the Dec 19 reset. Candidate: second seed of RM5 / TF1 for a bagged Final-A pool (pre-register first)"
+Dec 19,phase,PLANNED,"CP3: Phase 3 at the wall (8 families fail Gate 2; TabM bag ties in the stack); freeze Final A = B13 recipe; approve Phase 4 (public pool)"
 Dec 19-23,phase,PLANNED,"Phase 4: public pool + Final B (the gap to #100 is pool breadth, not features)"
