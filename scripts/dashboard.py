@@ -175,6 +175,14 @@ def build(runs, led, axes, tech, cfgs):
     next_steps = (pd.read_csv(ns_f, dtype=str).fillna("").to_dict("records")
                   if ns_f.exists() else [])
 
+    # training schedule with check-ins (hand-maintained) and the VM's cron check-in log,
+    # pulled by scripts/checkin.py (both optional)
+    sc_f, ck_f = ROOT / "experiments" / "schedule.csv", ROOT / "experiments" / "checkins.csv"
+    schedule = (pd.read_csv(sc_f, dtype=str).fillna("").to_dict("records")
+                if sc_f.exists() else [])
+    checkins = (pd.read_csv(ck_f, dtype=str).fillna("").tail(12).to_dict("records")
+                if ck_f.exists() else [])
+
     eda_f = ROOT / "reports" / "eda.json"
     eda = json.loads(eda_f.read_text()) if eda_f.exists() else None
 
@@ -193,6 +201,7 @@ def build(runs, led, axes, tech, cfgs):
         "gate1": GATE1, "public_sd": PUBLIC_SD, "seed_floor": SEED_FLOOR,
         "n_runs": len(runs), "techs": techs, "see": see, "eda": eda, "lb": lb, "gpu": gpu, "subs": subs,
         "daily_limit": DAILY_LIMIT, "next_steps": next_steps,
+        "schedule": schedule, "checkins": checkins,
     }
 
 

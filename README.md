@@ -735,3 +735,48 @@ Scripts: `scripts/vm_dec14_p3b_gpu.sh` (gpu7: FT1 and TR1 on two T4s at once, th
 - B13 **0.837259**: +0.000012 over B11 (prediction +0 to +0.00003 hit). TabM adds a hair jointly; a tie.
 - M1 **0.837182** (= B6 0.837183) and M2 **0.837253** (= B13). Both LightGBM residual stages early-stopped within a minute: past the L2 logit stack, the raw columns carry nothing learnable about where each leg is right. The meta axis is closed; S6E11's lesson holds on our own legs too.
 - Smoke tests (VM CPU): TabR 5% × 2 epochs **0.830076**; NODE 10% (see settings). FT1 and TR1 launched 03:58Z on two T4s; NO1 started 04:03Z on the VM CPU (~8 h).
+
+### 2026-12-16 — Phase 3 (b) results; Dec 14–15 public reads; a lost GPU day; Phase 3 (c) GAMs pre-registered; schedule and check-ins
+
+**Phase 3 (b) results.** None of the new families passes Gate 2 against {TE1, TF1, RM5}.
+
+| Tag | OOF | Gate 2 ADD / SWAP | Public | Verdict |
+|---|---|---|---|---|
+| FT1 (FT-Transformer) | 0.835186 | −0.000155 (SD 0.000021) / −0.000235 | 0.83761 | fail |
+| NO1 (NODE, VM CPU) | 0.834966 | −0.000182 / −0.000284 | 0.83660 | fail |
+| B15 (B13's legs + FT1 + NO1) | 0.837252 | — | 0.83835 | tie with B13; weights FT1 −0.038, NO1 −0.048 |
+| B14 | not built | (no leg passed) | | |
+
+TabM, FTT and NODE all saw RM5's exact input view and learned the same smooth function, only worse. On this dataset a new architecture on the same inputs doesn't add a new error pattern.
+
+**Public reads.**
+- B13 **0.83835** is our best public, tied with B15 and M2.
+- RM1s 0.83765 vs RM1 0.83769: a pure seed change moves public by 0.00004, inside the paired public SD.
+- L3NI 0.83766 and L3T0 0.83754 vs L3TEI 0.83760: both noise, as OOF said.
+
+**What went wrong, Dec 15.** TR1 died at import: pytabkit's RealTabR also needs `skorch`, which was missing from the tabr pip spec. TR1b, with that fixed, launched at 01:15Z Dec 15 and ran out of T4 memory in the first epoch. By default, pytabkit's TabR encodes all ~560k candidate rows with gradients at every training step. The chain logged `TR1b ADOPT FAILED` within the hour, and nothing looked at it until a person asked on Dec 16.
+- Cost: the GPU sat idle for about 24 h, and the Dec 16 scheduler had 1 eligible run for 5 slots.
+- Fix 1, code: `tabr_params` now sets `memory_efficient: True`, which encodes candidates without gradients and back-propagates only through each row's retrieved context, as the TabR paper does. `candidate_encoding_batch_size` is 8192. VM smoke test: 2% × 1 epoch, 0.818505.
+- Fix 2, process: see the check-ins below.
+
+**Schedule and check-ins (new).**
+- `scripts/vm_checkin.py` runs on oci-free by cron every 2 h (`0 */2 * * *`) and appends a row to `logs/checkins.csv`. Each row records whether a Kaggle kernel is running, which tmux chains are alive, how many runs tonight's scheduler would send against the free slots, and any chain log from the last 24 h containing FAILED, Traceback or OutOfMemoryError.
+- `scripts/checkin.py` (laptop) runs one check-in now and copies the log to `experiments/checkins.csv`.
+- `experiments/schedule.csv` holds the timed plan, each row with what its check-in must verify.
+- The dashboard shows all three under "Schedule and check-ins".
+- The first check-in (01:50Z Dec 16) flagged exactly this failure: `GPU idle; CPU idle; 4 unfilled; vm_dec15_tr1b FAILED`.
+
+**Phase 3 (c), pre-registered (user: "what about GAMs?").**
+- Motivation: the capacity curve says the structure is low-order. L3 (3 leaves, at most 2-way interactions per tree) beat A0 (63 leaves) by +0.0010. If the generator wrote each field given the label (Phase 5's hypothesis), the log-odds are a sum over fields. An additive model is then the right shape, and its errors would differ from the trees'.
+- Both GAMs are strict twins of A0 on the raw columns.
+
+| Tag | Where | What | Twin | Prediction | Gate |
+|---|---|---|---|---|---|
+| GA0 | oci-free CPU | LightGBM, one feature per tree (`additive_only`): a boosted GAM | A0 | solo 0.8350–0.8362; ADD 0 to +0.00008 | Gate 2 vs {TE1, TF1, RM5} |
+| GA1 | oci-free CPU | EBM (`interpret-core` 0.7.3; GA2M: per-feature curves + 10 detected pairs, 8 bags, max_bins 1024) | A0 | solo 0.8350–0.8365; ADD 0 to +0.00010 | Gate 2 |
+| TR1c | Kaggle T4 | TR1's pre-registration, memory_efficient | RM5 | as TR1 | Gate 2 |
+| B16 | oci-free | stack B13's legs + whichever of TR1c, GA0, GA1 exist | B13 | +0 to +0.00008 | informative |
+
+- Environment: `uv add interpret-core==0.7.3`; the lock adds only that package. VM smoke test: EBM at 5% × 2 folds × 2 bags, 0.830392 in 22 s, 0.46 GB.
+- Scripts: `scripts/vm_dec16_gpu9.sh` (TR1c) and `scripts/vm_dec16_cpu7.sh` (GA0, GA1, Gate 2, then B16 after GPU9_DONE).
+- Tonight's queue, in order: B16, TR1c, GA1, GA0, L3OX.

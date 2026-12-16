@@ -14,7 +14,8 @@ realmlp,open,,"RM ladder: RM1 0.836417 -> RM2 (+floor categoricals) 0.836681 (Ga
 origin_extra,closed,,"L3OX +0.000038 (null); Gate 2 ADD -0.000042. 5,000 rows add nothing next to 700k."
 fingerprint,open,,"On trees (L3TEI twins) all null or worse: int flags +0.000013, score gaps -0.000115, rel income -0.000023, career diffs +0.000004, floor cats -0.000167. On RealMLP int flags +0.000081 (below gate). Detectable (z 6.7) but not worth on trees."
 tabm,closed,,"TM1 (TabM-D on RM5's view) 0.836610, Gate 2 ADD +0.000025 (1.9 SD): fail. A second MLP on the same view is too close to RealMLP."
-ftt,open,,"Phase 3 (b): FT-Transformer on RM5's view (FT1), Kaggle T4. Attention mixes column tokens per row; a structurally different smooth model from RealMLP/TabM."
-tabr,open,,"Phase 3 (b): RealTabR on RM5's view (TR1), Kaggle T4. Retrieves the 96 nearest training rows and reads their labels: an explicit learned lookup."
-node,open,,"Phase 3 (b): NODE on RM5's view (NO1), oci-free CPU. Differentiable oblivious trees trained end to end."
+ftt,closed,,FT1 (FT-Transformer on RM5's view) 0.835186; Gate 2 ADD -0.000155: fail. Public 0.83761.
+tabr,open,,"TR1 died on a missing skorch install, TR1b on T4 memory (all candidates encoded with gradients). TR1c runs with memory_efficient."
+node,closed,,"NO1 (NODE on RM5's view, VM CPU) 0.834966; Gate 2 ADD -0.000182: fail. Public 0.83660."
 meta,closed,,"M1 (resid+raw LightGBM on the B6 pool) 0.837182 = B6; M2 (same on 15 legs) 0.837253 = B13. Both early-stopped within a minute: past the L2 logit stack, the raw columns carry nothing learnable. S6E11's lesson holds."
+gam,open,,"Phase 3 (c): GAMs on raw columns. GA0 = LightGBM one feature per tree; GA1 = EBM (GA2M, 10 pairs). Motivation: L3 (3 leaves) beat A0 (63) by +0.001, so the structure is low-order; if log-odds are a sum over fields, an additive model is the right shape and errs differently from the trees."

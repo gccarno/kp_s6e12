@@ -41,6 +41,14 @@ header { display: grid; gap: 4px; }
 td.num, th.num { text-align: right; }
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 20px; }
 .chart { position: relative; height: 340px; }
+.health { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.grid2.tight { gap: 16px; } .grid2.tight h3 { margin: 0 0 4px; font-size: .9rem; }
+table.sched { width: 100%; border-collapse: collapse; font-size: .82rem; }
+table.sched td { border-top: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
+table.sched td.mono { white-space: nowrap; }
+table.sched .chk { color: var(--muted); font-size: .76rem; }
+.alert { color: var(--fail); font-weight: 600; }
+.v-DONE { color: var(--pass); } .v-MISSED, .v-FAILED { color: var(--fail); } .v-QUEUED { color: var(--leg); }
 .gates { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .86rem; color: var(--muted); }
 .gates b { color: var(--ink); font-weight: 600; }
 .pill { display: inline-block; font: 500 .7rem/1 var(--f-mono); padding: 3px 6px; border-radius: 3px; letter-spacing: .03em; border: 1px solid currentColor; white-space: nowrap; }
@@ -116,6 +124,16 @@ nav.tabs a:hover, nav.tabs a:focus-visible { color: var(--accent); outline: none
       <h2>The instrument</h2>
       <p class="how">Every result is read against noise. A single model counts as better only if its OOF beats its strict twin by Gate 1. A blend leg counts only if adding it lifts the champion blend by more than 2 bootstrap SD (Gate 2). Public deltas under about <span class="mono" id="pubsd"></span> (one paired public SD) are noise.</p>
       <div class="gates" id="gates"></div>
+    </section>
+
+    <section>
+      <h2>Schedule and check-ins</h2>
+      <p class="how">Times are UTC. The VM checks in every 2 hours by cron, whether or not anyone is looking: is a Kaggle GPU kernel running, are the VM chains alive, will tonight's 23:15Z scheduler fill every slot, did a chain fail. Any alert here needs action before the next scheduled check-in.</p>
+      <div class="health" id="health"></div>
+      <div class="grid2 tight">
+        <div><h3>Schedule</h3><table class="sched" id="sched"></table></div>
+        <div><h3>Check-in log</h3><table class="sched" id="ckin"></table></div>
+      </div>
     </section>
 
     <section>
@@ -280,6 +298,20 @@ const fl = D.rows.filter(r => r.verdict === "RUNNING" || r.verdict === "PLANNED"
 $("#flight").innerHTML = fl.length ? fl.map(r =>
   `<div><span class="mono"><b>${esc(r.tag)}</b></span>${pill(r.verdict)}<span>${esc(r.note)}${r.twin ? ` <span class="sub">(twin ${esc(r.twin)})</span>` : ""}</span></div>`).join("")
   : `<span class="sub">Nothing running.</span>`;
+const ck = D.checkins || [], last = ck[ck.length - 1];
+{
+  const age = last ? (Date.parse(D.generated.replace(" UTC", "Z").replace(" ", "T")) - Date.parse(last.ts.replace("Z", ":00Z").replace(" ", "T"))) / 3.6e6 : null;
+  const tile = (lab, val, small, warn) => `<div class="tile${warn ? " warn" : ""}"><span>${lab}</span><b>${esc(val)}</b><small>${esc(small)}</small></div>`;
+  $("#health").innerHTML = last ? [
+    tile("Last check-in", last.ts, age != null ? `${age.toFixed(1)} h before this page was built` : "", age == null || age > 6),
+    tile("GPU", last.gpu, last.kernels || "no kernel in 24 h", last.gpu !== "busy"),
+    tile("VM chains", last.vm_chains || "none", "tmux sessions on oci-free", !last.vm_chains),
+    tile("Tonight 23:15Z", `${last.would_fill}/${last.slots_free}`, last.tonight || "nothing eligible", +last.would_fill < +last.slots_free),
+    tile("Alerts", last.alerts ? last.alerts.split("; ").length : 0, last.alerts || "healthy", !!last.alerts),
+  ].join("") : `<span class="sub">No check-ins pulled yet (python scripts/checkin.py).</span>`;
+  $("#sched").innerHTML = (D.schedule || []).map(s => `<tr><td class="mono">${esc(s.when)}</td><td>${pill(s.status)}</td><td><span class="sub">${esc(s.track)}</span> ${esc(s.item)}${s.check ? `<div class="chk">check: ${esc(s.check)}</div>` : ""}</td></tr>`).join("");
+  $("#ckin").innerHTML = ck.slice().reverse().map(c => `<tr><td class="mono">${esc(c.ts)}</td><td>GPU ${esc(c.gpu)} · ${esc(c.would_fill)}/${esc(c.slots_free)} tonight${c.alerts ? `<div class="alert">${esc(c.alerts)}</div>` : ""}</td></tr>`).join("") || `<tr><td class="sub">none yet</td></tr>`;
+}
 const ns = D.next_steps || [];
 if (ns.length) $("#flight").innerHTML += `<h3 style="margin:10px 0 2px">Planned next</h3>` + ns.map(s =>
   `<div><span class="mono"><b>${esc(s.when)}</b> <span class="sub">${esc(s.track)}</span></span>${pill(s.status)}<span>${esc(s.item)}</span></div>`).join("");
