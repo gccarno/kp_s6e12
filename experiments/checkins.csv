@@ -2,3 +2,5 @@ ts,gpu,kernels,vm_chains,slots_free,would_fill,tonight,alerts
 2026-12-16 01:50Z,idle,,,5,1,L3OX,GPU idle; CPU idle; 4 unfilled; vm_dec15_tr1b FAILED
 2026-12-16 01:57Z,idle,,cpu7 gpu9,5,1,L3OX,GPU idle; 4 unfilled
 2026-12-16 01:58Z,busy,tr1c:RUNNING,cpu7 gpu9,5,1,L3OX,4 unfilled
+2026-12-16 02:00Z,busy,tr1c:RUNNING,cpu7 gpu9,5,1,L3OX,4 unfilled
+2026-12-16 02:27Z,busy,tr1c:RUNNING,cpu7 gpu9,5,2,GA0 L3OX,3 unfilled
