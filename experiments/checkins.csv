@@ -11,3 +11,4 @@ ts,gpu,kernels,vm_chains,slots_free,would_fill,tonight,alerts
 2026-12-16 10:00Z,busy,tp2:RUNNING tr1c:COMPLETE,gpu10,5,5,B16 TR1c GA1 GA0 L3OX,
 2026-12-16 12:00Z,busy,tp2:RUNNING tr1c:COMPLETE,gpu10,5,5,B16 TR1c GA1 GA0 L3OX,
 2026-12-16 14:00Z,busy,tp2:RUNNING tr1c:COMPLETE,gpu10,5,5,B16 TR1c GA1 GA0 L3OX,
+2026-12-16 15:08Z,busy,tp2:RUNNING tr1c:COMPLETE,cpu8 gpu10,5,5,B16 TR1c GA1 GA0 L3OX,
