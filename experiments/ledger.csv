@@ -58,7 +58,7 @@ B5,2,blend,B2,blend,NOSUBMIT,"0.837034: no leg passed Gate 2, so the rule picked
 RM1,2,realmlp,RM0,family,GATE1 PASS / GATE2 FAIL,"0.836417: +0.001152 over RM0 (all-column TE is worth 4.6x the gate to RealMLP). Gate 2 ADD +0.000017 +/- 0.000020: fail. Rank corr 0.998 with the public RealMLP but 0.0004 weaker solo; the public one's ADD comes from strength, not diversity. Public 0.83769"
 RM0,2,realmlp,M0,family,GATE1 PASS,0.835265: +0.00256 over M0 (RealMLP >> our MLP on raw). Gate 2 ADD -0.000223: fail. Public 0.83608
 TF4f0,2,lm,TF1f0,probe,FAIL (pilot gate),fold 0 0.837021 vs TF1f0 0.836789: +0.000232 < 0.0003 pre-registered. Folds 1-4 not run; lm_capacity closed. Fold part: kept out of auto-fill
-L3OX,2,origin_extra,L3TEI,probe,NULL,0.836395: +0.000038 vs L3TEI (gate 0.00025). Gate 2 ADD -0.000042. origin_extra closed
+L3OX,2,origin_extra,L3TEI,probe,NULL,0.836395: +0.000038 vs L3TEI (gate 0.00025). Gate 2 ADD -0.000042. origin_extra closed. Public 0.83756
 L3T0,2,teacher,L3TEI,probe,FAIL,0.836291: -0.000066 vs L3TEI. Teacher hurts at 3 leaves too; teacher axis closed. Public 0.83754 (L3TEI 0.83760)
 RM1s,2,realmlp,RM1,seed,SEED,"0.836418 vs RM1 0.836417 (+0.000001); predictions differ (corr 0.9995, max 0.05). Gate 2 ADD +0.000017: fail like RM1. Public 0.83765 (RM1 0.83769: seed moves public 0.00004)"
 RM2,2,realmlp,RM1,probe,GATE1 PASS / GATE2 PASS,0.836681: +0.000264 over RM1 (floor categoricals). Gate 2 ADD +0.000127 +/- 0.000020 (6 SD). Public 0.83807
@@ -95,10 +95,10 @@ M2,3,meta,B13,blend,NULL,0.837253: = B13 (-0.000006). Same: the residual meta-st
 B14,3,blend,B6,blend,NOT BUILT,"No Phase 3 (b) leg passed Gate 2, so B14 (B6 + passing legs) was not built"
 B15,3,blend,B13,blend,TIE,"0.837252: = B13 (-0.000007). Full-data weights FT1 -0.038, NO1 -0.048: the stack pushes the new families out. Public 0.83835 (= B13)"
 TR1b,3,tabr,RM5,family,FAILED,Kaggle T4: CUDA out of memory in the first epoch. pytabkit's TabR re-encodes all 560k candidate rows with gradients at every step by default. Relaunched as TR1c (memory_efficient)
-TR1c,3,tabr,RM5,family,GATE2 FAIL,"0.835832 solo (memory_efficient fixed the OOM; 5.2 h on T4). Gate 2 ADD -0.000099 (SD 0.000016), SWAP -0.000153: fail. Retrieval on RM5's view reads the same lookup RM5 already has"
-GA0,3,gam,A0,family,GATE2 FAIL,"0.835235: +0.00018 vs A0 (under the gate), -0.00082 vs L3. Main effects carry almost all of it; the trees' few interactions still add. Gate 2 ADD -0.000153, SWAP -0.000215: fail"
-GA1,3,gam,A0,family,GATE2 FAIL,"0.836299: +0.00125 vs A0 and +0.00024 vs L3 on the same raw columns (EBM: per-feature curves + 10 pairs), ~ L3TEI without any TE. Gate 2 ADD -0.000065, SWAP -0.000072: fail. Strong alone, redundant in the pool"
-B16,3,blend,B13,blend,TIE,"0.837253: = B13 (-0.000006). Weights TR1c -0.015, GA0 -0.021, GA1 -0.025: pushed out"
+TR1c,3,tabr,RM5,family,GATE2 FAIL,"0.835832 solo (memory_efficient fixed the OOM; 5.2 h on T4). Gate 2 ADD -0.000099 (SD 0.000016), SWAP -0.000153: fail. Retrieval on RM5's view reads the same lookup RM5 already has. Public 0.83753"
+GA0,3,gam,A0,family,GATE2 FAIL,"0.835235: +0.00018 vs A0 (under the gate), -0.00082 vs L3. Main effects carry almost all of it; the trees' few interactions still add. Gate 2 ADD -0.000153, SWAP -0.000215: fail. Public 0.83683"
+GA1,3,gam,A0,family,GATE2 FAIL,"0.836299: +0.00125 vs A0 and +0.00024 vs L3 on the same raw columns (EBM: per-feature curves + 10 pairs), ~ L3TEI without any TE. Gate 2 ADD -0.000065, SWAP -0.000072: fail. Strong alone, redundant in the pool. Public 0.83753"
+B16,3,blend,B13,blend,TIE,"0.837253: = B13 (-0.000006). Weights TR1c -0.015, GA0 -0.021, GA1 -0.025: pushed out. Public 0.83835"
 TP2,3,tfm,TP1,family,GATE2 FAIL,"0.835014 solo (in band, low end). Gate 2 ADD -0.000136 +/- 0.000023, SWAP -0.000191: fail. TE columns did not rescue TabPFN; tfm axis closed. Dec 17 slot"
 R6,3,blend,B6,blend,BANKED,"0.837148: -0.000035 vs the B6 stack (pred -0.00010 to 0: hit). On 3 strong legs, equal ranks lose almost nothing to the fitted stack. Dec 17 slot"
 R13,3,blend,B13,blend,BANKED,0.837071: -0.000188 vs B13 (pred -0.00030 to -0.00005: hit). On 15 mixed legs equal weights dilute; the stack earns its fit here. Dec 17 slot

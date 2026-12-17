@@ -833,3 +833,12 @@ Phase 3 has hit the wall, so the CPU banks runs that inform CP3 and the instrume
 - **B17** = B13 with TMb in TM1's place (built under the (d) gate): 0.837261, **+0.000002 vs B13: a tie**. The stack gives TMb +0.053 where B16 gave TM1 +0.206. With 15 legs, including 6 RealMLP fits, the stack already averages out the seed noise that the 3-leg Gate-2 pool exposes. B13 stays the Final-A stack recipe, and B17 is not queued because public can't break an OOF tie.
 - **GA1s1** 0.836309: +0.000010 vs GA1, as predicted. EBM's 8 outer bags already make it seed-stable.
 - Dec 17 queue: TP2, TMb, R6, R13, L3TEIs1. TM1s1, GA1s1 and B17 go to Dec 18 by auto-fill.
+
+### 2026-12-17 — Dec 16 public read
+
+The scheduler submitted 5 and left 0 unfilled.
+- **B16** scored 0.83835, the same as B13, matching its OOF tie.
+- **L3OX** 0.83756 (L3TEI 0.83760), **GA1** EBM 0.83753, **TR1c** RealTabR 0.83753, **GA0** LightGBM-GAM 0.83683. These public scores order the same way as their OOF scores; none is a public-only surprise.
+- **Rank** 724 / 1979: the field grew by 65 and we didn't move. #100 is 0.83906, +0.00071 above us.
+
+The GPU and CPU are idle. That is intentional: the only Final-A seed work left is a TF1 twin, which needs 5 fold kernels, and B17 just showed that seed bags don't move the 15-leg stack. The remaining ~12.5 GPU-h this week are better left for the user's CP3 decision than spent on a null.
