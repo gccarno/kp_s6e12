@@ -19,7 +19,7 @@ every 2 h (cron),checkin,RUNNING,"VM cron check-in (scripts/vm_checkin.py): GPU 
 2026-12-16 22:40,checkin,DONE,Tonight 5/5 confirmed; Dec 17 queue TP2 TMb R6 R13 L3TEIs1,scheduler 23:15Z
 2026-12-17 00:30,checkin,QUEUED,"Scheduler log, public backfill (B16 TR1c GA1 GA0 L3OX), snapshots, ritual","5 submitted, 0 unfilled"
 2026-12-17 00:33,checkin,DONE,"Dec 16 scheduler: 5 submitted, 0 unfilled. Public: B16 0.83835 (= B13), L3OX 0.83756, GA1 0.83753, TR1c 0.83753, GA0 0.83683. Rank 724/1979","alerts GPU idle, CPU idle: held (seed bags do not move the stack)"
-2026-12-17 20:00,checkin,QUEUED,Fill guard: Dec 17 5/5 queued (TP2 TMb R6 R13 L3TEIs1); Dec 18 already 5/5 (B19 B18 B17 TM1s1 GA1s1),would_fill = slots_free
+2026-12-17 20:03,checkin,DONE,Fill guard: Dec 17 5/5 queued (TP2 TMb R6 R13 L3TEIs1); Dec 18 already 5/5 (B19 B18 B17 TM1s1 GA1s1),"5/5 tonight; Dec 18 5/5; alerts GPU+CPU idle held for CP3"
 2026-12-18 00:30,checkin,QUEUED,"Public read: R6/R13 vs B6/B13 (stack vs rank-mean), TMb vs TM1, L3TEIs1 vs L3TEI (public seed floor)","5 submitted, 0 unfilled"
 2026-12-19 00:00,phase,QUEUED,CP3: Phase 3 write-up; freeze Final A (B13 recipe); approve Phase 4,user approval
 2026-12-17 00:50,infra,DONE,"slot_lanes.py cron on oci-free (hourly :20 + 23:35): 5-day submission lanes with model cards on the dashboard","second run unchanged (idempotent)"

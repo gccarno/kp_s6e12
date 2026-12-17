@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-17 01:50 UTC · PHASE 3: every new family fails Gate 2; the TabM seed bag passes Gate 2 but ties in the stack · CP3 Dec 19 · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-17 20:05 UTC · PHASE 3: every new family fails Gate 2; the TabM seed bag passes Gate 2 but ties in the stack · CP3 Dec 19 · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |

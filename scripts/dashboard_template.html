@@ -517,7 +517,7 @@ function drawLanes() {
   const open = L.lanes.filter(l => l.offset >= 0).flatMap(l => l.slots).filter(s => s.state === "open").length;
   $("#lanenote").textContent = `${L.daily_limit} slots per UTC day; slots don't roll over. Past days come from the Kaggle submissions table; today's free slots are what the 23:15 UTC scheduler on oci-free would send (explicit queue first, then auto-fill newest first); the next two days continue that same pick order, as if nothing new were banked. `
     + (open ? `${open} upcoming slot(s) are still open. ` : "Every upcoming slot is filled. ")
-    + `Hover or focus a slot for its model card. Refreshed hourly by cron on the VM, last ${L.generated_utc} UTC.`;
+    + `Hover or focus a slot for its model card. Re-checked hourly by cron on the VM; content last changed ${L.generated_utc} UTC (an unchanged state is never rewritten).`;
 }
 function drawSubs() {
   const S = D.subs;
