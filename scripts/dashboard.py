@@ -13,6 +13,7 @@ Inputs:
   reports/lb_latest.json + experiments/lb_history.csv   written by scripts/lb_snapshot.py (optional)
   reports/gpu_latest.json  written by scripts/gpu_snapshot.py (optional)
   reports/subs_latest.json written by scripts/subs_snapshot.py (optional): slots per day + tonight
+  reports/slot_lanes.json  written by scripts/slot_lanes.py on the VM, pulled by checkin.py (optional)
   experiments/preds/<id>/manifest.json   blend legs (written by blend.py archive)
 
 Update ritual (CLAUDE.md): after every batch collection, fill the ledger verdicts, re-run this,
@@ -170,6 +171,10 @@ def build(runs, led, axes, tech, cfgs):
     sf = ROOT / "reports" / "subs_latest.json"
     subs = json.loads(sf.read_text()) if sf.exists() else None
 
+    # 5-day submission lanes with model cards, by scripts/slot_lanes.py on the VM (optional)
+    lf = ROOT / "reports" / "slot_lanes.json"
+    lanes = json.loads(lf.read_text(encoding="utf-8")) if lf.exists() else None
+
     # planned next steps, hand-maintained at each checkpoint (optional)
     ns_f = ROOT / "experiments" / "next_steps.csv"
     next_steps = (pd.read_csv(ns_f, dtype=str).fillna("").to_dict("records")
@@ -199,7 +204,7 @@ def build(runs, led, axes, tech, cfgs):
         "subs_used": int(n_subs), "subs_unique": int(len(sub)), "subs_total": DAILY_LIMIT * ((DEADLINE - FIRST_DAY).days + 1), "final": final,
         "champ": champ, "comp": comp, "rows": rows, "axes": ax, "phases": phases,
         "gate1": GATE1, "public_sd": PUBLIC_SD, "seed_floor": SEED_FLOOR,
-        "n_runs": len(runs), "techs": techs, "see": see, "eda": eda, "lb": lb, "gpu": gpu, "subs": subs,
+        "n_runs": len(runs), "techs": techs, "see": see, "eda": eda, "lb": lb, "gpu": gpu, "subs": subs, "lanes": lanes,
         "daily_limit": DAILY_LIMIT, "next_steps": next_steps,
         "schedule": schedule, "checkins": checkins,
     }

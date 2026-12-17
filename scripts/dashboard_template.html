@@ -103,6 +103,31 @@ nav.tabs a:hover, nav.tabs a:focus-visible { color: var(--accent); outline: none
 .facts span { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .facts b { font: 500 1.05rem var(--f-mono); }
 @media (max-width: 560px) { .arrow { display: none; } }
+.lanes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 760px) { .lanes { grid-template-columns: 1fr; } }
+.lane { border: 1px solid var(--line); border-radius: 6px; padding: 8px; display: grid; gap: 6px; align-content: start; }
+.lane.today { border-color: var(--accent); background: var(--accent-soft); }
+.lane h3 { margin: 0; font: 600 .9rem var(--f-display); display: flex; justify-content: space-between; gap: 6px; }
+.lane h3 small { font: 500 .72rem var(--f-body); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.slot { position: relative; border: 1px solid var(--line); border-left: 4px solid var(--null); border-radius: 4px; padding: 5px 7px; background: var(--panel); font-size: .8rem; display: grid; gap: 1px; cursor: default; }
+.slot:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.slot b { font: 500 .86rem var(--f-mono); }
+.slot .m { font-family: var(--f-mono); font-size: .74rem; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
+.slot.scored { border-left-color: var(--pass); } .slot.pending { border-left-color: var(--run); }
+.slot.error { border-left-color: var(--fail); } .slot.tonight { border-left-color: var(--leg); }
+.slot.planned { border-left-color: var(--leg); border-style: dashed; border-left-style: solid; }
+.slot.open { border: 1px dashed var(--fail); color: var(--fail); background: transparent; }
+.slot.unused { border: 1px dashed var(--line); color: var(--muted); background: transparent; }
+.slot .card { display: none; position: absolute; z-index: 20; left: 0; top: calc(100% + 4px); width: min(340px, 80vw); background: var(--panel); color: var(--ink); border: 1px solid var(--accent); border-radius: 6px; padding: 10px 12px; box-shadow: 0 6px 18px rgb(0 0 0 / .18); font-size: .8rem; }
+.lanes .lane:nth-child(n+4) .slot .card { left: auto; right: 0; }
+.slot:hover .card, .slot:focus .card, .slot:focus-within .card { display: grid; gap: 4px; }
+.card .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font: 600 .95rem var(--f-mono); }
+.card dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0; }
+.card dt { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; }
+.card dd { margin: 0; font-family: var(--f-mono); font-size: .78rem; }
+.card p { margin: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .78rem; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 </style>
 
 <div class="wrap">
@@ -120,6 +145,16 @@ nav.tabs a:hover, nav.tabs a:focus-visible { color: var(--accent); outline: none
   </nav>
 
   <div class="tab" id="tab-experiments">
+    <section id="lanesec">
+      <h2>Submission slots, 5-day window</h2>
+      <p class="how" id="lanenote"></p>
+      <div class="lanes" id="lanes"></div>
+      <div class="legend">
+        <span><i style="background:var(--pass)"></i>submitted, scored</span><span><i style="background:var(--run)"></i>submitted, scoring</span>
+        <span><i style="background:var(--fail)"></i>error</span><span><i style="background:var(--leg)"></i>queued for 23:15 UTC (dashed: projected)</span>
+        <span><i style="border:1px dashed var(--fail)"></i>open: needs a banked run</span><span><i style="border:1px dashed var(--muted)"></i>went unused</span>
+      </div>
+    </section>
     <section>
       <h2>The instrument</h2>
       <p class="how">Every result is read against noise. A single model counts as better only if its OOF beats its strict twin by Gate 1. A blend leg counts only if adding it lifts the champion blend by more than 2 bootstrap SD (Gate 2). Public deltas under about <span class="mono" id="pubsd"></span> (one paired public SD) are noise.</p>
@@ -451,6 +486,39 @@ function drawExp() {
       plugins: { legend: { labels: { boxWidth: 12, filter: i => i.text !== "" } }, tooltip: { callbacks: { label: i => i.raw.tag ? `${i.raw.tag}: OOF ${i.raw.x.toFixed(6)} · public ${i.raw.y.toFixed(5)}` : "" } } } }
   }));
 }
+function drawLanes() {
+  const L = D.lanes;
+  if (!L) { $("#lanesec").hidden = true; return; }
+  const rel = {"-2": "2 days ago", "-1": "yesterday", "0": "today", "1": "tomorrow", "2": "in 2 days"};
+  const lab = {scored: "submitted", pending: "scoring", error: "error", tonight: "tonight 23:15Z", planned: "projected"};
+  const mon = d => new Date(d + "T00:00:00Z").toUTCString().slice(0, 11);
+  const cardOf = s => `<div class="card" role="tooltip">
+      <div class="hd"><span>${esc(s.tag)}</span>${s.verdict ? pill(s.verdict) : ""}</div>
+      <p>${esc(s.description)}</p>
+      <dl><dt>run_id</dt><dd>${esc(s.run_id)}</dd>
+        ${s.learner ? `<dt>learner</dt><dd>${esc(s.learner)}</dd>` : ""}
+        ${s.oof != null ? `<dt>OOF</dt><dd>${f6(s.oof)}</dd>` : ""}
+        ${s.public != null ? `<dt>public</dt><dd>${f5(s.public)}</dd>` : ""}
+        ${s.phase || s.axis ? `<dt>phase · axis</dt><dd>${esc(s.phase)} · ${esc(s.axis)}</dd>` : ""}
+        ${s.twin ? `<dt>twin</dt><dd>${esc(s.twin)}</dd>` : ""}
+        ${s.role ? `<dt>role</dt><dd>${esc(s.role)}</dd>` : ""}
+        ${s.created ? `<dt>built</dt><dd>${esc(s.created)} UTC</dd>` : ""}
+        ${s.submitted ? `<dt>submitted</dt><dd>${esc(s.submitted)} UTC</dd>` : ""}
+        ${s.src ? `<dt>picked by</dt><dd>${s.src === "queue" ? "explicit queue" : "auto-fill (newest banked)"}</dd>` : ""}
+      </dl>
+      ${s.one_liner ? `<p class="sub">${esc(s.one_liner)}</p>` : ""}</div>`;
+  const slot = (s, i) => (s.state === "open" || s.state === "unused")
+    ? `<div class="slot ${s.state}">${i + 1} · ${s.state === "open" ? "open, bank a run" : "unused"}</div>`
+    : `<div class="slot ${s.state}" tabindex="0"><b>${esc(s.tag)}</b>
+        <span class="m"><span>${s.public != null ? "pub " + f5(s.public) : lab[s.state]}</span><span>${s.oof != null ? "oof " + s.oof.toFixed(5) : ""}</span></span>${cardOf(s)}</div>`;
+  $("#lanes").innerHTML = L.lanes.map(l => `<div class="lane${l.offset === 0 ? " today" : ""}">
+      <h3><span class="mono">${mon(l.date)}</span><small>${rel[l.offset] ?? ""}</small></h3>
+      ${l.slots.map(slot).join("")}</div>`).join("");
+  const open = L.lanes.filter(l => l.offset >= 0).flatMap(l => l.slots).filter(s => s.state === "open").length;
+  $("#lanenote").textContent = `${L.daily_limit} slots per UTC day; slots don't roll over. Past days come from the Kaggle submissions table; today's free slots are what the 23:15 UTC scheduler on oci-free would send (explicit queue first, then auto-fill newest first); the next two days continue that same pick order, as if nothing new were banked. `
+    + (open ? `${open} upcoming slot(s) are still open. ` : "Every upcoming slot is filled. ")
+    + `Hover or focus a slot for its model card. Refreshed hourly by cron on the VM, last ${L.generated_utc} UTC.`;
+}
 function drawSubs() {
   const S = D.subs;
   if (!S) { $("#subsec").hidden = true; return; }
@@ -562,6 +630,7 @@ function draw() {
   if (cur === "experiments") { drawExp(); drawSubs(); drawGpu(); drawLb(); } else if (cur === "eda") drawEda();
 }
 
+drawLanes();   // plain HTML, needs no Chart.js
 // ================= tabs
 function show(t) {
   if (!["experiments", "features", "eda"].includes(t)) t = "experiments";
