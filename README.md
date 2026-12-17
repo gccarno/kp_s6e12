@@ -842,3 +842,12 @@ The scheduler submitted 5 and left 0 unfilled.
 - **Rank** 724 / 1979: the field grew by 65 and we didn't move. #100 is 0.83906, +0.00071 above us.
 
 The GPU and CPU are idle. That is intentional: the only Final-A seed work left is a TF1 twin, which needs 5 fold kernels, and B17 just showed that seed bags don't move the 15-leg stack. The remaining ~12.5 GPU-h this week are better left for the user's CP3 decision than spent on a null.
+
+### 2026-12-17 (b) — Dashboard: 5-day submission lanes
+
+The user couldn't tell from the dashboard which runs were queued. The experiments tab now opens with **Submission slots, 5-day window**: two days back, today and two days ahead, with 5 slots per UTC day and a hover/focus model card on each slot (description, run_id, learner, OOF, public, phase/axis, twin, ledger verdict and one-liner, and who picked it).
+- **Past days and today's used slots** come from the Kaggle submissions table, matched by the `[run_id]` prefix.
+- **Today's free slots** show what the 23:15Z scheduler would send.
+- **The next two days** continue that same pick order, as if nothing new were banked. Any slot left over shows as OPEN, meaning a run still needs banking.
+
+`scripts/slot_lanes.py` runs **on oci-free by cron**, hourly at :20 plus 23:35 after the scheduler, and writes `logs/slot_lanes.json`. It is idempotent: the file is a pure function of the submissions table, the queue and runs.csv, rebuilt whole rather than appended to. It is rewritten atomically, and only when its content changes. `checkin.py` copies it to `reports/slot_lanes.json`, and `dashboard.py` overlays the laptop's ledger onto the cards. The cron job deliberately skips `vm_sync`, because a git pull mid-chain can change a running bash script; the VM's ledger copy may therefore lag. The crontab was backed up to `logs/crontab.bak.20261217`.

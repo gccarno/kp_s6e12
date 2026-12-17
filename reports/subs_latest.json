@@ -1,7 +1,7 @@
 {
- "snapshot_utc": "2026-12-16 01:57",
+ "snapshot_utc": "2026-12-17 00:47",
  "daily_limit": 5,
- "today": "2026-12-16",
+ "today": "2026-12-17",
  "used_today": 0,
  "left_today": 5,
  "days": [
@@ -82,20 +82,53 @@
   },
   {
    "date": "2026-12-16",
+   "used": 5,
+   "left": 0
+  },
+  {
+   "date": "2026-12-17",
    "used": 0,
    "left": 5
   }
  ],
- "total_used": 75,
+ "total_used": 80,
  "total_unused": 0,
- "left_overall": 80,
+ "left_overall": 75,
  "tonight": [
   {
-   "run_id": "4d1d0fdf",
-   "tag": "L3OX",
-   "oof": 0.836395,
-   "src": "auto",
-   "description": "L3OX: L3TEI + the 5,000 original rows in every training fold"
+   "run_id": "27ce5114",
+   "tag": "TP2",
+   "oof": 0.835014,
+   "src": "queue",
+   "description": "TP2: TabPFN 3.5 (full fold context) on TE1's view: raw colum"
+  },
+  {
+   "run_id": "13e58789",
+   "tag": "TMb",
+   "oof": 0.836826,
+   "src": "queue",
+   "description": "TMb: rank-mean of TM1 + TM1s1 (TabM 2-seed bag)"
+  },
+  {
+   "run_id": "3a26830c",
+   "tag": "R6",
+   "oof": 0.837148,
+   "src": "queue",
+   "description": "R6: unfitted rank-mean of B6's legs (TE1 TF1 RM5)"
+  },
+  {
+   "run_id": "d115c770",
+   "tag": "R13",
+   "oof": 0.837071,
+   "src": "queue",
+   "description": "R13: unfitted rank-mean of B13's 15 legs"
+  },
+  {
+   "run_id": "eee2f9b0",
+   "tag": "L3TEIs1",
+   "oof": 0.836341,
+   "src": "queue",
+   "description": "L3TEIs1: L3TEI at model_seed 1 (LightGBM seed noise on publi"
   }
  ],
  "banked_beyond": [],

@@ -174,6 +174,14 @@ def build(runs, led, axes, tech, cfgs):
     # 5-day submission lanes with model cards, by scripts/slot_lanes.py on the VM (optional)
     lf = ROOT / "reports" / "slot_lanes.json"
     lanes = json.loads(lf.read_text(encoding="utf-8")) if lf.exists() else None
+    if lanes:   # the VM's ledger copy can lag a pull; the laptop's ledger is the curated truth
+        L = led.set_index("run_tag")
+        for lane in lanes["lanes"]:
+            for s in lane["slots"]:
+                if s.get("tag") in L.index:
+                    x = L.loc[s["tag"]]
+                    s.update(phase=x.phase, axis=x.axis, twin=x.twin, role=x.role,
+                             verdict=x.verdict, one_liner=x.one_liner[:240])
 
     # planned next steps, hand-maintained at each checkpoint (optional)
     ns_f = ROOT / "experiments" / "next_steps.csv"
