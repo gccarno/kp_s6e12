@@ -1,6 +1,6 @@
 {
  "daily_limit": 5,
- "generated_utc": "2026-12-17 00:46",
+ "generated_utc": "2026-12-17 01:44",
  "lanes": [
   {
    "date": "2026-12-15",
@@ -276,6 +276,38 @@
    "slots": [
     {
      "axis": "stack",
+     "created": "2026-12-17 01:23",
+     "description": "B19: one leg per family (TE1 TF1 RM5 TD1 CB1 L3TEI GTA TM1), nested L2 logit, C 0.01",
+     "learner": "blend",
+     "one_liner": "PRE-REG: one leg per family (TE1 TF1 RM5 TD1 CB1 L3TEI GTA TM1, C 0.01). Pred within -0.00008 of B13; within 2 SD = simpler Final-A candidate. Banked for Dec 18",
+     "oof": 0.837217,
+     "phase": "3",
+     "role": "stack",
+     "run_id": "7c673e68",
+     "src": "auto",
+     "state": "planned",
+     "tag": "B19",
+     "twin": "B13",
+     "verdict": "RUNNING"
+    },
+    {
+     "axis": "stack",
+     "created": "2026-12-17 01:23",
+     "description": "B18: B13's stack without TF1 (14 legs, ablation), nested L2 logit, C 0.01",
+     "learner": "blend",
+     "one_liner": "PRE-REG: B13 minus TF1 (14 legs, C 0.01). Pred -0.0001..-0.0003 vs B13; drop > 2 SD = Final A depends on TF1. Banked for Dec 18",
+     "oof": 0.837186,
+     "phase": "3",
+     "role": "stack",
+     "run_id": "0a89cd2c",
+     "src": "auto",
+     "state": "planned",
+     "tag": "B18",
+     "twin": "B13",
+     "verdict": "RUNNING"
+    },
+    {
+     "axis": "stack",
      "created": "2026-12-16 22:38",
      "description": "B17: B13 with TMb (TabM 2-seed rank-mean) in place of TM1; nested L2 logit stack, C 0.01",
      "learner": "blend",
@@ -321,12 +353,6 @@
      "tag": "GA1s1",
      "twin": "GA1",
      "verdict": "BANKED"
-    },
-    {
-     "state": "open"
-    },
-    {
-     "state": "open"
     }
    ]
   },

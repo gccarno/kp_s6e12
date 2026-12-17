@@ -866,3 +866,9 @@ The user asked for 2 more runs banked for Friday. Nothing eligible was left: the
   - MECHANISM: duplicates add variance to the weights, not new signal.
   - PREDICT: within −0.00008 of B13.
   - GATE: within 2 paired SD of B13 means the simpler 8-leg recipe is the CP3 candidate for Final A (playbook: take the simpler option when OOF can't separate two). A larger drop means the RealMLP variants carry real signal (RM5e4 has weight +0.189).
+
+**Result (01:45Z).** Both ablations are below B13 by more than 2 paired SD, so the full 15-leg B13 recipe stays Final A.
+- **B18** (no TF1): 0.837186, −0.000072 (paired SE 0.000013, 5.5 SD). **TF1 is load-bearing**, so its 5 fold kernels are the part of Final A to protect. The prediction (−0.0001 to −0.0003) missed on the small side because the premise that TF1 is "the only text view" was wrong: TD1, the distilgpt2 serialised-row learner, also reads the rows as text and takes over much of TF1's role (its weight goes from +0.107 to +0.311).
+- **B19** (one leg per family): 0.837217, −0.000042 (paired SE 0.000008, 5 SD). The size was within the prediction, but it fails the 2-SD gate. The RealMLP variants are not just duplicates: each is a different fit, and together they carry signal the stack uses. The 8-leg recipe is rejected.
+
+Both are banked for Dec 18, which makes 5/5 with B17, TM1s1 and GA1s1. Their public scores give two more paired OOF→LB points.
