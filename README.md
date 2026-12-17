@@ -851,3 +851,18 @@ The user couldn't tell from the dashboard which runs were queued. The experiment
 - **The next two days** continue that same pick order, as if nothing new were banked. Any slot left over shows as OPEN, meaning a run still needs banking.
 
 `scripts/slot_lanes.py` runs **on oci-free by cron**, hourly at :20 plus 23:35 after the scheduler, and writes `logs/slot_lanes.json`. It is idempotent: the file is a pure function of the submissions table, the queue and runs.csv, rebuilt whole rather than appended to. It is rewritten atomically, and only when its content changes. `checkin.py` copies it to `reports/slot_lanes.json`, and `dashboard.py` overlays the laptop's ledger onto the cards. The cron job deliberately skips `vm_sync`, because a git pull mid-chain can change a running bash script; the VM's ledger copy may therefore lag. The crontab was backed up to `logs/crontab.bak.20261217`.
+
+### 2026-12-17 (c) — Two leg ablations of the B13 stack, banked for Fri Dec 18 (pre-registered)
+
+The user asked for 2 more runs banked for Friday. Nothing eligible was left: the unsubmitted runs are fold parts, parity copies or NOSUBMIT. So the 2 runs are ablations that CP3 needs anyway. Both are nested L2 logit stacks at C 0.01, as strict twins of B13 (same recipe, a leg set chosen *a priori*). Both are judged on OOF with paired bootstrap SD against B13. Public is only an extra paired OOF→LB point and never breaks a tie.
+
+- **B18 = B13 without TF1** (14 legs).
+  - HYPOTHESIS: TF1, the GPT-2 serialised-row learner, is load-bearing. It carries the largest stack weight (+0.297), and no other leg reads the rows as text.
+  - MECHANISM: TF1's errors are the least correlated with the tree and MLP legs, so the stack cannot rebuild its signal from the others.
+  - PREDICT: OOF drops by 0.0001 to 0.0003 vs B13.
+  - GATE: a drop larger than 2 paired SD means Final A depends on TF1, and TF1's 5 fold kernels are a single point of failure to protect. A drop within 2 SD means TF1 is replaceable.
+- **B19 = one leg per family**: TE1, TF1, RM5, TD1, CB1, L3TEI, GTA, TM1 (8 legs). It drops RM2, RM3, RM6, RM7, RM5e4, RM5s1 and CB0.
+  - HYPOTHESIS: the six extra RealMLP variants and CB0 are near-duplicates; the stack spends weight on them in offsetting pairs (RM2 −0.044, RM3 −0.030, CB0 −0.072).
+  - MECHANISM: duplicates add variance to the weights, not new signal.
+  - PREDICT: within −0.00008 of B13.
+  - GATE: within 2 paired SD of B13 means the simpler 8-leg recipe is the CP3 candidate for Final A (playbook: take the simpler option when OOF can't separate two). A larger drop means the RealMLP variants carry real signal (RM5e4 has weight +0.189).
