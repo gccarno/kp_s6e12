@@ -916,3 +916,25 @@ Alongside them: two residual meta-stackers (M1, M2), rank-mean twins of the stac
 
   The gap to #100 (0.00072 public) is pool breadth, not features. CP4 is on Dec 23. *Default: yes; start Dec 19, or Dec 18 if approved early.*
 - **D3. The ~12.5 GPU-h left this week (reset Dec 19 00:00 UTC).** The only candidate is a TF1 seed twin, which needs 5 fold kernels. B17 showed seed bags tie in the stack, so the expected gain is about 0. *Default: let it expire.* Phase 4 is CPU work, and the next GPU week starts Dec 19.
+
+### 2026-12-18 (c) — Saturday's slots: bag the load-bearing TF1 leg (gpu12, pre-registered)
+
+**Review of recent submissions.** Across Dec 13–17 public agrees with OOF in every pair: blends ≈ 0.8383, singles 0.8366–0.8381. Every Phase 3 family landed below RM5 on both measures, and every addition to B13 tied it (B15, B16, M2 all 0.83835). Two runs did carry real information, and both point the same way.
+- B18 showed TF1 is the leg Final A leans on most (weight +0.297; removing it costs 5.5 SD).
+- TF1's five fold scores spread over 0.0012 (0.8359 to 0.8371), the widest of any leg. That is fit noise, and a second seed averages fit noise out. TabM's 2-seed bag gained +0.000216 solo.
+
+The user asked for 5 runs for Sat Dec 19, with extras allowed so that 5 good ones are certain. CP3 is not yet approved, so all of these are Phase 3, ours-only Final-A candidates. Nothing here uses the public pool.
+
+**GPU plan.** The 5 TF1 folds cost about 4.1 T4-h each. This week has ~12.5 h left (reset Dec 19 00:00 UTC). Folds 0–1 run now on the expiring hours; folds 2–4 run after the reset, from a VM chain that re-pushes the code first. Two kernels run concurrently, as for TF1 on Dec 2. Expected finish: ~08:30Z Dec 19, ~15 h before the 23:15Z scheduler.
+
+| Run | What | Predict | Gate / use |
+|---|---|---|---|
+| **RM5e4s1** | RM5e4 at model_seed 1 (Kaggle T4, ~11 min) | solo within ±0.0002 of 0.836704 | extra; Gate 2 reported |
+| **RM5e4b** | rank-mean RM5e4 + RM5e4s1 | +0.00002 to +0.00010 over RM5e4 (RealMLP already averages 8 inner models, so small) | extra |
+| **B23** | B13 with RM5e4b in place of RM5e4 | +0 to +0.00003 vs B13 (tie expected) | early insurance for Saturday |
+| **TF1s1** | TF1 (5 fold kernels) at model_seed 1, merged | solo within ±0.0003 of 0.836653 | Saturday |
+| **TF1b** | rank-mean TF1 + TF1s1 | **+0.0002 to +0.0005** over TF1 | Saturday |
+| **B20** | B13 with TF1b in place of TF1 | **+0.00003 to +0.00010** vs B13 | Saturday. **GATE: Δ > 2 paired SE and ≥ the 0.000044 seed floor → B20 replaces B13 as the Final-A recipe**; otherwise tie, and B13 (the simpler) stays |
+| **B21** | B13 with TF1b and RM5e4b | ≈ B20 | Saturday; same gate |
+
+HYPOTHESIS: TF1's fold-to-fold spread is fit noise, and because TF1 carries the stack's largest weight, halving that noise should show in the stack, unlike TM1's bag (B17), which carried a small weight. MECHANISM: averaging two independently seeded fine-tunes keeps the signal they share and halves the variance specific to each seed. Saturday queue, in explicit order: B20, B21, TF1b, TF1s1, B23. RM5e4s1 and RM5e4b go to auto-fill for later nights. Fallback: if the TF1 folds are not in by the Dec 19 20:00Z fill guard, RM5e4s1, RM5e4b and B23, plus cheap stacks, fill Saturday. Friday's 5 (B19 B18 B17 TM1s1 GA1s1) are now queued explicitly, so tonight's auto-fill cannot swap in the newer gpu12 runs.

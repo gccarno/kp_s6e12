@@ -109,3 +109,10 @@ TMb,3,tabm,TM1,bag,GATE2 PASS,"0.836826: +0.000216 vs TM1 (above pred +0.00005..
 B17,3,stack,B13,stack,TIE,0.837261: +0.000002 vs B13 (pred +0.00001..+0.00004; below seed floor). TMb weight +0.053 vs TM1's +0.206 in B16. Tie -> B13 stays the Final-A stack recipe. Not queued (public cannot break a tie)
 B18,3,stack,B13,stack,PASS,"0.837186: -0.000072 vs B13 (paired SE 0.000013, 5.5 SD). TF1 is load-bearing -> protect its 5 fold kernels. Pred -0.0001..-0.0003: smaller, because TD1 (distilgpt2, also text) soaks up weight +0.107 -> +0.311. Banked Dec 18"
 B19,3,stack,B13,stack,FAIL,"0.837217: -0.000042 vs B13 (paired SE 0.000008, 5 SD). The 6 RealMLP variants + CB0 carry real signal; 8-leg recipe rejected, Final A stays B13's 15 legs. Banked Dec 18"
+RM5e4s1,3,realmlp,RM5e4,seed,RUNNING,"PRE-REG gpu12: RM5e4 at model_seed 1 (T4 ~11 min). Pred within +-0.0002 of 0.836704. Extra"
+RM5e4b,3,realmlp,RM5e4,bag,RUNNING,"PRE-REG gpu12: rank-mean RM5e4 + RM5e4s1. Pred +0.00002..+0.00010 over RM5e4. Extra"
+B23,3,stack,B13,stack,RUNNING,"PRE-REG gpu12: B13 with RM5e4b for RM5e4, C 0.01. Pred +0..+0.00003 vs B13 (tie). Saturday insurance"
+TF1s1,3,lm,TF1,seed,RUNNING,"PRE-REG gpu12: TF1 at model_seed 1, 5 fold kernels (f0-f1 Dec 18, f2-f4 after the Dec 19 GPU reset). Pred within +-0.0003 of 0.836653. Saturday"
+TF1b,3,lm,TF1,bag,RUNNING,"PRE-REG gpu12: rank-mean TF1 + TF1s1. Pred +0.0002..+0.0005 over TF1 (fold spread 0.0012 = fit noise). Saturday"
+B20,3,stack,B13,stack,RUNNING,"PRE-REG gpu12: B13 with TF1b for TF1, C 0.01. Pred +0.00003..+0.00010. GATE > 2 paired SE and >= 0.000044 -> replaces B13 as Final A. Saturday"
+B21,3,stack,B13,stack,RUNNING,"PRE-REG gpu12: B13 with TF1b for TF1 and RM5e4b for RM5e4, C 0.01. Pred ~ B20; same gate. Saturday"
