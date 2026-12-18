@@ -24,5 +24,7 @@ every 2 h (cron),checkin,RUNNING,"VM cron check-in (scripts/vm_checkin.py): GPU 
 2026-12-17 00:50,infra,DONE,"slot_lanes.py cron on oci-free (hourly :20 + 23:35): 5-day submission lanes with model cards on the dashboard","second run unchanged (idempotent)"
 2026-12-17 01:45,blend,DONE,"B18 (B13 minus TF1) -0.000072 / B19 (one leg per family) -0.000042: both > 2 SD below B13; Final A stays B13. Dec 18 5/5 banked","Dec 18 slots 5/5 in slot_lanes"
 2026-12-18 00:33,checkin,DONE,"Public read: R6/R13 agree in sign with OOF (stack kept); TMb invisible on public; public seed floor ~0.00005 (L3TEIs1); CP3 draft written","5 submitted, 0 unfilled"
-2026-12-18 20:00,checkin,QUEUED,"Fill guard: Dec 18 5/5 (B19 B18 B17 TM1s1 GA1s1); bank for Dec 19 (Phase 4 first runs if CP3 approved)",would_fill = slots_free
+2026-12-18 20:00,checkin,QUEUED,"Fill guard: Dec 18 5/5 queued; gpu12 wave 1 adopted (TF1s1f0/f1, RM5e4s1, RM5e4b, B23)",would_fill = slots_free
+2026-12-18 02:15,gpu,DONE,"gpu12 launched (user: 5 runs for Saturday): RM5e4s1 + TF1s1f0/f1 now; f2-f4 after the Dec 19 reset","kernels RUNNING; WAVE1_LAUNCHED in log"
 2026-12-19 00:30,checkin,QUEUED,"Public read: B18/B19 ablations, B17, TM1s1, GA1s1","5 submitted, 0 unfilled"
+2026-12-19 09:00,gpu,QUEUED,"gpu12 done: TF1s1 merged, TF1b, B20, B21 built; Saturday queue B20 B21 TF1b TF1s1 B23","GPU12_DONE; slot_lanes Dec 19 5/5"

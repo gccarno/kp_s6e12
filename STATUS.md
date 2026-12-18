@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-18 00:45 UTC · PHASE 3: every new family fails Gate 2; the TabM seed bag passes Gate 2 but ties in the stack · CP3 Dec 19 · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-18 02:40 UTC · PHASE 3: every new family fails Gate 2; the TabM seed bag passes Gate 2 but ties in the stack · CP3 Dec 19 · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -18,14 +18,14 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 | B18 B13 without TF1 | 0.837186 | Dec 18 | −0.000072 (5.5 SD): TF1 is load-bearing |
 | B19 one leg per family (8) | 0.837217 | Dec 18 | −0.000042 (5 SD): the RealMLP variants earn their place |
 
-**In flight:** nothing, deliberately. The only Final-A seed work left is a TF1 twin (5 fold kernels), and B17 showed seed bags don't move the stack. The ~12.5 GPU-h left this week wait for your CP3 call.
+**In flight (gpu12, user: 5 runs for Saturday):** TF1s1 folds 0–1 on Kaggle T4 now (this week's last GPU-h), folds 2–4 after the 00:00Z Dec 19 reset → TF1s1, TF1b (2-seed bag of the load-bearing GPT-2 leg), B20/B21 (B13 with the bag). Done ~09Z Dec 19. Already built: RM5e4s1 0.836673, RM5e4b 0.836769 (both Gate 2 pass), B23 0.837236 (= B13, −0.000023: bagging one of 7 interchangeable RealMLP legs just reshuffles weight).
 
 **What gpu11 taught:** TM1's near-miss (1.9 SD) was seed noise: its seed-1 twin passes at 2.8 SD and the 2-seed bag at 3.5 SD. But putting the bag into the 15-leg stack moves nothing (B17 = B13), because the stack's other 14 legs already average that noise away. A Gate-2 pass in the 3-leg test pool does not guarantee a gain in the full stack. Final A stays the B13 recipe, and the B18/B19 ablations show every one of its 15 legs is needed.
 
 **Dec 16 (done):** 5/5 submitted, 0 unfilled.
 **Dec 17 public:** R6 0.83828 · R13 0.83829 · TMb 0.83812 · L3TEIs1 0.83765 · TP2 0.83657; every pair agrees in sign with OOF; public seed floor ≈ 0.00005.
 
-**Tonight (Dec 18 23:15Z):** 5/5 banked: B19 B18 B17 TM1s1 GA1s1. **Dec 19:** 0/5, for Phase 4's first runs once CP3 is approved.
+**Tonight (Dec 18 23:15Z):** 5/5 banked: B19 B18 B17 TM1s1 GA1s1. **Dec 19:** gpu12 queues B20 B21 TF1b TF1s1 B23 (fallback RM5e4s1 RM5e4b B23 if TF1s1 is late).
 
 **CP3 is ready for you** (README 2026-12-18 b). D1: freeze Final A = B13 recipe. D2: start Phase 4 (public pool + Final B). D3: let the ~12.5 GPU-h expire at the Dec 19 reset. Defaults apply Dec 20 12:00 UTC.
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
