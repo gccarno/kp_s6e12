@@ -30,3 +30,6 @@ ts,gpu,kernels,vm_chains,slots_free,would_fill,tonight,alerts
 2026-12-17 18:00Z,idle,tm1s1:COMPLETE,,5,5,TP2 TMb R6 R13 L3TEIs1,GPU idle; CPU idle
 2026-12-17 20:00Z,idle,tm1s1:COMPLETE,,5,5,TP2 TMb R6 R13 L3TEIs1,GPU idle; CPU idle
 2026-12-17 20:03Z,idle,tm1s1:COMPLETE,,5,5,TP2 TMb R6 R13 L3TEIs1,GPU idle; CPU idle
+2026-12-17 22:00Z,idle,,,5,5,TP2 TMb R6 R13 L3TEIs1,GPU idle; CPU idle
+2026-12-18 00:00Z,idle,,,5,5,B19 B18 B17 TM1s1 GA1s1,GPU idle; CPU idle
+2026-12-18 00:34Z,idle,,,5,5,B19 B18 B17 TM1s1 GA1s1,GPU idle; CPU idle

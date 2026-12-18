@@ -1,101 +1,10 @@
 {
  "daily_limit": 5,
- "generated_utc": "2026-12-17 01:44",
+ "generated_utc": "2026-12-18 00:20",
  "lanes": [
   {
-   "date": "2026-12-15",
-   "offset": -2,
-   "slots": [
-    {
-     "axis": "blend",
-     "created": "2026-12-14 04:01",
-     "description": "B13: nested L2 logit stack of B11's 14 legs + TM1 (TabM), C 0.01",
-     "learner": "blend",
-     "one_liner": "0.837259: +0.000012 vs B11 (pred +0 to +0.00003: hit). TabM adds a hair jointly; far under the 0.00025 gate. Public 0.83835 (best public, tied with B15 and M2)",
-     "oof": 0.837259,
-     "phase": "3",
-     "public": 0.83835,
-     "role": "blend",
-     "run_id": "cbb6f44e",
-     "state": "scored",
-     "submitted": "2026-12-15 23:15",
-     "tag": "B13",
-     "twin": "B11",
-     "verdict": "TIE"
-    },
-    {
-     "axis": "fingerprint",
-     "created": "2026-12-09 02:14",
-     "description": "L3NI: L3TEI + fe_int_flags (11 is-whole-number flags + n_int, the row count)",
-     "learner": "lgb",
-     "one_liner": "0.836370: +0.000013 vs L3TEI. Residual z 6.7 was detectable, not worth (the commute lesson again). Gate 2 ADD -0.000045. Public 0.83766 (L3TEI 0.83760)",
-     "oof": 0.83637,
-     "phase": "2",
-     "public": 0.83766,
-     "role": "probe",
-     "run_id": "0da4739c",
-     "state": "scored",
-     "submitted": "2026-12-15 23:15",
-     "tag": "L3NI",
-     "twin": "L3TEI",
-     "verdict": "NULL"
-    },
-    {
-     "axis": "realmlp",
-     "created": "2026-12-09 01:54",
-     "description": "RM1s: RM1 at model_seed 1 (RealMLP seed noise), Kaggle T4",
-     "learner": "realmlp",
-     "one_liner": "0.836418 vs RM1 0.836417 (+0.000001); predictions differ (corr 0.9995, max 0.05). Gate 2 ADD +0.000017: fail like RM1. Public 0.83765 (RM1 0.83769: seed moves public 0.00004)",
-     "oof": 0.836418,
-     "phase": "2",
-     "public": 0.83765,
-     "role": "seed",
-     "run_id": "2e64d2c7",
-     "state": "scored",
-     "submitted": "2026-12-15 23:15",
-     "tag": "RM1s",
-     "twin": "RM1",
-     "verdict": "SEED"
-    },
-    {
-     "axis": "teacher",
-     "created": "2026-12-08 03:44",
-     "description": "L3T0: L3TEI + teacher logit (lgb on the original only)",
-     "learner": "lgb",
-     "one_liner": "0.836291: -0.000066 vs L3TEI. Teacher hurts at 3 leaves too; teacher axis closed. Public 0.83754 (L3TEI 0.83760)",
-     "oof": 0.836291,
-     "phase": "2",
-     "public": 0.83754,
-     "role": "probe",
-     "run_id": "626ff801",
-     "state": "scored",
-     "submitted": "2026-12-15 23:15",
-     "tag": "L3T0",
-     "twin": "L3TEI",
-     "verdict": "FAIL"
-    },
-    {
-     "axis": "realmlp",
-     "created": "2026-12-08 03:40",
-     "description": "RM0: RealMLP-TD (pytabkit, public recipe) on the raw columns, Kaggle T4",
-     "learner": "realmlp",
-     "one_liner": "0.835265: +0.00256 over M0 (RealMLP >> our MLP on raw). Gate 2 ADD -0.000223: fail. Public 0.83608",
-     "oof": 0.835265,
-     "phase": "2",
-     "public": 0.83608,
-     "role": "family",
-     "run_id": "b2777beb",
-     "state": "scored",
-     "submitted": "2026-12-15 23:15",
-     "tag": "RM0",
-     "twin": "M0",
-     "verdict": "GATE1 PASS"
-    }
-   ]
-  },
-  {
    "date": "2026-12-16",
-   "offset": -1,
+   "offset": -2,
    "slots": [
     {
      "axis": "blend",
@@ -180,13 +89,13 @@
      "submitted": "2026-12-16 23:15",
      "tag": "L3OX",
      "twin": "L3TEI",
-     "verdict": "NULL"
+     "verdict": ""
     }
    ]
   },
   {
    "date": "2026-12-17",
-   "offset": 0,
+   "offset": -1,
    "slots": [
     {
      "axis": "tfm",
@@ -196,10 +105,11 @@
      "one_liner": "0.835014 solo (in band, low end). Gate 2 ADD -0.000136 +/- 0.000023, SWAP -0.000191: fail. TE columns did not rescue TabPFN; tfm axis closed. Dec 17 slot",
      "oof": 0.835014,
      "phase": "3",
+     "public": 0.83657,
      "role": "family",
      "run_id": "27ce5114",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-17 23:15",
      "tag": "TP2",
      "twin": "TP1",
      "verdict": "GATE2 FAIL"
@@ -212,10 +122,11 @@
      "one_liner": "0.836826: +0.000216 vs TM1 (above pred +0.00005..+0.00015). Gate 2 ADD +0.000042 +/- 0.000012 (3.5 SD), SWAP +0.000057: pass. But B17 (TMb in B13) = B13: the 15-leg pool already averages that noise. Dec 17 slot",
      "oof": 0.836826,
      "phase": "3",
+     "public": 0.83812,
      "role": "bag",
      "run_id": "13e58789",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-17 23:15",
      "tag": "TMb",
      "twin": "TM1",
      "verdict": "GATE2 PASS"
@@ -228,10 +139,11 @@
      "one_liner": "0.837148: -0.000035 vs the B6 stack (pred -0.00010 to 0: hit). On 3 strong legs, equal ranks lose almost nothing to the fitted stack. Dec 17 slot",
      "oof": 0.837148,
      "phase": "3",
+     "public": 0.83828,
      "role": "blend",
      "run_id": "3a26830c",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-17 23:15",
      "tag": "R6",
      "twin": "B6",
      "verdict": "BANKED"
@@ -244,10 +156,11 @@
      "one_liner": "0.837071: -0.000188 vs B13 (pred -0.00030 to -0.00005: hit). On 15 mixed legs equal weights dilute; the stack earns its fit here. Dec 17 slot",
      "oof": 0.837071,
      "phase": "3",
+     "public": 0.83829,
      "role": "blend",
      "run_id": "d115c770",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-17 23:15",
      "tag": "R13",
      "twin": "B13",
      "verdict": "BANKED"
@@ -260,10 +173,11 @@
      "one_liner": "0.836341 OOF: -0.000016 vs L3TEI 0.836357 (LightGBM seed floor ~0.00002 OOF). Public vs L3TEI 0.83760 measures the public seed floor. Dec 17 slot",
      "oof": 0.836341,
      "phase": "3",
+     "public": 0.83765,
      "role": "seed",
      "run_id": "eee2f9b0",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-17 23:15",
      "tag": "L3TEIs1",
      "twin": "L3TEI",
      "verdict": "BANKED"
@@ -272,39 +186,39 @@
   },
   {
    "date": "2026-12-18",
-   "offset": 1,
+   "offset": 0,
    "slots": [
     {
      "axis": "stack",
      "created": "2026-12-17 01:23",
      "description": "B19: one leg per family (TE1 TF1 RM5 TD1 CB1 L3TEI GTA TM1), nested L2 logit, C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG: one leg per family (TE1 TF1 RM5 TD1 CB1 L3TEI GTA TM1, C 0.01). Pred within -0.00008 of B13; within 2 SD = simpler Final-A candidate. Banked for Dec 18",
+     "one_liner": "0.837217: -0.000042 vs B13 (paired SE 0.000008, 5 SD). The 6 RealMLP variants + CB0 carry real signal; 8-leg recipe rejected, Final A stays B13's 15 legs. Banked Dec 18",
      "oof": 0.837217,
      "phase": "3",
      "role": "stack",
      "run_id": "7c673e68",
      "src": "auto",
-     "state": "planned",
+     "state": "tonight",
      "tag": "B19",
      "twin": "B13",
-     "verdict": "RUNNING"
+     "verdict": "FAIL"
     },
     {
      "axis": "stack",
      "created": "2026-12-17 01:23",
      "description": "B18: B13's stack without TF1 (14 legs, ablation), nested L2 logit, C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG: B13 minus TF1 (14 legs, C 0.01). Pred -0.0001..-0.0003 vs B13; drop > 2 SD = Final A depends on TF1. Banked for Dec 18",
+     "one_liner": "0.837186: -0.000072 vs B13 (paired SE 0.000013, 5.5 SD). TF1 is load-bearing -> protect its 5 fold kernels. Pred -0.0001..-0.0003: smaller, because TD1 (distilgpt2, also text) soaks up weight +0.107 -> +0.311. Banked Dec 18",
      "oof": 0.837186,
      "phase": "3",
      "role": "stack",
      "run_id": "0a89cd2c",
      "src": "auto",
-     "state": "planned",
+     "state": "tonight",
      "tag": "B18",
      "twin": "B13",
-     "verdict": "RUNNING"
+     "verdict": "PASS"
     },
     {
      "axis": "stack",
@@ -317,7 +231,7 @@
      "role": "stack",
      "run_id": "bcd40a4c",
      "src": "auto",
-     "state": "planned",
+     "state": "tonight",
      "tag": "B17",
      "twin": "B13",
      "verdict": "TIE"
@@ -333,7 +247,7 @@
      "role": "seed",
      "run_id": "1f7affcf",
      "src": "auto",
-     "state": "planned",
+     "state": "tonight",
      "tag": "TM1s1",
      "twin": "TM1",
      "verdict": "GATE2 PASS"
@@ -349,7 +263,7 @@
      "role": "seed",
      "run_id": "f6dccf44",
      "src": "auto",
-     "state": "planned",
+     "state": "tonight",
      "tag": "GA1s1",
      "twin": "GA1",
      "verdict": "BANKED"
@@ -358,6 +272,27 @@
   },
   {
    "date": "2026-12-19",
+   "offset": 1,
+   "slots": [
+    {
+     "state": "open"
+    },
+    {
+     "state": "open"
+    },
+    {
+     "state": "open"
+    },
+    {
+     "state": "open"
+    },
+    {
+     "state": "open"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
    "offset": 2,
    "slots": [
     {
@@ -378,13 +313,7 @@
    ]
   }
  ],
- "queue": [
-  "27ce5114",
-  "13e58789",
-  "3a26830c",
-  "d115c770",
-  "eee2f9b0"
- ],
+ "queue": [],
  "scheduler_utc": "23:15",
- "today": "2026-12-17"
+ "today": "2026-12-18"
 }

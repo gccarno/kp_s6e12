@@ -1,7 +1,7 @@
 {
- "snapshot_utc": "2026-12-17 01:45",
+ "snapshot_utc": "2026-12-18 00:34",
  "daily_limit": 5,
- "today": "2026-12-17",
+ "today": "2026-12-18",
  "used_today": 0,
  "left_today": 5,
  "days": [
@@ -87,48 +87,53 @@
   },
   {
    "date": "2026-12-17",
+   "used": 5,
+   "left": 0
+  },
+  {
+   "date": "2026-12-18",
    "used": 0,
    "left": 5
   }
  ],
- "total_used": 80,
+ "total_used": 85,
  "total_unused": 0,
- "left_overall": 75,
+ "left_overall": 70,
  "tonight": [
   {
-   "run_id": "27ce5114",
-   "tag": "TP2",
-   "oof": 0.835014,
-   "src": "queue",
-   "description": "TP2: TabPFN 3.5 (full fold context) on TE1's view: raw colum"
+   "run_id": "7c673e68",
+   "tag": "B19",
+   "oof": 0.837217,
+   "src": "auto",
+   "description": "B19: one leg per family (TE1 TF1 RM5 TD1 CB1 L3TEI GTA TM1),"
   },
   {
-   "run_id": "13e58789",
-   "tag": "TMb",
-   "oof": 0.836826,
-   "src": "queue",
-   "description": "TMb: rank-mean of TM1 + TM1s1 (TabM 2-seed bag)"
+   "run_id": "0a89cd2c",
+   "tag": "B18",
+   "oof": 0.837186,
+   "src": "auto",
+   "description": "B18: B13's stack without TF1 (14 legs, ablation), nested L2"
   },
   {
-   "run_id": "3a26830c",
-   "tag": "R6",
-   "oof": 0.837148,
-   "src": "queue",
-   "description": "R6: unfitted rank-mean of B6's legs (TE1 TF1 RM5)"
+   "run_id": "bcd40a4c",
+   "tag": "B17",
+   "oof": 0.837261,
+   "src": "auto",
+   "description": "B17: B13 with TMb (TabM 2-seed rank-mean) in place of TM1; n"
   },
   {
-   "run_id": "d115c770",
-   "tag": "R13",
-   "oof": 0.837071,
-   "src": "queue",
-   "description": "R13: unfitted rank-mean of B13's 15 legs"
+   "run_id": "1f7affcf",
+   "tag": "TM1s1",
+   "oof": 0.836689,
+   "src": "auto",
+   "description": "TM1s1: TM1 (TabM tabm-mini k=32, RM5's lookup view) with mod"
   },
   {
-   "run_id": "eee2f9b0",
-   "tag": "L3TEIs1",
-   "oof": 0.836341,
-   "src": "queue",
-   "description": "L3TEIs1: L3TEI at model_seed 1 (LightGBM seed noise on publi"
+   "run_id": "f6dccf44",
+   "tag": "GA1s1",
+   "oof": 0.836309,
+   "src": "auto",
+   "description": "GA1s1: GA1 (EBM GA2M) at model_seed 1, oci-free CPU"
   }
  ],
  "banked_beyond": [],

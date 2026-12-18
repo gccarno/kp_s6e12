@@ -872,3 +872,47 @@ The user asked for 2 more runs banked for Friday. Nothing eligible was left: the
 - **B19** (one leg per family): 0.837217, −0.000042 (paired SE 0.000008, 5 SD). The size was within the prediction, but it fails the 2-SD gate. The RealMLP variants are not just duplicates: each is a different fit, and together they carry signal the stack uses. The 8-leg recipe is rejected.
 
 Both are banked for Dec 18, which makes 5/5 with B17, TM1s1 and GA1s1. Their public scores give two more paired OOF→LB points.
+
+### 2026-12-18 — Dec 17 public read
+
+The scheduler submitted 5 and left 0 unfilled. Every public difference below is under one paired public SD (0.000219), so these are readings of sign only (§5).
+
+| Pair | OOF Δ | Public Δ | Reading |
+|---|---|---|---|
+| R6 vs B6 (rank-mean vs stack, 3 legs) | −0.000035 | −0.00001 (0.83828 vs 0.83829) | sign agrees |
+| R13 vs B13 (rank-mean vs stack, 15 legs) | −0.000188 | −0.00006 (0.83829 vs 0.83835) | sign agrees; the fitted stack stays |
+| TMb vs TM1 (TabM 2-seed bag) | +0.000216 | −0.00001 (0.83812 vs 0.83813) | invisible on public, as expected |
+| L3TEIs1 vs L3TEI (seed only) | −0.000016 | +0.00005 (0.83765 vs 0.83760) | public seed noise ≈ 0.00005 |
+
+TP2 scored 0.83657, in line with its OOF. With every scored run in the fit, the OOF→LB fit now gives σ/slope 0.000350; at CP1 it was 0.000242. The gate stays frozen at 0.00025 and is not re-tuned mid-contest. Rank is 773 / 2077: the field grew by 92, and #100 is at 0.83907 (+0.00072 above us).
+
+### 2026-12-18 (b) — CHECKPOINT 3 draft (Phase 3: families + Final A)
+
+**What was done (Dec 12–18).** Eleven new learners were tried on the frozen split, each a strict twin with Gate 2 run against {TE1, TF1, RM5}:
+- RealMLP (RM2–RM7, RM5e4, RM5s1);
+- TabM (TM1, TM1s1, TMb);
+- FT-Transformer (FT1) and NODE (NO1);
+- RealTabR (TR1c);
+- two GAMs (GA0 LightGBM-GAM, GA1 EBM);
+- TabPFN on the target-encoded view (TP2).
+
+Alongside them: two residual meta-stackers (M1, M2), rank-mean twins of the stacks (R6, R13), and leg ablations (B18, B19).
+
+**What was learned.**
+1. **Only RealMLP joined the pool.** RM5 passed Gate 2, which made B6 = TE1 + TF1 + RM5. Every other family failed Gate 2: FT1, NO1, TR1c, GA0, GA1, TP2, and TM1 at 1.9 SD. When forced into the stack anyway (B15, B16), each got near-zero or negative weight. New families reading the *same inputs* make the same errors; the playbook's wall arrived on schedule.
+2. **Seed noise can straddle a gate.** TM1 failed Gate 2 at 1.9 SD, while its seed-1 twin passed at 2.8 SD and the 2-seed bag at 3.5 SD. Yet the bag in the 15-leg stack (B17) equals B13. Passing Gate 2 in the 3-leg test pool does not guarantee a gain in the full stack, because the other 14 legs already average that noise away.
+3. **The fitted stack beats a plain average, and more so as the pool grows mixed.** The gap is −0.000035 at 3 legs and −0.000188 at 15. Public agrees in sign both times.
+4. **Meta-stacking on the raw columns finds nothing** (M1 = B6, M2 = B13). The S6E11 lesson holds.
+5. **Every one of B13's 15 legs earns its place.** Removing TF1 costs 5.5 SD (B18). Keeping only one leg per family costs 5 SD (B19). TF1 is load-bearing, and TD1 is its partial understudy.
+6. **The public seed floor is about 0.00005**, a quarter of the paired public SD. Gains smaller than that cannot be seen on the leaderboard at all.
+
+**Decisions for CP3 (default if unanswered by Dec 20 12:00 UTC):**
+- **D1. Freeze Final A = the B13 recipe**: nested L2 logit stack of TE1 TF1 RM2 RM3 RM5 RM6 RM7 RM5e4 RM5s1 TD1 CB0 CB1 L3TEI GTA TM1 at C 0.01 (OOF 0.837259, public 0.83835, best on both). Every addition ties (B15, B16, B17) and every removal loses (B18, B19, R13). *Default: yes.*
+- **D2. Start Phase 4 (public pool + Final B), Dec 19–23:**
+  1. Inventory the public notebooks that publish OOF and test predictions.
+  2. Audit each for fold alignment and leakage.
+  3. Gate each against B13 with ADD/SWAP.
+  4. Build Final B as the C 0.01 L2 stack of B13's legs plus the audited members.
+
+  The gap to #100 (0.00072 public) is pool breadth, not features. CP4 is on Dec 23. *Default: yes; start Dec 19, or Dec 18 if approved early.*
+- **D3. The ~12.5 GPU-h left this week (reset Dec 19 00:00 UTC).** The only candidate is a TF1 seed twin, which needs 5 fold kernels. B17 showed seed bags tie in the stack, so the expected gain is about 0. *Default: let it expire.* Phase 4 is CPU work, and the next GPU week starts Dec 19.
