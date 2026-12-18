@@ -944,3 +944,7 @@ HYPOTHESIS: TF1's fold-to-fold spread is fit noise, and because TF1 carries the 
 - B23 (B13 with RM5e4b in place of RM5e4) is 0.837236, −0.000023 vs B13 (paired SE 0.000005). It is below B13 on these rows but under the seed floor, so it is a tie and B13 stays.
 
 The weights explain it. RM5e4 carried +0.189 in B13, but RM5e4b gets only +0.022, and the weight moves to RM5/RM6/RM7/RM5s1. The seven RealMLP legs are close to interchangeable *within* the stack: the fit splits weight among them arbitrarily, so bagging any one of them changes how the weight is split, not what signal the stack has. This is the same mechanism as B17 (TabM bag). TF1 has no interchangeable twin (B18: removing it costs 5.5 SD), so the TF1 bag is still the live test. TF1s1f0 and f1 are running on T4 (~4 h); wave 2 starts at 00:05Z Dec 19.
+
+### 2026-12-18 (d): 20:03Z fill guard
+
+Tonight 5/5 queued (B19 B18 B17 TM1s1 GA1s1). gpu12 wave 1 is fully adopted: TF1s1f0 0.836909 (TF1f0 0.836789, +0.000120) and TF1s1f1 0.836931 (TF1f1 0.837006, −0.000075). Per-fold seed deltas of ±0.0001 with opposite signs are what the TF1 fold spread predicted: the seed moves each fold, not the mean, which is why the bag (TF1b) rather than TF1s1 alone is the candidate. Wave 2 (f2–f4) starts 00:05Z Dec 19 on the new GPU week. Public rank 802/2169 (field grew; score unchanged).

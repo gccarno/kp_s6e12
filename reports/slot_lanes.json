@@ -1,6 +1,6 @@
 {
  "daily_limit": 5,
- "generated_utc": "2026-12-18 02:20",
+ "generated_utc": "2026-12-18 03:20",
  "lanes": [
   {
    "date": "2026-12-16",
@@ -275,13 +275,52 @@
    "offset": 1,
    "slots": [
     {
-     "state": "open"
+     "axis": "stack",
+     "created": "2026-12-18 02:32",
+     "description": "B23: B13 with RM5e4b (2-seed bag) in place of RM5e4; nested L2 logit, C 0.01",
+     "learner": "blend",
+     "one_liner": "PRE-REG gpu12: B13 with RM5e4b for RM5e4, C 0.01. Pred +0..+0.00003 vs B13 (tie). Saturday insurance",
+     "oof": 0.837236,
+     "phase": "3",
+     "role": "stack",
+     "run_id": "c9b8fcb1",
+     "src": "auto",
+     "state": "planned",
+     "tag": "B23",
+     "twin": "B13",
+     "verdict": "RUNNING"
     },
     {
-     "state": "open"
+     "axis": "realmlp",
+     "created": "2026-12-18 02:31",
+     "description": "RM5e4b: rank-mean of RM5e4 + RM5e4s1 (RealMLP 4-epoch 2-seed bag)",
+     "learner": "blend",
+     "one_liner": "PRE-REG gpu12: rank-mean RM5e4 + RM5e4s1. Pred +0.00002..+0.00010 over RM5e4. Extra",
+     "oof": 0.836769,
+     "phase": "3",
+     "role": "bag",
+     "run_id": "664fe187",
+     "src": "auto",
+     "state": "planned",
+     "tag": "RM5e4b",
+     "twin": "RM5e4",
+     "verdict": "RUNNING"
     },
     {
-     "state": "open"
+     "axis": "realmlp",
+     "created": "2026-12-18 02:30",
+     "description": "RM5e4s1: RM5e4 (RealMLP, 4 epochs) at model_seed 1, Kaggle T4",
+     "learner": "realmlp",
+     "one_liner": "PRE-REG gpu12: RM5e4 at model_seed 1 (T4 ~11 min). Pred within +-0.0002 of 0.836704. Extra",
+     "oof": 0.836673,
+     "phase": "3",
+     "role": "seed",
+     "run_id": "44735ffa",
+     "src": "auto",
+     "state": "planned",
+     "tag": "RM5e4s1",
+     "twin": "RM5e4",
+     "verdict": "RUNNING"
     },
     {
      "state": "open"

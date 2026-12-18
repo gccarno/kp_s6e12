@@ -116,3 +116,5 @@ TF1s1,3,lm,TF1,seed,RUNNING,"PRE-REG gpu12: TF1 at model_seed 1, 5 fold kernels 
 TF1b,3,lm,TF1,bag,RUNNING,PRE-REG gpu12: rank-mean TF1 + TF1s1. Pred +0.0002..+0.0005 over TF1 (fold spread 0.0012 = fit noise). Saturday
 B20,3,stack,B13,stack,RUNNING,"PRE-REG gpu12: B13 with TF1b for TF1, C 0.01. Pred +0.00003..+0.00010. GATE > 2 paired SE and >= 0.000044 -> replaces B13 as Final A. Saturday"
 B21,3,stack,B13,stack,RUNNING,"PRE-REG gpu12: B13 with TF1b for TF1 and RM5e4b for RM5e4, C 0.01. Pred ~ B20; same gate. Saturday"
+TF1s1f0,3,lm,TF1f0,component,DONE,"fold 0 of TF1s1: 0.836909 vs TF1f0 0.836789 (+0.000120, seed noise)"
+TF1s1f1,3,lm,TF1f1,component,DONE,"fold 1 of TF1s1: 0.836931 vs TF1f1 0.837006 (-0.000075, seed noise)"

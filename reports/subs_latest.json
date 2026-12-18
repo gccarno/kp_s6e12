@@ -1,5 +1,5 @@
 {
- "snapshot_utc": "2026-12-18 00:34",
+ "snapshot_utc": "2026-12-18 20:04",
  "daily_limit": 5,
  "today": "2026-12-18",
  "used_today": 0,
@@ -104,35 +104,35 @@
    "run_id": "7c673e68",
    "tag": "B19",
    "oof": 0.837217,
-   "src": "auto",
+   "src": "queue",
    "description": "B19: one leg per family (TE1 TF1 RM5 TD1 CB1 L3TEI GTA TM1),"
   },
   {
    "run_id": "0a89cd2c",
    "tag": "B18",
    "oof": 0.837186,
-   "src": "auto",
+   "src": "queue",
    "description": "B18: B13's stack without TF1 (14 legs, ablation), nested L2"
   },
   {
    "run_id": "bcd40a4c",
    "tag": "B17",
    "oof": 0.837261,
-   "src": "auto",
+   "src": "queue",
    "description": "B17: B13 with TMb (TabM 2-seed rank-mean) in place of TM1; n"
   },
   {
    "run_id": "1f7affcf",
    "tag": "TM1s1",
    "oof": 0.836689,
-   "src": "auto",
+   "src": "queue",
    "description": "TM1s1: TM1 (TabM tabm-mini k=32, RM5's lookup view) with mod"
   },
   {
    "run_id": "f6dccf44",
    "tag": "GA1s1",
    "oof": 0.836309,
-   "src": "auto",
+   "src": "queue",
    "description": "GA1s1: GA1 (EBM GA2M) at model_seed 1, oci-free CPU"
   }
  ],
