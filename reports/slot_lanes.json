@@ -1,6 +1,6 @@
 {
  "daily_limit": 5,
- "generated_utc": "2026-12-19 01:09",
+ "generated_utc": "2026-12-19 08:42",
  "lanes": [
   {
    "date": "2026-12-17",
@@ -189,6 +189,92 @@
    "offset": 0,
    "slots": [
     {
+     "axis": "stack",
+     "created": "2026-12-19 08:38",
+     "description": "B20: B13 with TF1b (2-seed bag) in place of TF1; nested L2 logit, C 0.01",
+     "learner": "blend",
+     "one_liner": "PRE-REG gpu12: B13 with TF1b for TF1, C 0.01. Pred +0.00003..+0.00010. GATE > 2 paired SE and >= 0.000044 -> replaces B13 as Final A. Saturday",
+     "oof": 0.837226,
+     "phase": "3",
+     "role": "stack",
+     "run_id": "8674def3",
+     "src": "queue",
+     "state": "tonight",
+     "tag": "B20",
+     "twin": "B13",
+     "verdict": "RUNNING"
+    },
+    {
+     "axis": "stack",
+     "created": "2026-12-19 08:38",
+     "description": "B21: B13 with TF1b and RM5e4b in place of TF1 and RM5e4; nested L2 logit, C 0.01",
+     "learner": "blend",
+     "one_liner": "PRE-REG gpu12: B13 with TF1b for TF1 and RM5e4b for RM5e4, C 0.01. Pred ~ B20; same gate. Saturday",
+     "oof": 0.837193,
+     "phase": "3",
+     "role": "stack",
+     "run_id": "0b34835b",
+     "src": "queue",
+     "state": "tonight",
+     "tag": "B21",
+     "twin": "B13",
+     "verdict": "RUNNING"
+    },
+    {
+     "axis": "lm",
+     "created": "2026-12-19 08:37",
+     "description": "TF1b: rank-mean of TF1 + TF1s1 (GPT-2 LM 2-seed bag)",
+     "learner": "blend",
+     "one_liner": "PRE-REG gpu12: rank-mean TF1 + TF1s1. Pred +0.0002..+0.0005 over TF1 (fold spread 0.0012 = fit noise). Saturday",
+     "oof": 0.836806,
+     "phase": "3",
+     "role": "bag",
+     "run_id": "701daf7b",
+     "src": "queue",
+     "state": "tonight",
+     "tag": "TF1b",
+     "twin": "TF1",
+     "verdict": "RUNNING"
+    },
+    {
+     "axis": "lm",
+     "created": "2026-12-19 08:37",
+     "description": "TF1s1: TF1 (target-first compact GPT-2) at model_seed 1, 5 folds merged",
+     "learner": "llm",
+     "one_liner": "PRE-REG gpu12: TF1 at model_seed 1, 5 fold kernels (f0-f1 Dec 18, f2-f4 after the Dec 19 GPU reset). Pred within +-0.0003 of 0.836653. Saturday",
+     "oof": 0.83668,
+     "phase": "3",
+     "role": "seed",
+     "run_id": "2a28ca83",
+     "src": "queue",
+     "state": "tonight",
+     "tag": "TF1s1",
+     "twin": "TF1",
+     "verdict": "RUNNING"
+    },
+    {
+     "axis": "stack",
+     "created": "2026-12-18 02:32",
+     "description": "B23: B13 with RM5e4b (2-seed bag) in place of RM5e4; nested L2 logit, C 0.01",
+     "learner": "blend",
+     "one_liner": "0.837236: -0.000023 vs B13 (paired SE 0.000005; under the 0.000044 seed floor). Pred +0..+0.00003: miss low. Bagging one of 7 interchangeable RealMLP legs moves weight around, not signal; B13 stays. Saturday insurance",
+     "oof": 0.837236,
+     "phase": "3",
+     "role": "stack",
+     "run_id": "c9b8fcb1",
+     "src": "queue",
+     "state": "tonight",
+     "tag": "B23",
+     "twin": "B13",
+     "verdict": "TIE"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "offset": 1,
+   "slots": [
+    {
      "axis": "",
      "created": "2026-12-19 01:06",
      "description": "B25: B13 plus TM1s1 as a separate 16th leg (stack weighs the TabM seeds itself); nested L2 logit stack C 0.01",
@@ -199,7 +285,7 @@
      "role": "",
      "run_id": "1e6e3262",
      "src": "auto",
-     "state": "tonight",
+     "state": "planned",
      "tag": "B25",
      "twin": "",
      "verdict": ""
@@ -215,26 +301,10 @@
      "role": "",
      "run_id": "e2751e4a",
      "src": "auto",
-     "state": "tonight",
+     "state": "planned",
      "tag": "B24",
      "twin": "",
      "verdict": ""
-    },
-    {
-     "axis": "stack",
-     "created": "2026-12-18 02:32",
-     "description": "B23: B13 with RM5e4b (2-seed bag) in place of RM5e4; nested L2 logit, C 0.01",
-     "learner": "blend",
-     "one_liner": "0.837236: -0.000023 vs B13 (paired SE 0.000005; under the 0.000044 seed floor). Pred +0..+0.00003: miss low. Bagging one of 7 interchangeable RealMLP legs moves weight around, not signal; B13 stays. Saturday insurance",
-     "oof": 0.837236,
-     "phase": "3",
-     "role": "stack",
-     "run_id": "c9b8fcb1",
-     "src": "auto",
-     "state": "tonight",
-     "tag": "B23",
-     "twin": "B13",
-     "verdict": "TIE"
     },
     {
      "axis": "realmlp",
@@ -247,7 +317,7 @@
      "role": "bag",
      "run_id": "664fe187",
      "src": "auto",
-     "state": "tonight",
+     "state": "planned",
      "tag": "RM5e4b",
      "twin": "RM5e4",
      "verdict": "GATE2 PASS"
@@ -263,28 +333,10 @@
      "role": "seed",
      "run_id": "44735ffa",
      "src": "auto",
-     "state": "tonight",
+     "state": "planned",
      "tag": "RM5e4s1",
      "twin": "RM5e4",
      "verdict": "GATE2 PASS"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-20",
-   "offset": 1,
-   "slots": [
-    {
-     "state": "open"
-    },
-    {
-     "state": "open"
-    },
-    {
-     "state": "open"
-    },
-    {
-     "state": "open"
     },
     {
      "state": "open"
@@ -313,7 +365,13 @@
    ]
   }
  ],
- "queue": [],
+ "queue": [
+  "8674def3",
+  "0b34835b",
+  "701daf7b",
+  "2a28ca83",
+  "c9b8fcb1"
+ ],
  "scheduler_utc": "23:15",
  "today": "2026-12-19"
 }

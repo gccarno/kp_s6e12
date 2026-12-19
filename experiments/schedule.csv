@@ -27,5 +27,6 @@ every 2 h (cron),checkin,RUNNING,"VM cron check-in (scripts/vm_checkin.py): GPU 
 2026-12-18 20:03,checkin,DONE,"Fill guard: Dec 18 5/5 queued (B19 B18 B17 TM1s1 GA1s1); gpu12 wave 1 adopted (TF1s1f0 0.836909, f1 0.836931; RM5e4s1, RM5e4b PASS, B23 TIE)","5/5 tonight; GPU idle until the 00:00Z reset (expected)"
 2026-12-18 02:15,gpu,DONE,"gpu12 launched (user: 5 runs for Saturday): RM5e4s1 + TF1s1f0/f1 now; f2-f4 after the Dec 19 reset","kernels RUNNING; WAVE1_LAUNCHED in log"
 2026-12-19 00:33,checkin,DONE,"Public read: B17 0.83832, B18 0.83834, B19 0.83831 (B13 0.83835); TM1s1 0.83808 (TM1 0.83813); GA1s1 0.83758 (GA1 0.83753). All inside public noise; signs agree with OOF for the ablations","5 submitted, 0 unfilled"
-2026-12-19 09:00,gpu,QUEUED,"gpu12 done: TF1s1 merged, TF1b, B20, B21 built; Saturday queue B20 B21 TF1b TF1s1 B23","GPU12_DONE; slot_lanes Dec 19 5/5"
+2026-12-19 08:42,gpu,DONE,"gpu12 done: TF1s1 0.836680 + TF1b 0.836806 fail Gate 2; B20 -0.000033, B21 -0.000066 vs B13; queued B20 B21 TF1b TF1s1 B23","Final A stays B13"
 2026-12-19 20:00,checkin,PLANNED,"Fill guard: gpu12 queued B20 B21 TF1b TF1s1 B23 (verdicts B20/B21 vs B13); else fallback RM5e4s1 RM5e4b B23 + cheap stacks",would_fill = slots_free
+2026-12-20 00:30,checkin,PLANNED,"Public read: B20 B21 TF1b TF1s1 B23","5 submitted, 0 unfilled"

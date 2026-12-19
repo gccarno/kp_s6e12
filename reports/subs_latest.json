@@ -1,5 +1,5 @@
 {
- "snapshot_utc": "2026-12-19 00:33",
+ "snapshot_utc": "2026-12-19 09:19",
  "daily_limit": 5,
  "today": "2026-12-19",
  "used_today": 0,
@@ -106,25 +106,39 @@
  "left_overall": 65,
  "tonight": [
   {
+   "run_id": "8674def3",
+   "tag": "B20",
+   "oof": 0.837226,
+   "src": "queue",
+   "description": "B20: B13 with TF1b (2-seed bag) in place of TF1; nested L2 l"
+  },
+  {
+   "run_id": "0b34835b",
+   "tag": "B21",
+   "oof": 0.837193,
+   "src": "queue",
+   "description": "B21: B13 with TF1b and RM5e4b in place of TF1 and RM5e4; nes"
+  },
+  {
+   "run_id": "701daf7b",
+   "tag": "TF1b",
+   "oof": 0.836806,
+   "src": "queue",
+   "description": "TF1b: rank-mean of TF1 + TF1s1 (GPT-2 LM 2-seed bag)"
+  },
+  {
+   "run_id": "2a28ca83",
+   "tag": "TF1s1",
+   "oof": 0.83668,
+   "src": "queue",
+   "description": "TF1s1: TF1 (target-first compact GPT-2) at model_seed 1, 5 f"
+  },
+  {
    "run_id": "c9b8fcb1",
    "tag": "B23",
    "oof": 0.837236,
-   "src": "auto",
+   "src": "queue",
    "description": "B23: B13 with RM5e4b (2-seed bag) in place of RM5e4; nested"
-  },
-  {
-   "run_id": "664fe187",
-   "tag": "RM5e4b",
-   "oof": 0.836769,
-   "src": "auto",
-   "description": "RM5e4b: rank-mean of RM5e4 + RM5e4s1 (RealMLP 4-epoch 2-seed"
-  },
-  {
-   "run_id": "44735ffa",
-   "tag": "RM5e4s1",
-   "oof": 0.836673,
-   "src": "auto",
-   "description": "RM5e4s1: RM5e4 (RealMLP, 4 epochs) at model_seed 1, Kaggle T"
   }
  ],
  "banked_beyond": [],

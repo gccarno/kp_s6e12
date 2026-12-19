@@ -112,11 +112,14 @@ B19,3,stack,B13,stack,FAIL,"0.837217: -0.000042 vs B13 (paired SE 0.000008, 5 SD
 RM5e4s1,3,realmlp,RM5e4,seed,GATE2 PASS,"0.836673: -0.000031 vs RM5e4 (pred +-0.0002: hit). Gate 2 ADD +0.000030 +/- 0.000014 (2.1 SD), SWAP +0.000017: pass. Extra (auto-fill later)"
 RM5e4b,3,realmlp,RM5e4,bag,GATE2 PASS,0.836769: +0.000065 vs RM5e4 (pred +0.00002..+0.00010: hit). Gate 2 ADD +0.000038 +/- 0.000013 (2.9 SD). But in B23 its weight falls to +0.022 (RM5e4 had +0.189): the stack spreads it over the other RealMLP variants. Extra
 B23,3,stack,B13,stack,TIE,"0.837236: -0.000023 vs B13 (paired SE 0.000005; under the 0.000044 seed floor). Pred +0..+0.00003: miss low. Bagging one of 7 interchangeable RealMLP legs moves weight around, not signal; B13 stays. Saturday insurance"
-TF1s1,3,lm,TF1,seed,RUNNING,"PRE-REG gpu12: TF1 at model_seed 1, 5 fold kernels (f0-f1 Dec 18, f2-f4 after the Dec 19 GPU reset). Pred within +-0.0003 of 0.836653. Saturday"
-TF1b,3,lm,TF1,bag,RUNNING,PRE-REG gpu12: rank-mean TF1 + TF1s1. Pred +0.0002..+0.0005 over TF1 (fold spread 0.0012 = fit noise). Saturday
-B20,3,stack,B13,stack,RUNNING,"PRE-REG gpu12: B13 with TF1b for TF1, C 0.01. Pred +0.00003..+0.00010. GATE > 2 paired SE and >= 0.000044 -> replaces B13 as Final A. Saturday"
-B21,3,stack,B13,stack,RUNNING,"PRE-REG gpu12: B13 with TF1b for TF1 and RM5e4b for RM5e4, C 0.01. Pred ~ B20; same gate. Saturday"
+TF1s1,3,lm,TF1,seed,GATE2 FAIL,"0.836680 vs TF1 0.836653 (+0.000027; pred +-0.0003: hit). Folds reproduce TF1 fold-for-fold (f2 0.83597 vs 0.83590, f3 0.83711 vs 0.83714): the 0.0012 fold spread is fold difficulty, not seed noise. Gate 2 ADD +0.000049, SWAP -0.000001: fail"
+TF1b,3,lm,TF1,bag,GATE2 FAIL,"0.836806: +0.000153 over TF1 (pred +0.0002..+0.0005: miss, low). Gate 2 ADD +0.000037, SWAP -0.000021: fail. Averaging seeds improves TF1 alone but not what it adds to the pool"
+B20,3,stack,B13,stack,FAIL,"0.837226: -0.000033 vs B13 (paired SE 0.000010, 3.3 SE but under the 0.000044 floor). TF1b gets weight +0.070 vs TF1 +0.297 in B13; TD1 absorbs it. Final A stays B13"
+B21,3,stack,B13,stack,FAIL,"0.837193: -0.000066 vs B13 (paired SE 0.000010, 6.6 SE, above the floor): worse. Both bags together lose. Final A stays B13"
 TF1s1f0,3,lm,TF1f0,component,DONE,"fold 0 of TF1s1: 0.836909 vs TF1f0 0.836789 (+0.000120, seed noise)"
 TF1s1f1,3,lm,TF1f1,component,DONE,"fold 1 of TF1s1: 0.836931 vs TF1f1 0.837006 (-0.000075, seed noise)"
 B24,3,stack,B17,blend,TIE,0.837224: -0.000035 vs B13 (paired SE 0.000009; below the 0.000044 floor). Pred tie: hit. Both bags together still just reshuffle weight. Saturday auto-fill bank
 B25,3,stack,B13,blend,TIE,"0.837278: +0.000019 vs B13 (paired SE 0.000008, 2.4 SE but below the 0.000044 seed floor, so no replacement). Pred tie: hit. Best OOF stack so far by a hair. Saturday auto-fill bank"
+TF1s1f2,3,lm,TF1f2,component,DONE,"fold 2 of TF1s1: 0.835974 vs TF1f2 0.835902 (+0.000072, seed noise)"
+TF1s1f3,3,lm,TF1f3,component,DONE,"fold 3 of TF1s1: 0.837114 vs TF1f3 0.837144 (-0.000030, seed noise)"
+TF1s1f4,3,lm,TF1f4,component,DONE,"fold 4 of TF1s1: 0.836506 vs TF1f4 0.836483 (+0.000023, seed noise)"

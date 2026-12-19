@@ -907,7 +907,7 @@ Alongside them: two residual meta-stackers (M1, M2), rank-mean twins of the stac
 6. **The public seed floor is about 0.00005**, a quarter of the paired public SD. Gains smaller than that cannot be seen on the leaderboard at all.
 
 **Decisions for CP3 (default if unanswered by Dec 20 12:00 UTC):**
-- **D1. Freeze Final A = the B13 recipe**: nested L2 logit stack of TE1 TF1 RM2 RM3 RM5 RM6 RM7 RM5e4 RM5s1 TD1 CB0 CB1 L3TEI GTA TM1 at C 0.01 (OOF 0.837259, public 0.83835, best on both). Every addition ties (B15, B16, B17) and every removal loses (B18, B19, R13). *Default: yes.*
+- **D1. Freeze Final A = the B13 recipe**: nested L2 logit stack of TE1 TF1 RM2 RM3 RM5 RM6 RM7 RM5e4 RM5s1 TD1 CB0 CB1 L3TEI GTA TM1 at C 0.01 (OOF 0.837259, public 0.83835, best on both). Every addition ties (B15, B16, B17) and every removal loses (B18, B19, R13). **Update Dec 19:** gpu12 and the Saturday bank confirm it: B20 (TF1 two-seed bag) −0.000033, B21 −0.000066, B23 −0.000023, B24 −0.000035, B25 +0.000019 (under the 0.000044 floor). *Default: yes.*
 - **D2. Start Phase 4 (public pool + Final B), Dec 19–23:**
   1. Inventory the public notebooks that publish OOF and test predictions.
   2. Audit each for fold alignment and leakage.
@@ -915,7 +915,7 @@ Alongside them: two residual meta-stackers (M1, M2), rank-mean twins of the stac
   4. Build Final B as the C 0.01 L2 stack of B13's legs plus the audited members.
 
   The gap to #100 (0.00072 public) is pool breadth, not features. CP4 is on Dec 23. *Default: yes; start Dec 19, or Dec 18 if approved early.*
-- **D3. The ~12.5 GPU-h left this week (reset Dec 19 00:00 UTC).** The only candidate is a TF1 seed twin, which needs 5 fold kernels. B17 showed seed bags tie in the stack, so the expected gain is about 0. *Default: let it expire.* Phase 4 is CPU work, and the next GPU week starts Dec 19.
+- **D3. The ~12.5 GPU-h left this week (reset Dec 19 00:00 UTC).** The only candidate is a TF1 seed twin, which needs 5 fold kernels. B17 showed seed bags tie in the stack, so the expected gain is about 0. *Default: let it expire.* Phase 4 is CPU work, and the next GPU week starts Dec 19. **Superseded Dec 18:** the user asked for 5 Saturday runs, so the hours went to the TF1 seed twin (gpu12); it failed Gate 2 and B20 lost (README 2026-12-19 c).
 
 ### 2026-12-18 (c) — Saturday's slots: bag the load-bearing TF1 leg (gpu12, pre-registered)
 
@@ -973,3 +973,16 @@ Saturday showed 3/5 until gpu12 queues its 5 at ~09Z. To make the day full whate
 Mechanism for both predictions: the stack already has seven interchangeable RealMLP legs and one TabM leg; another seed of an existing family only splits that family's weight. Run on the VM without vm_sync, so gpu12's TF1s1f4 launch keeps its pushed code sha.
 
 **Result.** B24 (e2751e4a) 0.837224, −0.000035 vs B13 (paired SE 0.000009): tie. B25 (1e6e3262) 0.837278, +0.000019 vs B13 (paired SE 0.000008): 2.4 SE, but under the 0.000044 seed floor, so it does not replace B13; the rule needs both conditions because a stack re-fit at another seed moves by about that much. Both predictions hit. Saturday now shows 5/5 on auto-fill (B25 B24 B23 RM5e4b RM5e4s1); gpu12's explicit queue (B20 B21 TF1b TF1s1 B23) takes all 5 slots when it lands at ~09Z; B25 and B24 are then the fallback if TF1s1 is late or fails.
+
+### 2026-12-19 (c): gpu12 result: the TF1 seed bag does not help
+
+| run | OOF | vs twin | pre-registered | verdict |
+|---|---|---|---|---|
+| TF1s1 | 0.836680 | +0.000027 vs TF1 | within ±0.0003 | hit; Gate 2 ADD +0.000049, SWAP −0.000001: **fail** |
+| TF1b | 0.836806 | +0.000153 vs TF1 | +0.0002..+0.0005 | miss (low); Gate 2 ADD +0.000037, SWAP −0.000021: **fail** |
+| B20 | 0.837226 | −0.000033 vs B13 (SE 0.000010) | gate: > 2 SE and ≥ 0.000044 up | **fail**, Final A stays B13 |
+| B21 | 0.837193 | −0.000066 vs B13 (SE 0.000010) | same | **fail** (6.6 SE worse) |
+
+**What we learned: the mechanism was wrong.** The case for the bag was that TF1's 0.0012 spread across folds was training noise, which a second seed averages away. The seed twin disproves it. TF1s1 reproduces TF1 fold for fold: f2 0.83597 vs 0.83590, f3 0.83711 vs 0.83714, with per-fold seed deltas of only ±0.0001. So the spread is about how hard each fold is, not about the seed. Averaging the two seeds still lifts TF1 alone by 0.00015. But the stack gives TF1b weight +0.070, against TF1's +0.297 in B13, and TD1 picks up the rest. The averaged leg is smoother, so it looks more like the other legs and adds less that is unique to it.
+
+Final A stays B13. Tonight's queue is unchanged (B20 B21 TF1b TF1s1 B23). It shows these on public for completeness; public can't separate gaps this small, so the OOF verdicts stand. B25, B24, RM5e4b and RM5e4s1 are banked for Dec 20.
