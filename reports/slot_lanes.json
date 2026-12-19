@@ -1,6 +1,6 @@
 {
  "daily_limit": 5,
- "generated_utc": "2026-12-19 08:42",
+ "generated_utc": "2026-12-19 20:04",
  "lanes": [
   {
    "date": "2026-12-17",
@@ -102,7 +102,7 @@
      "created": "2026-12-17 01:23",
      "description": "B19: one leg per family (TE1 TF1 RM5 TD1 CB1 L3TEI GTA TM1), nested L2 logit, C 0.01",
      "learner": "blend",
-     "one_liner": "0.837217: -0.000042 vs B13 (paired SE 0.000008, 5 SD). The 6 RealMLP variants + CB0 carry real signal; 8-leg recipe rejected, Final A stays B13's 15 legs. Banked Dec 18",
+     "one_liner": "0.837217: -0.000042 vs B13 (paired SE 0.000008, 5 SD). The 6 RealMLP variants + CB0 carry real signal; 8-leg recipe rejected, Final A stays B13's 15 legs. Banked Dec 18 Public 0.83831 vs B13 0.83835 (-0.00004; agrees with OOF -0.000042).",
      "oof": 0.837217,
      "phase": "3",
      "public": 0.83831,
@@ -119,7 +119,7 @@
      "created": "2026-12-17 01:23",
      "description": "B18: B13's stack without TF1 (14 legs, ablation), nested L2 logit, C 0.01",
      "learner": "blend",
-     "one_liner": "0.837186: -0.000072 vs B13 (paired SE 0.000013, 5.5 SD). TF1 is load-bearing -> protect its 5 fold kernels. Pred -0.0001..-0.0003: smaller, because TD1 (distilgpt2, also text) soaks up weight +0.107 -> +0.311. Banked Dec 18",
+     "one_liner": "0.837186: -0.000072 vs B13 (paired SE 0.000013, 5.5 SD). TF1 is load-bearing -> protect its 5 fold kernels. Pred -0.0001..-0.0003: smaller, because TD1 (distilgpt2, also text) soaks up weight +0.107 -> +0.311. Banked Dec 18 Public 0.83834 v",
      "oof": 0.837186,
      "phase": "3",
      "public": 0.83834,
@@ -136,7 +136,7 @@
      "created": "2026-12-16 22:38",
      "description": "B17: B13 with TMb (TabM 2-seed rank-mean) in place of TM1; nested L2 logit stack, C 0.01",
      "learner": "blend",
-     "one_liner": "0.837261: +0.000002 vs B13 (pred +0.00001..+0.00004; below seed floor). TMb weight +0.053 vs TM1's +0.206 in B16. Tie -> B13 stays the Final-A stack recipe. Not queued (public cannot break a tie)",
+     "one_liner": "0.837261: +0.000002 vs B13 (pred +0.00001..+0.00004; below seed floor). TMb weight +0.053 vs TM1's +0.206 in B16. Tie -> B13 stays the Final-A stack recipe. Not queued (public cannot break a tie) Public 0.83832 vs B13 0.83835 (-0.00003; tie",
      "oof": 0.837261,
      "phase": "3",
      "public": 0.83832,
@@ -153,7 +153,7 @@
      "created": "2026-12-16 21:25",
      "description": "TM1s1: TM1 (TabM tabm-mini k=32, RM5's lookup view) with model_seed 1, Kaggle T4",
      "learner": "tabm",
-     "one_liner": "0.836689: +0.000079 vs TM1 (in band). Gate 2 ADD +0.000037 +/- 0.000013 (2.8 SD), SWAP +0.000048: pass, where TM1 was 1.9 SD. TabM's seed noise straddles the gate. Dec 18",
+     "one_liner": "0.836689: +0.000079 vs TM1 (in band). Gate 2 ADD +0.000037 +/- 0.000013 (2.8 SD), SWAP +0.000048: pass, where TM1 was 1.9 SD. TabM's seed noise straddles the gate. Dec 18 Public 0.83808 vs TM1 0.83813 (-0.00005, at the public seed floor).",
      "oof": 0.836689,
      "phase": "3",
      "public": 0.83808,
@@ -170,7 +170,7 @@
      "created": "2026-12-16 20:08",
      "description": "GA1s1: GA1 (EBM GA2M) at model_seed 1, oci-free CPU",
      "learner": "ebm",
-     "one_liner": "0.836309: +0.000010 vs GA1 (pred within 0.00002: hit). EBM's 8 outer bags make it seed-stable. Dec 18",
+     "one_liner": "0.836309: +0.000010 vs GA1 (pred within 0.00002: hit). EBM's 8 outer bags make it seed-stable. Dec 18 Public 0.83758 vs GA1 0.83753 (+0.00005, at the public seed floor).",
      "oof": 0.836309,
      "phase": "3",
      "public": 0.83758,
@@ -193,7 +193,7 @@
      "created": "2026-12-19 08:38",
      "description": "B20: B13 with TF1b (2-seed bag) in place of TF1; nested L2 logit, C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG gpu12: B13 with TF1b for TF1, C 0.01. Pred +0.00003..+0.00010. GATE > 2 paired SE and >= 0.000044 -> replaces B13 as Final A. Saturday",
+     "one_liner": "0.837226: -0.000033 vs B13 (paired SE 0.000010, 3.3 SE but under the 0.000044 floor). TF1b gets weight +0.070 vs TF1 +0.297 in B13; TD1 absorbs it. Final A stays B13",
      "oof": 0.837226,
      "phase": "3",
      "role": "stack",
@@ -202,14 +202,14 @@
      "state": "tonight",
      "tag": "B20",
      "twin": "B13",
-     "verdict": "RUNNING"
+     "verdict": "FAIL"
     },
     {
      "axis": "stack",
      "created": "2026-12-19 08:38",
      "description": "B21: B13 with TF1b and RM5e4b in place of TF1 and RM5e4; nested L2 logit, C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG gpu12: B13 with TF1b for TF1 and RM5e4b for RM5e4, C 0.01. Pred ~ B20; same gate. Saturday",
+     "one_liner": "0.837193: -0.000066 vs B13 (paired SE 0.000010, 6.6 SE, above the floor): worse. Both bags together lose. Final A stays B13",
      "oof": 0.837193,
      "phase": "3",
      "role": "stack",
@@ -218,14 +218,14 @@
      "state": "tonight",
      "tag": "B21",
      "twin": "B13",
-     "verdict": "RUNNING"
+     "verdict": "FAIL"
     },
     {
      "axis": "lm",
      "created": "2026-12-19 08:37",
      "description": "TF1b: rank-mean of TF1 + TF1s1 (GPT-2 LM 2-seed bag)",
      "learner": "blend",
-     "one_liner": "PRE-REG gpu12: rank-mean TF1 + TF1s1. Pred +0.0002..+0.0005 over TF1 (fold spread 0.0012 = fit noise). Saturday",
+     "one_liner": "0.836806: +0.000153 over TF1 (pred +0.0002..+0.0005: miss, low). Gate 2 ADD +0.000037, SWAP -0.000021: fail. Averaging seeds improves TF1 alone but not what it adds to the pool",
      "oof": 0.836806,
      "phase": "3",
      "role": "bag",
@@ -234,14 +234,14 @@
      "state": "tonight",
      "tag": "TF1b",
      "twin": "TF1",
-     "verdict": "RUNNING"
+     "verdict": "GATE2 FAIL"
     },
     {
      "axis": "lm",
      "created": "2026-12-19 08:37",
      "description": "TF1s1: TF1 (target-first compact GPT-2) at model_seed 1, 5 folds merged",
      "learner": "llm",
-     "one_liner": "PRE-REG gpu12: TF1 at model_seed 1, 5 fold kernels (f0-f1 Dec 18, f2-f4 after the Dec 19 GPU reset). Pred within +-0.0003 of 0.836653. Saturday",
+     "one_liner": "0.836680 vs TF1 0.836653 (+0.000027; pred +-0.0003: hit). Folds reproduce TF1 fold-for-fold (f2 0.83597 vs 0.83590, f3 0.83711 vs 0.83714): the 0.0012 fold spread is fold difficulty, not seed noise. Gate 2 ADD +0.000049, SWAP -0.000001: fai",
      "oof": 0.83668,
      "phase": "3",
      "role": "seed",
@@ -250,7 +250,7 @@
      "state": "tonight",
      "tag": "TF1s1",
      "twin": "TF1",
-     "verdict": "RUNNING"
+     "verdict": "GATE2 FAIL"
     },
     {
      "axis": "stack",
@@ -276,35 +276,51 @@
    "slots": [
     {
      "axis": "",
-     "created": "2026-12-19 01:06",
-     "description": "B25: B13 plus TM1s1 as a separate 16th leg (stack weighs the TabM seeds itself); nested L2 logit stack C 0.01",
+     "created": "2026-12-19 20:03",
+     "description": "GA1b: rank-mean of GA1 + GA1s1 (EBM GA2M 2-seed bag)",
      "learner": "blend",
      "one_liner": "",
-     "oof": 0.837278,
+     "oof": 0.836313,
      "phase": "",
      "role": "",
-     "run_id": "1e6e3262",
+     "run_id": "6e7bd92a",
      "src": "auto",
      "state": "planned",
-     "tag": "B25",
+     "tag": "GA1b",
      "twin": "",
      "verdict": ""
     },
     {
-     "axis": "",
+     "axis": "stack",
+     "created": "2026-12-19 01:06",
+     "description": "B25: B13 plus TM1s1 as a separate 16th leg (stack weighs the TabM seeds itself); nested L2 logit stack C 0.01",
+     "learner": "blend",
+     "one_liner": "0.837278: +0.000019 vs B13 (paired SE 0.000008, 2.4 SE but below the 0.000044 seed floor, so no replacement). Pred tie: hit. Best OOF stack so far by a hair. Saturday auto-fill bank",
+     "oof": 0.837278,
+     "phase": "3",
+     "role": "blend",
+     "run_id": "1e6e3262",
+     "src": "auto",
+     "state": "planned",
+     "tag": "B25",
+     "twin": "B13",
+     "verdict": "TIE"
+    },
+    {
+     "axis": "stack",
      "created": "2026-12-19 01:04",
      "description": "B24: B13 with both seed bags (TMb for TM1, RM5e4b for RM5e4); nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "",
+     "one_liner": "0.837224: -0.000035 vs B13 (paired SE 0.000009; below the 0.000044 floor). Pred tie: hit. Both bags together still just reshuffle weight. Saturday auto-fill bank",
      "oof": 0.837224,
-     "phase": "",
-     "role": "",
+     "phase": "3",
+     "role": "blend",
      "run_id": "e2751e4a",
      "src": "auto",
      "state": "planned",
      "tag": "B24",
-     "twin": "",
-     "verdict": ""
+     "twin": "B17",
+     "verdict": "TIE"
     },
     {
      "axis": "realmlp",
@@ -337,9 +353,6 @@
      "tag": "RM5e4s1",
      "twin": "RM5e4",
      "verdict": "GATE2 PASS"
-    },
-    {
-     "state": "open"
     }
    ]
   },

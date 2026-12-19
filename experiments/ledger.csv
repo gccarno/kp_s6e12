@@ -123,3 +123,4 @@ B25,3,stack,B13,blend,TIE,"0.837278: +0.000019 vs B13 (paired SE 0.000008, 2.4 S
 TF1s1f2,3,lm,TF1f2,component,DONE,"fold 2 of TF1s1: 0.835974 vs TF1f2 0.835902 (+0.000072, seed noise)"
 TF1s1f3,3,lm,TF1f3,component,DONE,"fold 3 of TF1s1: 0.837114 vs TF1f3 0.837144 (-0.000030, seed noise)"
 TF1s1f4,3,lm,TF1f4,component,DONE,"fold 4 of TF1s1: 0.836506 vs TF1f4 0.836483 (+0.000023, seed noise)"
+GA1b,3,gam,GA1,bag,GATE2 FAIL,"0.836313: +0.000014 vs GA1 (pred +0.00003..+0.0001: miss, low). Gate 2 ADD -0.000062, SWAP -0.000068: fail as predicted. EBM seeds barely differ. Dec 20 bank"

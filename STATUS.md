@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-19 09:20 UTC · PHASE 3 done: every new family and every seed bag ties or loses in the stack; Final A = B13 · CP3 awaiting approval · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-19 20:05 UTC · PHASE 3 done: every new family and every seed bag ties or loses in the stack; Final A = B13 · CP3 awaiting approval · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -25,7 +25,7 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 **Dec 16 (done):** 5/5 submitted, 0 unfilled.
 **Dec 18 public:** B17 0.83832 · B18 0.83834 · B19 0.83831 (B13 0.83835) · TM1s1 0.83808 (TM1 0.83813) · GA1s1 0.83758 (GA1 0.83753). Every pair is inside public noise (paired SD 0.00022); the two ablations lose on public in the same direction as OOF. Final A stays B13.
 
-**Tonight (Dec 19 23:15Z):** 5/5 queued: B20 B21 TF1b TF1s1 B23. **Dec 20:** 4/5 banked on auto-fill (B25 B24 RM5e4b RM5e4s1); the 20:00Z fill guard tops it up.
+**Tonight (Dec 19 23:15Z):** 5/5 queued: B20 B21 TF1b TF1s1 B23. **Dec 20:** 5/5 banked (GA1b B25 B24 RM5e4b RM5e4s1). GA1b (EBM 2-seed average) 0.836313 fails Gate 2 as predicted; it only fills the slot. If Phase 4 starts at 12:00Z, its first public-pool stacks get queued ahead of these.
 
 **CP3 is ready for you** (README 2026-12-18 b, updated 2026-12-19 c). D1: freeze Final A = B13 recipe (now confirmed: B20/B21 lost). D2: start Phase 4 (public pool + Final B). D3: superseded, the GPU went to gpu12. Defaults apply Dec 20 12:00 UTC.
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
@@ -34,4 +34,4 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 
 **Phase 3 verdict so far:** 8 families have failed Gate 2 by about −0.0001: FT, NODE, TabR, two GAMs, and TabPFN twice. The pool already carries the nearly additive structure plus the income lookup. Remaining gains are in Final-A hardening (seed bags, stack vs rank-mean) and Phase 4 (public pool). CP3 is Dec 19 and can come earlier.
 
-**Next check-ins (UTC):** VM cron every 2 h · Dec 19 20:00 fill guard (top up Dec 20) · Dec 20 00:30 public read of B20/B21/TF1b/TF1s1/B23.
+**Next check-ins (UTC):** VM cron every 2 h · Dec 20 00:30 public read of B20/B21/TF1b/TF1s1/B23 · Dec 20 12:00 CP3 defaults apply.

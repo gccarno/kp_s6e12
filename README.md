@@ -986,3 +986,7 @@ Mechanism for both predictions: the stack already has seven interchangeable Real
 **What we learned: the mechanism was wrong.** The case for the bag was that TF1's 0.0012 spread across folds was training noise, which a second seed averages away. The seed twin disproves it. TF1s1 reproduces TF1 fold for fold: f2 0.83597 vs 0.83590, f3 0.83711 vs 0.83714, with per-fold seed deltas of only ±0.0001. So the spread is about how hard each fold is, not about the seed. Averaging the two seeds still lifts TF1 alone by 0.00015. But the stack gives TF1b weight +0.070, against TF1's +0.297 in B13, and TD1 picks up the rest. The averaged leg is smoother, so it looks more like the other legs and adds less that is unique to it.
 
 Final A stays B13. Tonight's queue is unchanged (B20 B21 TF1b TF1s1 B23). It shows these on public for completeness; public can't separate gaps this small, so the OOF verdicts stand. B25, B24, RM5e4b and RM5e4s1 are banked for Dec 20.
+
+### 2026-12-19 (d): 20:03Z fill guard
+
+Tonight 5/5 queued (B20 B21 TF1b TF1s1 B23). Dec 20 had 4 banked, so one cheap leg was pre-registered and built: **GA1b** (6e7bd92a), rank-mean of GA1 + GA1s1, OOF 0.836313. That is +0.000014 over GA1, under the predicted +0.00003..+0.0001, because the two EBM seeds barely differ (the EBM's bagging already averages most seed noise inside one fit). Gate 2 ADD −0.000062, SWAP −0.000068: fail, as predicted. It is a slot filler only. Dec 20 is now 5/5: GA1b B25 B24 RM5e4b RM5e4s1. CP3 is still unapproved; its defaults apply Dec 20 12:00 UTC.

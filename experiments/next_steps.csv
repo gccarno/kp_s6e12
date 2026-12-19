@@ -2,6 +2,7 @@ when,track,status,item
 Dec 18 23:15Z,submissions,DONE,"B17 0.83832, B18 0.83834, B19 0.83831, TM1s1 0.83808, GA1s1 0.83758: every pair inside public noise; Final A stays B13"
 Dec 18 02:15Z-06:30Z,gpu,DONE,"gpu12 wave 1: RM5e4s1 + RM5e4b PASS Gate 2, B23 TIE; TF1s1f0 0.836909 and f1 0.836931 adopted (per-fold seed deltas +0.00012 / -0.000075)"
 Dec 19 00:05Z-08:42Z,gpu,DONE,"gpu12 wave 2: TF1s1 0.836680 and TF1b 0.836806 fail Gate 2 (SWAP <= 0); B20 -0.000033, B21 -0.000066 vs B13: Final A stays B13"
-Dec 19 23:15Z,submissions,QUEUED,"5/5 queued by gpu12: B20 B21 TF1b TF1s1 B23. Dec 20 banked on auto-fill: B25 B24 RM5e4b RM5e4s1 (4/5)"
+Dec 19 23:15Z,submissions,QUEUED,"5/5 queued: B20 B21 TF1b TF1s1 B23 (public check of the TF1 bag; OOF verdicts already final)"
+Dec 20 23:15Z,submissions,PLANNED,"5/5 banked on auto-fill: GA1b B25 B24 RM5e4b RM5e4s1. If CP3 starts Phase 4 (default 12:00Z), its first public-pool stacks get queued ahead of these"
 Dec 19,phase,DECISION,"CP3 (README 2026-12-18 b, updated 2026-12-19 c): D1 freeze Final A = B13 recipe (B20/B21 failed); D2 start Phase 4; D3 superseded (GPU used on gpu12). Defaults apply Dec 20 12:00 UTC"
 Dec 19-23,phase,PLANNED,"Phase 4: public pool + Final B. CP4 Dec 23"
