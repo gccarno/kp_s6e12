@@ -25,7 +25,7 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 **Dec 16 (done):** 5/5 submitted, 0 unfilled.
 **Dec 18 public:** B17 0.83832 · B18 0.83834 · B19 0.83831 (B13 0.83835) · TM1s1 0.83808 (TM1 0.83813) · GA1s1 0.83758 (GA1 0.83753). Every pair is inside public noise (paired SD 0.00022); the two ablations lose on public in the same direction as OOF. Final A stays B13.
 
-**Tonight (Dec 19 23:15Z):** 5/5 banked. Now on auto-fill: B25 B24 B23 RM5e4b RM5e4s1. At ~09Z gpu12 queues B20 B21 TF1b TF1s1 B23, which go first, and B25 takes slot 5. B24 0.837224 (−0.000035) and B25 0.837278 (+0.000019, 2.4 SE but under the 0.000044 floor) both tie B13.
+**Tonight (Dec 19 23:15Z):** 5/5 banked. Now on auto-fill: B25 B24 B23 RM5e4b RM5e4s1. At ~09Z gpu12 queues B20 B21 TF1b TF1s1 B23, which take all 5 slots; B25 and B24 stay as the fallback if TF1s1 is late or fails. B24 0.837224 (−0.000035) and B25 0.837278 (+0.000019, 2.4 SE but under the 0.000044 floor) both tie B13.
 
 **CP3 is ready for you** (README 2026-12-18 b). D1: freeze Final A = B13 recipe. D2: start Phase 4 (public pool + Final B). D3: let the ~12.5 GPU-h expire at the Dec 19 reset. Defaults apply Dec 20 12:00 UTC.
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
