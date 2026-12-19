@@ -44,3 +44,6 @@ ts,gpu,kernels,vm_chains,slots_free,would_fill,tonight,alerts
 2026-12-18 18:00Z,idle,nbc-submit:COMPLETE nbc-pkg-probe:COMPLETE tf1s1f1:COMPLETE tf1s1f0:COMPLETE rm5e4s1:COMPLETE,gpu12,5,5,B19 B18 B17 TM1s1 GA1s1,GPU idle
 2026-12-18 20:00Z,idle,nbc-submit:COMPLETE nbc-pkg-probe:COMPLETE tf1s1f1:COMPLETE tf1s1f0:COMPLETE rm5e4s1:COMPLETE,gpu12,5,5,B19 B18 B17 TM1s1 GA1s1,GPU idle
 2026-12-18 20:03Z,idle,nbc-submit:COMPLETE nbc-pkg-probe:COMPLETE tf1s1f1:COMPLETE tf1s1f0:COMPLETE rm5e4s1:COMPLETE,gpu12,5,5,B19 B18 B17 TM1s1 GA1s1,GPU idle
+2026-12-18 22:00Z,idle,nbc-submit:COMPLETE nbc-pkg-probe:COMPLETE tf1s1f1:COMPLETE tf1s1f0:COMPLETE rm5e4s1:COMPLETE,gpu12,5,5,B19 B18 B17 TM1s1 GA1s1,GPU idle
+2026-12-19 00:00Z,idle,nbc-submit:COMPLETE nbc-pkg-probe:COMPLETE tf1s1f1:COMPLETE tf1s1f0:COMPLETE rm5e4s1:COMPLETE,gpu12,5,3,B23 RM5e4b RM5e4s1,GPU idle; 2 unfilled
+2026-12-19 00:33Z,busy,tf1s1f3:RUNNING tf1s1f2:RUNNING nbc-submit:COMPLETE nbc-pkg-probe:COMPLETE tf1s1f1:COMPLETE tf1s1f0:COMPLETE rm5e4s1:COMPLETE,gpu12,5,3,B23 RM5e4b RM5e4s1,2 unfilled

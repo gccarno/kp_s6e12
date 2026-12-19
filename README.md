@@ -948,3 +948,15 @@ The weights explain it. RM5e4 carried +0.189 in B13, but RM5e4b gets only +0.022
 ### 2026-12-18 (d): 20:03Z fill guard
 
 Tonight 5/5 queued (B19 B18 B17 TM1s1 GA1s1). gpu12 wave 1 is fully adopted: TF1s1f0 0.836909 (TF1f0 0.836789, +0.000120) and TF1s1f1 0.836931 (TF1f1 0.837006, −0.000075). Per-fold seed deltas of ±0.0001 with opposite signs are what the TF1 fold spread predicted: the seed moves each fold, not the mean, which is why the bag (TF1b) rather than TF1s1 alone is the candidate. Wave 2 (f2–f4) starts 00:05Z Dec 19 on the new GPU week. Public rank 802/2169 (field grew; score unchanged).
+
+### 2026-12-19: Dec 18 public read
+
+| run | OOF Δ vs twin | public | public Δ vs twin |
+|---|---|---|---|
+| B17 (B13 with TMb) | +0.000002 | 0.83832 | −0.00003 |
+| B18 (B13 minus TF1) | −0.000072 | 0.83834 | −0.00001 |
+| B19 (one leg per family) | −0.000042 | 0.83831 | −0.00004 |
+| TM1s1 vs TM1 | +0.000079 | 0.83808 | −0.00005 |
+| GA1s1 vs GA1 | +0.000010 | 0.83758 | +0.00005 |
+
+Every public delta is far inside the paired public SD (0.00022), and the seed twins sit at the public seed floor (≈0.00005). The two ablations lose on public in the same direction as OOF, which is all public can tell us at this size; the OOF verdict (B13 beats both by > 5 paired SE) stands. Nothing here changes Final A. gpu12 wave 2 launched TF1s1f2 and f3 at 00:10Z on the new GPU week. Rank 806/2179.

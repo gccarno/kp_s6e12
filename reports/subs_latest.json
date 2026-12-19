@@ -1,7 +1,7 @@
 {
- "snapshot_utc": "2026-12-18 20:04",
+ "snapshot_utc": "2026-12-19 00:33",
  "daily_limit": 5,
- "today": "2026-12-18",
+ "today": "2026-12-19",
  "used_today": 0,
  "left_today": 5,
  "days": [
@@ -92,48 +92,39 @@
   },
   {
    "date": "2026-12-18",
+   "used": 5,
+   "left": 0
+  },
+  {
+   "date": "2026-12-19",
    "used": 0,
    "left": 5
   }
  ],
- "total_used": 85,
+ "total_used": 90,
  "total_unused": 0,
- "left_overall": 70,
+ "left_overall": 65,
  "tonight": [
   {
-   "run_id": "7c673e68",
-   "tag": "B19",
-   "oof": 0.837217,
-   "src": "queue",
-   "description": "B19: one leg per family (TE1 TF1 RM5 TD1 CB1 L3TEI GTA TM1),"
+   "run_id": "c9b8fcb1",
+   "tag": "B23",
+   "oof": 0.837236,
+   "src": "auto",
+   "description": "B23: B13 with RM5e4b (2-seed bag) in place of RM5e4; nested"
   },
   {
-   "run_id": "0a89cd2c",
-   "tag": "B18",
-   "oof": 0.837186,
-   "src": "queue",
-   "description": "B18: B13's stack without TF1 (14 legs, ablation), nested L2"
+   "run_id": "664fe187",
+   "tag": "RM5e4b",
+   "oof": 0.836769,
+   "src": "auto",
+   "description": "RM5e4b: rank-mean of RM5e4 + RM5e4s1 (RealMLP 4-epoch 2-seed"
   },
   {
-   "run_id": "bcd40a4c",
-   "tag": "B17",
-   "oof": 0.837261,
-   "src": "queue",
-   "description": "B17: B13 with TMb (TabM 2-seed rank-mean) in place of TM1; n"
-  },
-  {
-   "run_id": "1f7affcf",
-   "tag": "TM1s1",
-   "oof": 0.836689,
-   "src": "queue",
-   "description": "TM1s1: TM1 (TabM tabm-mini k=32, RM5's lookup view) with mod"
-  },
-  {
-   "run_id": "f6dccf44",
-   "tag": "GA1s1",
-   "oof": 0.836309,
-   "src": "queue",
-   "description": "GA1s1: GA1 (EBM GA2M) at model_seed 1, oci-free CPU"
+   "run_id": "44735ffa",
+   "tag": "RM5e4s1",
+   "oof": 0.836673,
+   "src": "auto",
+   "description": "RM5e4s1: RM5e4 (RealMLP, 4 epochs) at model_seed 1, Kaggle T"
   }
  ],
  "banked_beyond": [],

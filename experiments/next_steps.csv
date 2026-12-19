@@ -1,7 +1,7 @@
 when,track,status,item
-Dec 18 23:15Z,submissions,QUEUED,"5/5 queued explicitly: B19 B18 B17 TM1s1 GA1s1 (leg ablations + TabM bag)"
+Dec 18 23:15Z,submissions,DONE,"B17 0.83832, B18 0.83834, B19 0.83831, TM1s1 0.83808, GA1s1 0.83758: every pair inside public noise; Final A stays B13"
 Dec 18 02:15Z-06:30Z,gpu,DONE,"gpu12 wave 1: RM5e4s1 + RM5e4b PASS Gate 2, B23 TIE; TF1s1f0 0.836909 and f1 0.836931 adopted (per-fold seed deltas +0.00012 / -0.000075)"
-Dec 19 00:05Z-09Z,gpu,PLANNED,"gpu12 wave 2 (new GPU week): TF1s1f2-f4 -> merge TF1s1, TF1b, B20, B21; paired SE vs B13"
+Dec 19 00:05Z-09Z,gpu,RUNNING,"gpu12 wave 2 (new GPU week): TF1s1f2 + f3 running since 00:10Z, then f4 -> merge TF1s1, TF1b, B20, B21; paired SE vs B13"
 Dec 19 23:15Z,submissions,PLANNED,"Saturday queue (gpu12 end): B20 B21 TF1b TF1s1 B23. Fallback if TF1s1 late: RM5e4s1 RM5e4b B23 + cheap stacks"
 Dec 19,phase,DECISION,"CP3 (README 2026-12-18 b): D1 freeze Final A = B13 recipe (or B20 if it clears its gate); D2 start Phase 4; D3 GPU used on the TF1 bag (gpu12). Defaults apply Dec 20 12:00 UTC"
 Dec 19-23,phase,PLANNED,"Phase 4: public pool + Final B. CP4 Dec 23"
