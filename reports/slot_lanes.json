@@ -1,6 +1,6 @@
 {
  "daily_limit": 5,
- "generated_utc": "2026-12-19 00:20",
+ "generated_utc": "2026-12-19 01:09",
  "lanes": [
   {
    "date": "2026-12-17",
@@ -189,6 +189,38 @@
    "offset": 0,
    "slots": [
     {
+     "axis": "",
+     "created": "2026-12-19 01:06",
+     "description": "B25: B13 plus TM1s1 as a separate 16th leg (stack weighs the TabM seeds itself); nested L2 logit stack C 0.01",
+     "learner": "blend",
+     "one_liner": "",
+     "oof": 0.837278,
+     "phase": "",
+     "role": "",
+     "run_id": "1e6e3262",
+     "src": "auto",
+     "state": "tonight",
+     "tag": "B25",
+     "twin": "",
+     "verdict": ""
+    },
+    {
+     "axis": "",
+     "created": "2026-12-19 01:04",
+     "description": "B24: B13 with both seed bags (TMb for TM1, RM5e4b for RM5e4); nested L2 logit stack C 0.01",
+     "learner": "blend",
+     "one_liner": "",
+     "oof": 0.837224,
+     "phase": "",
+     "role": "",
+     "run_id": "e2751e4a",
+     "src": "auto",
+     "state": "tonight",
+     "tag": "B24",
+     "twin": "",
+     "verdict": ""
+    },
+    {
      "axis": "stack",
      "created": "2026-12-18 02:32",
      "description": "B23: B13 with RM5e4b (2-seed bag) in place of RM5e4; nested L2 logit, C 0.01",
@@ -235,12 +267,6 @@
      "tag": "RM5e4s1",
      "twin": "RM5e4",
      "verdict": "GATE2 PASS"
-    },
-    {
-     "state": "open"
-    },
-    {
-     "state": "open"
     }
    ]
   },

@@ -960,3 +960,16 @@ Tonight 5/5 queued (B19 B18 B17 TM1s1 GA1s1). gpu12 wave 1 is fully adopted: TF1
 | GA1s1 vs GA1 | +0.000010 | 0.83758 | +0.00005 |
 
 Every public delta is far inside the paired public SD (0.00022), and the seed twins sit at the public seed floor (≈0.00005). The two ablations lose on public in the same direction as OOF, which is all public can tell us at this size; the OOF verdict (B13 beats both by > 5 paired SE) stands. Nothing here changes Final A. gpu12 wave 2 launched TF1s1f2 and f3 at 00:10Z on the new GPU week. Rank 806/2179.
+
+### 2026-12-19 (b): B24/B25 pre-registration (Saturday's 2 open slots)
+
+Saturday showed 3/5 until gpu12 queues its 5 at ~09Z. To make the day full whatever happens to TF1s1, two cheap CPU stacks are banked for auto-fill (not enqueued: the queue appends, and enqueued runs would push B20/B21 out of the first 5).
+
+| run | what | twin | prediction | gate to replace B13 |
+|---|---|---|---|---|
+| B24 | B13 with both seed bags (TMb for TM1, RM5e4b for RM5e4) | B17 | tie (B17 +0.000002, B23 −0.000023) | Δ > 2 paired SE and ≥ 0.000044 |
+| B25 | B13 plus TM1s1 as a 16th leg | B13 | tie, ±0.00003 | same |
+
+Mechanism for both predictions: the stack already has seven interchangeable RealMLP legs and one TabM leg; another seed of an existing family only splits that family's weight. Run on the VM without vm_sync, so gpu12's TF1s1f4 launch keeps its pushed code sha.
+
+**Result.** B24 (e2751e4a) 0.837224, −0.000035 vs B13 (paired SE 0.000009): tie. B25 (1e6e3262) 0.837278, +0.000019 vs B13 (paired SE 0.000008): 2.4 SE, but under the 0.000044 seed floor, so it does not replace B13; the rule needs both conditions because a stack re-fit at another seed moves by about that much. Both predictions hit. Saturday now shows 5/5 on auto-fill (B25 B24 B23 RM5e4b RM5e4s1); gpu12's explicit queue (B20 B21 TF1b TF1s1 B23) replaces the first four when it lands at ~09Z, leaving B25 for the fifth slot.

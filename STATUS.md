@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-19 00:35 UTC · PHASE 3: every new family fails Gate 2; the TabM seed bag passes Gate 2 but ties in the stack · CP3 Dec 19 · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-19 01:10 UTC · PHASE 3: every new family fails Gate 2; the TabM seed bag passes Gate 2 but ties in the stack · CP3 Dec 19 · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -25,7 +25,7 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 **Dec 16 (done):** 5/5 submitted, 0 unfilled.
 **Dec 18 public:** B17 0.83832 · B18 0.83834 · B19 0.83831 (B13 0.83835) · TM1s1 0.83808 (TM1 0.83813) · GA1s1 0.83758 (GA1 0.83753). Every pair is inside public noise (paired SD 0.00022); the two ablations lose on public in the same direction as OOF. Final A stays B13.
 
-**Tonight (Dec 19 23:15Z):** gpu12 queues B20 B21 TF1b TF1s1 B23 when TF1s1 finishes (~09Z); until then the auto-fill holds B23 RM5e4b RM5e4s1 (3/5).
+**Tonight (Dec 19 23:15Z):** 5/5 banked. Now on auto-fill: B25 B24 B23 RM5e4b RM5e4s1. At ~09Z gpu12 queues B20 B21 TF1b TF1s1 B23, which go first, and B25 takes slot 5. B24 0.837224 (−0.000035) and B25 0.837278 (+0.000019, 2.4 SE but under the 0.000044 floor) both tie B13.
 
 **CP3 is ready for you** (README 2026-12-18 b). D1: freeze Final A = B13 recipe. D2: start Phase 4 (public pool + Final B). D3: let the ~12.5 GPU-h expire at the Dec 19 reset. Defaults apply Dec 20 12:00 UTC.
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
