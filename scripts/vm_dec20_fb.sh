@@ -7,7 +7,6 @@
 # Not enqueued here: the laptop reads the deltas (leak check: FB1 - B13 > 0.0015) first.
 set -u
 cd /data/kp_s6e12
-rm -f scripts/public_tiers.py          # untracked copy from Dec 20; the tracked one arrives by pull
 bash scripts/vm_sync.sh || exit 1
 source .venv/bin/activate
 say(){ echo "[$(date -u "+%m-%d %H:%MZ")] $*"; }

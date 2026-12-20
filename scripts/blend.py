@@ -68,6 +68,7 @@ def resolve(key):
 
 
 _LEGS = {}
+_NOCACHE = False   # set by cmd_stack for wide pools (Dec 20: 320 legs x 16 MB cached = OOM on the 11 GB VM)
 
 
 def leg(key):
@@ -88,7 +89,8 @@ def leg(key):
     t = pd.read_csv(te_f[0])
     rec = (row.get("run_tag") or row["run_id"], row["run_id"], o["proba"].to_numpy(),
            o["fold"].to_numpy(), t["id"].to_numpy(), t["proba"].to_numpy())
-    _LEGS[key] = rec
+    if not _NOCACHE:
+        _LEGS[key] = rec
     return rec
 
 
@@ -117,6 +119,11 @@ def oof_rank(key):
 
 
 def blend_oof(keys):
+    if _NOCACHE:   # accumulate: a list of 300+ float64 columns is 2 GB
+        acc = np.zeros(len(truth()[1]))
+        for k in keys:
+            acc += oof_rank(k)
+        return acc / len(keys)
     return np.mean([oof_rank(k) for k in keys], axis=0)
 
 
@@ -231,12 +238,19 @@ def cmd_stack(keys, write=None, C=1.0, ranked=False):
     ranked=True feeds rank_logit() of each leg instead of logit(p), and solves to convergence
     (newton-cholesky); use it for any pool with public members."""
     from sklearn.linear_model import LogisticRegression
+    global _NOCACHE
+    _NOCACHE = len(keys) > 100
     check_aligned(keys)
     _, y = truth()
     fold = leg(keys[0])[3]
     tf = rank_logit if ranked else logit
     LR = (lambda: LogisticRegression(C=C, tol=1e-8, max_iter=200, solver="newton-cholesky"))         if ranked else (lambda: LogisticRegression(C=C, max_iter=1000))
-    X = np.column_stack([tf(leg(k)[2]) for k in keys])
+    names = []
+    X = np.empty((len(y), len(keys)))
+    for j, k in enumerate(keys):
+        r = leg(k)
+        names.append(r[0])
+        X[:, j] = tf(r[2])
     out = np.zeros(len(y))
     for f in np.unique(fold):
         tr, va = fold != f, fold == f
@@ -248,15 +262,16 @@ def cmd_stack(keys, write=None, C=1.0, ranked=False):
     d, sd = paired_delta(rm, out)
     print(f"rank_mean       {auc(rm):.6f}")
     print(f"nested logit    {auc(out):.6f}   delta {d:+.6f}  (paired sd {sd:.6f})")
-    print("full-data weights: " + "  ".join(f"{leg(k)[0]} {v:+.3f}" for k, v in zip(keys, w)))
+    print("full-data weights: " + "  ".join(f"{n} {v:+.3f}" for n, v in zip(names, w)))
     if write:
         test = full.decision_function(np.column_stack([tf(leg(k)[5]) for k in keys]))
         # Squash to (0, 1) for the submission file; AUC only sees the order.
         archive(keys, *write, oof=1 / (1 + np.exp(-out)), test=1 / (1 + np.exp(-test)),
                 method="nested_rank_logit_stack" if ranked else "nested_logit_stack",
-                extra={"full_data_weights": {leg(k)[0]: round(float(v), 6)
-                                             for k, v in zip(keys, w)},
-                       "intercept": round(float(full.intercept_[0]), 6), "C": C})
+                extra={"full_data_weights": {n: round(float(v), 6)
+                                             for n, v in zip(names, w)},
+                       "intercept": round(float(full.intercept_[0]), 6), "C": C},
+                light=_NOCACHE)
 
 
 # ------------------------------------------------------------------ Caruana forward selection

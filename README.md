@@ -1053,3 +1053,27 @@ After FB1, bank ablations (FB1 minus each source dataset) show which sources car
 - **Dec 21:** import the kept members; build FB1, FB2 and FB3; queue them for Dec 21.
 - **Dec 22:** bank ablations and wave 2.
 - **Dec 23, CP4:** freeze Final B. Dec 24–26 banked.
+
+### 2026-12-20 (c): wave-1 download and audit
+
+The user approved the downloads. All 8 datasets are on the VM: 3.0 GB under data/public/; raw copies of re-formatted banks are in data/public_raw/. Tooling added on the way:
+- **`public_normalize.py`.** Five banks ship wide parquet/CSV tables or npy subfolders, which `public_lib.py` did not read. This script rewrites them as npy pairs in our id order, plus `fold_ids.npy` holding *their* per-row folds, so the audit can check the partition. It runs none of the shipped code (load_bank.py, stack133_rebuild.py, …). It also skips shuffled-label controls and shipped stacks.
+- **`uv add pyarrow`** to read the parquet files; pandas and numpy are unchanged.
+- **A0's preds dir copied to the VM.** The audit takes our folds from it.
+
+**Audit: 555 members → 305 usable.**
+
+| outcome | n | why |
+|---|---|---|
+| near-copy (rank ρ > 0.999 of a stronger member) | 241 | the super-bank re-hosts most of the other banks |
+| LEAK (solo OOF > 0.8380) | 3 | amanatar v17/v19/v20 "pure": stack outputs |
+| META by name | 2 | logreg_stack and the like |
+| stack-like (tier X): name nested / nonneg / glm<NN>, or OOF > 0.8372 | 4 | amanatar v10 0.837997, giraffe_v4_pure_nested 0.837370, giraffe_clean_glm94 0.837231, … |
+| **tier A**: fold-verified | **191** | the member's own bank ships a fold file equal to ours (georgymamarin, dimitriostsiakoulias, noir1112, masayakawamata), or the super-bank marks it "exact", or a near-copy of one of those |
+| **tier B**: unverified alignment | 114 | no fold file, the super-bank's "assumed", declared 10-fold, or a mismatched split |
+
+**Why tiers rather than the bank-level fold check.** The super-bank ships a fold file equal to ours, but its own member table says only 280 of its members are "exact": 167 are "assumed" and 46 are on 10-fold or mismatched splits. A bank-level file says nothing about each member inside a re-hosting bank.
+- I tried to detect alignment from the data. With our folds, each fold model's intercept should make the mean logit step at our fold boundaries. It can't: the variance ratio is 1.0–4.0 for "exact" members and 0.3–5.2 for declared-misaligned ones.
+- So alignment comes from provenance (`public_tiers.py`). FB1 takes tier A only; FB3 adds tier B.
+
+The best tier-A single is 0.837002 (a RealMLP); the best of ours is RM5e4 at 0.836734. An honest public single sits where ours do, which is what the LEAK and stack thresholds assume.
