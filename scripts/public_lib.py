@@ -53,7 +53,7 @@ PUB = REPO_ROOT / "data" / "public"
 MANIFEST = REPO_ROOT / "experiments" / "public_manifest.csv"
 LEDGER = REPO_ROOT / "experiments" / "ledger.csv"
 # N_TRAIN / N_TEST come from config.py
-LEAK_AUC = None        # set in Phase 4, just above our best honest single (S6E11: 0.953)
+LEAK_AUC = 0.8380      # Dec 20: just above the best honest single seen (public GIRAFFE 0.836980; ours RM5e4 0.836734)
 DUP_RHO = 0.999
 META = re.compile(r"stack|blend|ens(emble)?\b|anchor|twin|submission|meta|hill", re.I)
 # Known blend outputs re-hosted under member-like names: {(dataset, member_name), ...}.
