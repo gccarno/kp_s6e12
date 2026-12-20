@@ -30,3 +30,4 @@ every 2 h (cron),checkin,RUNNING,"VM cron check-in (scripts/vm_checkin.py): GPU 
 2026-12-19 08:42,gpu,DONE,"gpu12 done: TF1s1 0.836680 + TF1b 0.836806 fail Gate 2; B20 -0.000033, B21 -0.000066 vs B13; queued B20 B21 TF1b TF1s1 B23","Final A stays B13"
 2026-12-19 20:03,checkin,DONE,"Fill guard: tonight 5/5 queued (B20 B21 TF1b TF1s1 B23); Dec 20 topped up with GA1b (Gate 2 fail, bank only) -> 5/5","5/5 tonight, 5/5 Dec 20"
 2026-12-20 00:33,checkin,DONE,"Public read: B20 0.83839 (best public, but OOF -0.000033 vs B13), B21 0.83834, B23 0.83832, TF1b 0.83780, TF1s1 0.83776 (TF1 0.83760). Final A stays B13 (OOF decides)","5 submitted, 0 unfilled"
+2026-12-20 17:35,public_pool,RUNNING,User: 5 runs for Monday. FB3 = FB1 (+0.000025). Built on VM: FB1d FB1a FB1r FB1n FB5; enqueue at 00:05Z Dec 21; FB3 queued tonight,BUILD_DONE + ENQUEUED_DONE in logs/vm_dec21_ablations.log

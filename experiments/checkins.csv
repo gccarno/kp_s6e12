@@ -63,3 +63,12 @@ ts,gpu,kernels,vm_chains,slots_free,would_fill,tonight,alerts
 2026-12-19 22:00Z,idle,nbc-submit:COMPLETE tf1s1f4:COMPLETE tf1s1f3:COMPLETE tf1s1f2:COMPLETE,,5,5,B20 B21 TF1b TF1s1 B23,GPU idle; CPU idle
 2026-12-20 00:00Z,idle,nbc-submit:COMPLETE tf1s1f4:COMPLETE tf1s1f3:COMPLETE tf1s1f2:COMPLETE,,5,5,GA1b B25 B24 RM5e4b RM5e4s1,GPU idle; CPU idle
 2026-12-20 00:33Z,idle,nbc-submit:COMPLETE tf1s1f4:COMPLETE,,5,5,GA1b B25 B24 RM5e4b RM5e4s1,GPU idle; CPU idle
+2026-12-20 02:00Z,idle,nbc-submit:COMPLETE tf1s1f4:COMPLETE,,5,5,GA1b B25 B24 RM5e4b RM5e4s1,GPU idle; CPU idle
+2026-12-20 04:00Z,idle,nbc-submit:COMPLETE tf1s1f4:COMPLETE,fb3b,5,5,FB1 FB2 GA1b B25 B24,GPU idle; vm_dec20_fb FAILED; vm_dec20_public_wave1 FAILED
+2026-12-20 06:00Z,idle,nbc-submit:COMPLETE,,5,5,FB1 FB2 GA1b B25 B24,GPU idle; CPU idle; vm_dec20_fb FAILED; vm_dec20_public_wave1 FAILED
+2026-12-20 08:00Z,idle,nbc-submit:COMPLETE,,5,5,FB1 FB2 GA1b B25 B24,GPU idle; CPU idle; vm_dec20_fb FAILED; vm_dec20_public_wave1 FAILED
+2026-12-20 10:00Z,idle,nbc-submit:COMPLETE,,5,5,FB1 FB2 GA1b B25 B24,GPU idle; CPU idle; vm_dec20_fb FAILED; vm_dec20_public_wave1 FAILED
+2026-12-20 12:00Z,idle,nbc-submit:COMPLETE,,5,5,FB1 FB2 GA1b B25 B24,GPU idle; CPU idle; vm_dec20_fb FAILED; vm_dec20_public_wave1 FAILED
+2026-12-20 14:00Z,idle,nbc-submit:COMPLETE,,5,5,FB1 FB2 GA1b B25 B24,GPU idle; CPU idle; vm_dec20_fb FAILED; vm_dec20_public_wave1 FAILED
+2026-12-20 16:00Z,idle,nbc-submit:COMPLETE,,5,5,FB1 FB2 GA1b B25 B24,GPU idle; CPU idle; vm_dec20_fb FAILED; vm_dec20_public_wave1 FAILED
+2026-12-20 17:32Z,idle,nbc-submit:COMPLETE,abl,5,5,FB1 FB2 FB3 GA1b B25,GPU idle; vm_dec20_fb FAILED; vm_dec20_public_wave1 FAILED

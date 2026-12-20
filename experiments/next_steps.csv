@@ -3,9 +3,11 @@ Dec 18 23:15Z,submissions,DONE,"B17 0.83832, B18 0.83834, B19 0.83831, TM1s1 0.8
 Dec 18 02:15Z-06:30Z,gpu,DONE,"gpu12 wave 1: RM5e4s1 + RM5e4b PASS Gate 2, B23 TIE; TF1s1f0 0.836909 and f1 0.836931 adopted (per-fold seed deltas +0.00012 / -0.000075)"
 Dec 19 00:05Z-08:42Z,gpu,DONE,"gpu12 wave 2: TF1s1 0.836680 and TF1b 0.836806 fail Gate 2 (SWAP <= 0); B20 -0.000033, B21 -0.000066 vs B13: Final A stays B13"
 Dec 19 23:15Z,submissions,DONE,"B20 0.83839 (best public; OOF says -0.000033), B21 0.83834, B23 0.83832, TF1b 0.83780, TF1s1 0.83776. All inside public noise vs their twins"
-Dec 20 23:15Z,submissions,PLANNED,"5/5 banked on auto-fill: GA1b B25 B24 RM5e4b RM5e4s1. If CP3 starts Phase 4 (default 12:00Z), its first public-pool stacks get queued ahead of these"
-Dec 20,phase,DONE,"CP3 approved by the user: Final A = B13 recipe frozen; Phase 4 started"
-Dec 20,public_pool,PLANNED,"Wave 1 download (8 datasets, ~2.7 GB, to the VM; awaiting user OK) -> public_lib.py audit -> manifest"
-Dec 21,public_pool,PLANNED,"Import kept members; FB1 (B13 legs + public), FB2 (public only), FB3 (alignment twin); queue for Dec 21"
-Dec 22,public_pool,PLANNED,"Bank ablations (FB1 minus each source); wave 2 datasets"
-Dec 23,phase,CHECKPOINT,"CP4: Final B frozen; Dec 24-26 banked"
+Dec 23,phase,CHECKPOINT,CP4: Final B frozen; Dec 24-26 banked
+Dec 20,public_pool,DONE,"Wave 1 (8 datasets, 3.0 GB) on the VM; audit 555 -> 305 usable (tier A 191 fold-verified, B 114 unverified)"
+Dec 20,public_pool,DONE,"FB1 0.837815 (+0.000556 vs B13, 11 SE): Final B candidate. FB2 0.837796 (public only). FB3 0.837841 = FB1 +0.000025 (alignment doesn't matter)"
+Dec 20 23:15Z,submissions,PLANNED,"5/5 queued: FB1 FB2 FB3, then GA1b B25 on auto-fill"
+Dec 20 17:30Z-19Z,public_pool,RUNNING,VM chain vm_dec21_ablations: FB1d/FB1a/FB1r/FB1n (FB1 minus one source) + FB5 (B13 legs + rank-mean public leg)
+Dec 21 00:05Z,submissions,PLANNED,Chain enqueues Monday's 5: FB1d FB5 FB1r FB1a FB1n (Dec 21 23:15Z)
+Dec 21 00:30Z,checkin,PLANNED,Public read of FB1/FB2/FB3 (signs only; public SD 0.00022)
+Dec 22,public_pool,PLANNED,Wave 2 datasets (needs your OK for the downloads); Final B shortlist

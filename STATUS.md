@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-20 01:30 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP4 Dec 23 · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-20 17:40 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP4 Dec 23 · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -25,13 +25,17 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 **Dec 16 (done):** 5/5 submitted, 0 unfilled.
 **Dec 19 public:** B20 **0.83839** (our best public) · B21 0.83834 · B23 0.83832 (B13 0.83835) · TF1b 0.83780 · TF1s1 0.83776 (TF1 0.83760). B20 is +0.00004 on public but −0.000033 (3.3 SE) on OOF. That gap is a fifth of the public noise (paired SD 0.00022), so it is a public-only effect and Final A stays B13 (playbook rule: public never breaks an OOF tie; in S6E11 two such tie-breaks cost ~0.0003 private each).
 
-**Tonight (Dec 20 23:15Z):** 5/5 banked on auto-fill: GA1b B25 B24 RM5e4b RM5e4s1. If Phase 4 starts at 12:00Z, its first public-pool stacks get queued ahead of these.
+**Phase 4 so far (README 2026-12-20 c, d).** 8 public banks are on the VM; 305 of their 555 models pass the audit.
+- **FB1** (B13's 15 legs + 191 fold-verified public models): **OOF 0.837815, +0.000556 vs B13 (11 SE)**. This is the Final B candidate: inside the +0.0003..+0.0008 prediction and under the 0.0015 leak line.
+- **FB2** (public only): 0.837796. Our 15 legs add just +0.00002 on top of the public pool.
+- **FB3** (FB1 + 114 models whose fold split I couldn't verify): +0.000025 vs FB1 (under 1 SE). Alignment doesn't measurably matter, and there's no leak signal. FB1 stays the candidate because it's the smaller, verified pool.
 
-**CP3 approved (Dec 20).** Final A = B13 recipe, frozen. **Phase 4 plan** (README 2026-12-20 b): download 8 public OOF/test banks (~2.7 GB) to the VM → audit (fold alignment, leak > 0.8380, meta, near-copies) → FB1 = B13 legs + kept public members at C 0.01 (pred +0.0003..+0.0008 OOF), FB2 public-only, FB3 alignment twin → Final B at CP4 Dec 23. **Waiting on your OK for the downloads.**
+**Tonight (Dec 20 23:15Z):** FB1 FB2 FB3 GA1b B25 (5/5).
+**Monday (Dec 21 23:15Z), building now on the VM:** four ablations, each FB1 minus one source bank (FB1d super-bank, FB1a amanatar, FB1r areebbb, FB1n noir1112), and FB5 (B13's legs + a single rank-mean of the public models). They show whether FB1's gain hangs on one source (a risk for Final B), and whether a 16-weight stack does as well as the 206-weight one; if it does, the simpler one wins. A VM chain queues them at 00:05Z.
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
-**GPU week Dec 19–25:** ~0.8 / 30 h used (TF1s1f2 + f3 running since 00:10Z; f4 next, ~12 h total); resets Dec 26 00:00 UTC.
-**Public rank:** 824 / 2271 · best 0.83839 (B20) · #100 0.83913 · #1 0.84203.
+**GPU week Dec 19–25:** ~12.3 / 30 h used; resets Dec 26 00:00 UTC. Phase 4 needs no GPU.
+**Public rank:** 865 / 2346 · best 0.83839 (B20) · #100 0.83924 · #1 0.84242.
 
 **Phase 3 verdict so far:** 8 families have failed Gate 2 by about −0.0001: FT, NODE, TabR, two GAMs, and TabPFN twice. The pool already carries the nearly additive structure plus the income lookup. Remaining gains are in Final-A hardening (seed bags, stack vs rank-mean) and Phase 4 (public pool). CP3 is Dec 19 and can come earlier.
 
-**Next check-ins (UTC):** VM cron every 2 h · Dec 20 12:00 CP3 defaults apply · Dec 20 20:00 fill guard · Dec 21 00:30 public read.
+**Next check-ins (UTC):** VM cron every 2 h · Dec 20 20:00 fill guard (reads the ablations) · Dec 21 00:30 public read of FB1/FB2/FB3 · Dec 23 CP4 (freeze Final B).
