@@ -8,7 +8,7 @@ unchanged and the nightly scheduler never submits it on its own.
 
     python scripts/public_lib.py fetch <owner>/<s6e12-oof-dataset> ...
     python scripts/public_lib.py audit            # -> experiments/public_manifest.csv
-    python scripts/public_lib.py import [--min-auc 0.949] [--tags P_a P_b]
+    python scripts/public_lib.py import [--min-auc 0.949] [--tags P_a P_b] [--no-ledger]
                                                   # kept members -> runs.csv + preds + ledger
 
 Downloads are untrusted data: each dataset gets its own directory under data/public/, .npy
@@ -324,7 +324,7 @@ def tag_for(dataset, name):
     return f"P_{owner[:10]}_{re.sub(r'[^0-9A-Za-z]+', '_', name)[:40].strip('_')}"
 
 
-def cmd_import(min_auc=0.0, tags=()):
+def cmd_import(min_auc=0.0, tags=(), ledger=True):
     """Kept members -> runs.csv + preds + ledger. `min_auc` / `tags` narrow the import: a wide
     pool's weak tail adds ~0.0001 to a stack (Nov 10) and 100+ rows to every listing."""
     fold, ids, test_ids, _ = folds_ids()
@@ -333,7 +333,8 @@ def cmd_import(min_auc=0.0, tags=()):
     have = {r.get("run_tag") for r in runlog.read_rows()}
     led = pd.read_csv(LEDGER, dtype=str, keep_default_na=False)  # "NULL" is a verdict, not NaN
     new_led = []
-    for r in man[man["keep"]].itertuples():
+    keep = man["keep"] & (man["tier"] != "X") if "tier" in man else man["keep"]   # public_tiers.py
+    for r in man[keep].itertuples():
         if r.tag in have or r.oof_auc < min_auc or (tags and r.tag not in tags):
             continue
         oof = load(f"{PUB.as_posix()}/{r.oof_file}", N_TRAIN, ids)
@@ -369,11 +370,11 @@ def cmd_import(min_auc=0.0, tags=()):
             preds_dir=out.relative_to(REPO_ROOT).as_posix(),
             notes=f"NOSUBMIT PUBLIC source={r.dataset}/{r.oof_file}. Final B only.")
         runlog.append_run_row(row)
-        new_led.append({"tag": r.tag, "phase": "5", "axis": "public", "twin": "",
+        new_led.append({"tag": r.tag, "phase": "4", "axis": "public", "twin": "",
                         "role": "member", "verdict": "INFO",
                         "summary": f"Public member {what} from {r.dataset}: OOF {r.oof_auc:.6f}; Final B only"})
         print(f"{r.tag} -> {run_id}  OOF {r.oof_auc:.6f}")
-    if new_led:
+    if new_led and ledger:
         cols = list(led.columns)
         add = pd.DataFrame(new_led).rename(columns=dict(zip(
             ["tag", "phase", "axis", "twin", "role", "verdict", "summary"], cols[:7])))
@@ -388,11 +389,12 @@ def main():
     p = sub.add_parser("fetch"); p.add_argument("datasets", nargs="+")
     sub.add_parser("audit")
     p = sub.add_parser("import")
+    p.add_argument("--no-ledger", action="store_true", help="skip ledger rows (VM: the ledger is tracked; the laptop records Final B stacks)")
     p.add_argument("--min-auc", type=float, default=0.0, help="only members at or above this OOF AUC")
     p.add_argument("--tags", nargs="*", default=[], help="only these manifest tags")
     a = ap.parse_args()
     {"fetch": lambda: cmd_fetch(a.datasets), "audit": cmd_audit,
-     "import": lambda: cmd_import(a.min_auc, set(a.tags))}[a.cmd]()
+     "import": lambda: cmd_import(a.min_auc, set(a.tags), not a.no_ledger)}[a.cmd]()
 
 
 if __name__ == "__main__":
