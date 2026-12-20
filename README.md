@@ -990,3 +990,15 @@ Final A stays B13. Tonight's queue is unchanged (B20 B21 TF1b TF1s1 B23). It sho
 ### 2026-12-19 (d): 20:03Z fill guard
 
 Tonight 5/5 queued (B20 B21 TF1b TF1s1 B23). Dec 20 had 4 banked, so one cheap leg was pre-registered and built: **GA1b** (6e7bd92a), rank-mean of GA1 + GA1s1, OOF 0.836313. That is +0.000014 over GA1, under the predicted +0.00003..+0.0001, because the two EBM seeds barely differ (the EBM's bagging already averages most seed noise inside one fit). Gate 2 ADD −0.000062, SWAP −0.000068: fail, as predicted. It is a slot filler only. Dec 20 is now 5/5: GA1b B25 B24 RM5e4b RM5e4s1. CP3 is still unapproved; its defaults apply Dec 20 12:00 UTC.
+
+### 2026-12-20: Dec 19 public read
+
+| run | OOF Δ vs twin | public | public Δ vs twin |
+|---|---|---|---|
+| B20 (B13 with TF1b) | −0.000033 | **0.83839** | +0.00004 |
+| B21 (TF1b + RM5e4b) | −0.000066 | 0.83834 | −0.00001 |
+| B23 (RM5e4b) | −0.000023 | 0.83832 | −0.00003 |
+| TF1b vs TF1 | +0.000153 | 0.83780 | +0.00020 |
+| TF1s1 vs TF1 | +0.000027 | 0.83776 | +0.00016 |
+
+B20 is our best public score, yet it is 3.3 paired SE *below* B13 on OOF. A +0.00004 public gap is a fifth of the paired public SD (0.00022), so it is the kind of public-only effect the playbook says never to act on (S6E11: two public tie-breaks cost ~0.0003 private each). Final A stays B13. The single-leg reads (TF1b, TF1s1 above TF1) agree in sign with OOF. Rank 824/2271.

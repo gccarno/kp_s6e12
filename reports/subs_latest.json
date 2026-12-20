@@ -1,7 +1,7 @@
 {
- "snapshot_utc": "2026-12-19 09:19",
+ "snapshot_utc": "2026-12-20 00:33",
  "daily_limit": 5,
- "today": "2026-12-19",
+ "today": "2026-12-20",
  "used_today": 0,
  "left_today": 5,
  "days": [
@@ -97,48 +97,53 @@
   },
   {
    "date": "2026-12-19",
+   "used": 5,
+   "left": 0
+  },
+  {
+   "date": "2026-12-20",
    "used": 0,
    "left": 5
   }
  ],
- "total_used": 90,
+ "total_used": 95,
  "total_unused": 0,
- "left_overall": 65,
+ "left_overall": 60,
  "tonight": [
   {
-   "run_id": "8674def3",
-   "tag": "B20",
-   "oof": 0.837226,
-   "src": "queue",
-   "description": "B20: B13 with TF1b (2-seed bag) in place of TF1; nested L2 l"
+   "run_id": "6e7bd92a",
+   "tag": "GA1b",
+   "oof": 0.836313,
+   "src": "auto",
+   "description": "GA1b: rank-mean of GA1 + GA1s1 (EBM GA2M 2-seed bag)"
   },
   {
-   "run_id": "0b34835b",
-   "tag": "B21",
-   "oof": 0.837193,
-   "src": "queue",
-   "description": "B21: B13 with TF1b and RM5e4b in place of TF1 and RM5e4; nes"
+   "run_id": "1e6e3262",
+   "tag": "B25",
+   "oof": 0.837278,
+   "src": "auto",
+   "description": "B25: B13 plus TM1s1 as a separate 16th leg (stack weighs the"
   },
   {
-   "run_id": "701daf7b",
-   "tag": "TF1b",
-   "oof": 0.836806,
-   "src": "queue",
-   "description": "TF1b: rank-mean of TF1 + TF1s1 (GPT-2 LM 2-seed bag)"
+   "run_id": "e2751e4a",
+   "tag": "B24",
+   "oof": 0.837224,
+   "src": "auto",
+   "description": "B24: B13 with both seed bags (TMb for TM1, RM5e4b for RM5e4)"
   },
   {
-   "run_id": "2a28ca83",
-   "tag": "TF1s1",
-   "oof": 0.83668,
-   "src": "queue",
-   "description": "TF1s1: TF1 (target-first compact GPT-2) at model_seed 1, 5 f"
+   "run_id": "664fe187",
+   "tag": "RM5e4b",
+   "oof": 0.836769,
+   "src": "auto",
+   "description": "RM5e4b: rank-mean of RM5e4 + RM5e4s1 (RealMLP 4-epoch 2-seed"
   },
   {
-   "run_id": "c9b8fcb1",
-   "tag": "B23",
-   "oof": 0.837236,
-   "src": "queue",
-   "description": "B23: B13 with RM5e4b (2-seed bag) in place of RM5e4; nested"
+   "run_id": "44735ffa",
+   "tag": "RM5e4s1",
+   "oof": 0.836673,
+   "src": "auto",
+   "description": "RM5e4s1: RM5e4 (RealMLP, 4 epochs) at model_seed 1, Kaggle T"
   }
  ],
  "banked_beyond": [],

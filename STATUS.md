@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-19 20:05 UTC · PHASE 3 done: every new family and every seed bag ties or loses in the stack; Final A = B13 · CP3 awaiting approval · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-20 00:35 UTC · PHASE 3 done: every new family and every seed bag ties or loses in the stack; Final A = B13 · CP3 awaiting approval · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -23,15 +23,15 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 **What gpu11 taught:** TM1's near-miss (1.9 SD) was seed noise: its seed-1 twin passes at 2.8 SD and the 2-seed bag at 3.5 SD. But putting the bag into the 15-leg stack moves nothing (B17 = B13), because the stack's other 14 legs already average that noise away. A Gate-2 pass in the 3-leg test pool does not guarantee a gain in the full stack. Final A stays the B13 recipe, and the B18/B19 ablations show every one of its 15 legs is needed.
 
 **Dec 16 (done):** 5/5 submitted, 0 unfilled.
-**Dec 18 public:** B17 0.83832 · B18 0.83834 · B19 0.83831 (B13 0.83835) · TM1s1 0.83808 (TM1 0.83813) · GA1s1 0.83758 (GA1 0.83753). Every pair is inside public noise (paired SD 0.00022); the two ablations lose on public in the same direction as OOF. Final A stays B13.
+**Dec 19 public:** B20 **0.83839** (our best public) · B21 0.83834 · B23 0.83832 (B13 0.83835) · TF1b 0.83780 · TF1s1 0.83776 (TF1 0.83760). B20 is +0.00004 on public but −0.000033 (3.3 SE) on OOF. That gap is a fifth of the public noise (paired SD 0.00022), so it is a public-only effect and Final A stays B13 (playbook rule: public never breaks an OOF tie; in S6E11 two such tie-breaks cost ~0.0003 private each).
 
-**Tonight (Dec 19 23:15Z):** 5/5 queued: B20 B21 TF1b TF1s1 B23. **Dec 20:** 5/5 banked (GA1b B25 B24 RM5e4b RM5e4s1). GA1b (EBM 2-seed average) 0.836313 fails Gate 2 as predicted; it only fills the slot. If Phase 4 starts at 12:00Z, its first public-pool stacks get queued ahead of these.
+**Tonight (Dec 20 23:15Z):** 5/5 banked on auto-fill: GA1b B25 B24 RM5e4b RM5e4s1. If Phase 4 starts at 12:00Z, its first public-pool stacks get queued ahead of these.
 
 **CP3 is ready for you** (README 2026-12-18 b, updated 2026-12-19 c). D1: freeze Final A = B13 recipe (now confirmed: B20/B21 lost). D2: start Phase 4 (public pool + Final B). D3: superseded, the GPU went to gpu12. Defaults apply Dec 20 12:00 UTC.
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
 **GPU week Dec 19–25:** ~0.8 / 30 h used (TF1s1f2 + f3 running since 00:10Z; f4 next, ~12 h total); resets Dec 26 00:00 UTC.
-**Public rank:** 806 / 2179 · B13 0.83835 · #100 0.83911 · #1 0.84164.
+**Public rank:** 824 / 2271 · best 0.83839 (B20) · #100 0.83913 · #1 0.84203.
 
 **Phase 3 verdict so far:** 8 families have failed Gate 2 by about −0.0001: FT, NODE, TabR, two GAMs, and TabPFN twice. The pool already carries the nearly additive structure plus the income lookup. Remaining gains are in Final-A hardening (seed bags, stack vs rank-mean) and Phase 4 (public pool). CP3 is Dec 19 and can come earlier.
 
-**Next check-ins (UTC):** VM cron every 2 h · Dec 20 00:30 public read of B20/B21/TF1b/TF1s1/B23 · Dec 20 12:00 CP3 defaults apply.
+**Next check-ins (UTC):** VM cron every 2 h · Dec 20 12:00 CP3 defaults apply · Dec 20 20:00 fill guard · Dec 21 00:30 public read.

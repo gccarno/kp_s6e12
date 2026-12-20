@@ -1,101 +1,10 @@
 {
  "daily_limit": 5,
- "generated_utc": "2026-12-19 20:04",
+ "generated_utc": "2026-12-20 00:20",
  "lanes": [
   {
-   "date": "2026-12-17",
-   "offset": -2,
-   "slots": [
-    {
-     "axis": "tfm",
-     "created": "2026-12-16 17:35",
-     "description": "TP2: TabPFN 3.5 (full fold context) on TE1's view: raw columns + target encodings of monthly_income and overtime_hours_per_week, Kaggle T4",
-     "learner": "tabpfn",
-     "one_liner": "0.835014 solo (in band, low end). Gate 2 ADD -0.000136 +/- 0.000023, SWAP -0.000191: fail. TE columns did not rescue TabPFN; tfm axis closed. Public 0.83657",
-     "oof": 0.835014,
-     "phase": "3",
-     "public": 0.83657,
-     "role": "family",
-     "run_id": "27ce5114",
-     "state": "scored",
-     "submitted": "2026-12-17 23:15",
-     "tag": "TP2",
-     "twin": "TP1",
-     "verdict": "GATE2 FAIL"
-    },
-    {
-     "axis": "tabm",
-     "created": "2026-12-16 21:25",
-     "description": "TMb: rank-mean of TM1 + TM1s1 (TabM 2-seed bag)",
-     "learner": "blend",
-     "one_liner": "0.836826: +0.000216 vs TM1 (above pred +0.00005..+0.00015). Gate 2 ADD +0.000042 +/- 0.000012 (3.5 SD), SWAP +0.000057: pass. But B17 (TMb in B13) = B13: the 15-leg pool already averages that noise. Public 0.83812 (TM1 0.83813): OOF +0.0002",
-     "oof": 0.836826,
-     "phase": "3",
-     "public": 0.83812,
-     "role": "bag",
-     "run_id": "13e58789",
-     "state": "scored",
-     "submitted": "2026-12-17 23:15",
-     "tag": "TMb",
-     "twin": "TM1",
-     "verdict": "GATE2 PASS"
-    },
-    {
-     "axis": "blend",
-     "created": "2026-12-16 15:05",
-     "description": "R6: unfitted rank-mean of B6's legs (TE1 TF1 RM5)",
-     "learner": "blend",
-     "one_liner": "0.837148: -0.000035 vs the B6 stack (pred -0.00010 to 0: hit). On 3 strong legs, equal ranks lose almost nothing to the fitted stack. Public 0.83828 (B6 0.83829): -0.00001, sign agrees with OOF",
-     "oof": 0.837148,
-     "phase": "3",
-     "public": 0.83828,
-     "role": "blend",
-     "run_id": "3a26830c",
-     "state": "scored",
-     "submitted": "2026-12-17 23:15",
-     "tag": "R6",
-     "twin": "B6",
-     "verdict": "INFO"
-    },
-    {
-     "axis": "blend",
-     "created": "2026-12-16 15:05",
-     "description": "R13: unfitted rank-mean of B13's 15 legs",
-     "learner": "blend",
-     "one_liner": "0.837071: -0.000188 vs B13 (pred -0.00030 to -0.00005: hit). On 15 mixed legs equal weights dilute; the stack earns its fit here. Public 0.83829 (B13 0.83835): -0.00006, sign agrees with OOF; stack kept",
-     "oof": 0.837071,
-     "phase": "3",
-     "public": 0.83829,
-     "role": "blend",
-     "run_id": "d115c770",
-     "state": "scored",
-     "submitted": "2026-12-17 23:15",
-     "tag": "R13",
-     "twin": "B13",
-     "verdict": "INFO"
-    },
-    {
-     "axis": "calibration",
-     "created": "2026-12-16 15:15",
-     "description": "L3TEIs1: L3TEI at model_seed 1 (LightGBM seed noise on public), oci-free CPU",
-     "learner": "lgb",
-     "one_liner": "0.836341 OOF: -0.000016 vs L3TEI 0.836357 (LightGBM seed floor ~0.00002 OOF). Public vs L3TEI 0.83760 measures the public seed floor. Public 0.83765 vs L3TEI 0.83760: +0.00005 from a seed change alone (OOF -0.000016)",
-     "oof": 0.836341,
-     "phase": "3",
-     "public": 0.83765,
-     "role": "seed",
-     "run_id": "eee2f9b0",
-     "state": "scored",
-     "submitted": "2026-12-17 23:15",
-     "tag": "L3TEIs1",
-     "twin": "L3TEI",
-     "verdict": "INFO"
-    }
-   ]
-  },
-  {
    "date": "2026-12-18",
-   "offset": -1,
+   "offset": -2,
    "slots": [
     {
      "axis": "stack",
@@ -186,7 +95,7 @@
   },
   {
    "date": "2026-12-19",
-   "offset": 0,
+   "offset": -1,
    "slots": [
     {
      "axis": "stack",
@@ -196,10 +105,11 @@
      "one_liner": "0.837226: -0.000033 vs B13 (paired SE 0.000010, 3.3 SE but under the 0.000044 floor). TF1b gets weight +0.070 vs TF1 +0.297 in B13; TD1 absorbs it. Final A stays B13",
      "oof": 0.837226,
      "phase": "3",
+     "public": 0.83839,
      "role": "stack",
      "run_id": "8674def3",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-19 23:15",
      "tag": "B20",
      "twin": "B13",
      "verdict": "FAIL"
@@ -212,10 +122,11 @@
      "one_liner": "0.837193: -0.000066 vs B13 (paired SE 0.000010, 6.6 SE, above the floor): worse. Both bags together lose. Final A stays B13",
      "oof": 0.837193,
      "phase": "3",
+     "public": 0.83834,
      "role": "stack",
      "run_id": "0b34835b",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-19 23:15",
      "tag": "B21",
      "twin": "B13",
      "verdict": "FAIL"
@@ -228,10 +139,11 @@
      "one_liner": "0.836806: +0.000153 over TF1 (pred +0.0002..+0.0005: miss, low). Gate 2 ADD +0.000037, SWAP -0.000021: fail. Averaging seeds improves TF1 alone but not what it adds to the pool",
      "oof": 0.836806,
      "phase": "3",
+     "public": 0.8378,
      "role": "bag",
      "run_id": "701daf7b",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-19 23:15",
      "tag": "TF1b",
      "twin": "TF1",
      "verdict": "GATE2 FAIL"
@@ -244,10 +156,11 @@
      "one_liner": "0.836680 vs TF1 0.836653 (+0.000027; pred +-0.0003: hit). Folds reproduce TF1 fold-for-fold (f2 0.83597 vs 0.83590, f3 0.83711 vs 0.83714): the 0.0012 fold spread is fold difficulty, not seed noise. Gate 2 ADD +0.000049, SWAP -0.000001: fai",
      "oof": 0.83668,
      "phase": "3",
+     "public": 0.83776,
      "role": "seed",
      "run_id": "2a28ca83",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-19 23:15",
      "tag": "TF1s1",
      "twin": "TF1",
      "verdict": "GATE2 FAIL"
@@ -260,10 +173,11 @@
      "one_liner": "0.837236: -0.000023 vs B13 (paired SE 0.000005; under the 0.000044 seed floor). Pred +0..+0.00003: miss low. Bagging one of 7 interchangeable RealMLP legs moves weight around, not signal; B13 stays. Saturday insurance",
      "oof": 0.837236,
      "phase": "3",
+     "public": 0.83832,
      "role": "stack",
      "run_id": "c9b8fcb1",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-19 23:15",
      "tag": "B23",
      "twin": "B13",
      "verdict": "TIE"
@@ -272,23 +186,23 @@
   },
   {
    "date": "2026-12-20",
-   "offset": 1,
+   "offset": 0,
    "slots": [
     {
-     "axis": "",
+     "axis": "gam",
      "created": "2026-12-19 20:03",
      "description": "GA1b: rank-mean of GA1 + GA1s1 (EBM GA2M 2-seed bag)",
      "learner": "blend",
-     "one_liner": "",
+     "one_liner": "0.836313: +0.000014 vs GA1 (pred +0.00003..+0.0001: miss, low). Gate 2 ADD -0.000062, SWAP -0.000068: fail as predicted. EBM seeds barely differ. Dec 20 bank",
      "oof": 0.836313,
-     "phase": "",
-     "role": "",
+     "phase": "3",
+     "role": "bag",
      "run_id": "6e7bd92a",
      "src": "auto",
-     "state": "planned",
+     "state": "tonight",
      "tag": "GA1b",
-     "twin": "",
-     "verdict": ""
+     "twin": "GA1",
+     "verdict": "GATE2 FAIL"
     },
     {
      "axis": "stack",
@@ -301,7 +215,7 @@
      "role": "blend",
      "run_id": "1e6e3262",
      "src": "auto",
-     "state": "planned",
+     "state": "tonight",
      "tag": "B25",
      "twin": "B13",
      "verdict": "TIE"
@@ -317,7 +231,7 @@
      "role": "blend",
      "run_id": "e2751e4a",
      "src": "auto",
-     "state": "planned",
+     "state": "tonight",
      "tag": "B24",
      "twin": "B17",
      "verdict": "TIE"
@@ -333,7 +247,7 @@
      "role": "bag",
      "run_id": "664fe187",
      "src": "auto",
-     "state": "planned",
+     "state": "tonight",
      "tag": "RM5e4b",
      "twin": "RM5e4",
      "verdict": "GATE2 PASS"
@@ -349,7 +263,7 @@
      "role": "seed",
      "run_id": "44735ffa",
      "src": "auto",
-     "state": "planned",
+     "state": "tonight",
      "tag": "RM5e4s1",
      "twin": "RM5e4",
      "verdict": "GATE2 PASS"
@@ -358,6 +272,27 @@
   },
   {
    "date": "2026-12-21",
+   "offset": 1,
+   "slots": [
+    {
+     "state": "open"
+    },
+    {
+     "state": "open"
+    },
+    {
+     "state": "open"
+    },
+    {
+     "state": "open"
+    },
+    {
+     "state": "open"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
    "offset": 2,
    "slots": [
     {
@@ -378,13 +313,7 @@
    ]
   }
  ],
- "queue": [
-  "8674def3",
-  "0b34835b",
-  "701daf7b",
-  "2a28ca83",
-  "c9b8fcb1"
- ],
+ "queue": [],
  "scheduler_utc": "23:15",
- "today": "2026-12-19"
+ "today": "2026-12-20"
 }
