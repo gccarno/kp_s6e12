@@ -72,3 +72,6 @@ ts,gpu,kernels,vm_chains,slots_free,would_fill,tonight,alerts
 2026-12-20 14:00Z,idle,nbc-submit:COMPLETE,,5,5,FB1 FB2 GA1b B25 B24,GPU idle; CPU idle; vm_dec20_fb FAILED; vm_dec20_public_wave1 FAILED
 2026-12-20 16:00Z,idle,nbc-submit:COMPLETE,,5,5,FB1 FB2 GA1b B25 B24,GPU idle; CPU idle; vm_dec20_fb FAILED; vm_dec20_public_wave1 FAILED
 2026-12-20 17:32Z,idle,nbc-submit:COMPLETE,abl,5,5,FB1 FB2 FB3 GA1b B25,GPU idle; vm_dec20_fb FAILED; vm_dec20_public_wave1 FAILED
+2026-12-20 18:00Z,idle,nbc-submit:COMPLETE,abl,5,5,FB1 FB2 FB3 GA1b B25,GPU idle; vm_dec20_fb FAILED; vm_dec20_public_wave1 FAILED
+2026-12-20 20:00Z,idle,nbc-submit:COMPLETE,abl,5,5,FB1 FB2 FB3 GA1b B25,GPU idle; vm_dec20_fb FAILED; vm_dec20_public_wave1 FAILED
+2026-12-20 20:03Z,idle,nbc-submit:COMPLETE,abl,5,5,FB1 FB2 FB3 GA1b B25,GPU idle; vm_dec20_fb FAILED; vm_dec20_public_wave1 FAILED

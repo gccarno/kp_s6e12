@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-20 17:40 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP4 Dec 23 · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-20 20:05 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP4 Dec 23 · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -31,10 +31,14 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 - **FB3** (FB1 + 114 models whose fold split I couldn't verify): +0.000025 vs FB1 (under 1 SE). Alignment doesn't measurably matter, and there's no leak signal. FB1 stays the candidate because it's the smaller, verified pool.
 
 **Tonight (Dec 20 23:15Z):** FB1 FB2 FB3 GA1b B25 (5/5).
-**Monday (Dec 21 23:15Z), building now on the VM:** four ablations, each FB1 minus one source bank (FB1d super-bank, FB1a amanatar, FB1r areebbb, FB1n noir1112), and FB5 (B13's legs + a single rank-mean of the public models). They show whether FB1's gain hangs on one source (a risk for Final B), and whether a 16-weight stack does as well as the 206-weight one; if it does, the simpler one wins. A VM chain queues them at 00:05Z.
+**Monday (Dec 21 23:15Z): 5/5, built; a VM chain queues them at 00:05Z.** The ablations (README 2026-12-20 e), each measured against FB1:
+- **FB1d** (without the super-bank) −0.000311: that one bank carries 56% of FB1's gain. Concentration is the risk to name at CP4.
+- **FB1a** (without amanatar) −0.000101: amanatar is load-bearing.
+- **FB1r / FB1n** (without areebbb / noir1112) ≈ 0: neither adds anything.
+- **FB5** (B13 + one averaged public leg) −0.000540: only +0.000017 over B13. FB1's gain needs the stack to weight each public model separately, so **FB1 stays the Final B candidate**.
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
 **GPU week Dec 19–25:** ~12.3 / 30 h used; resets Dec 26 00:00 UTC. Phase 4 needs no GPU.
-**Public rank:** 865 / 2346 · best 0.83839 (B20) · #100 0.83924 · #1 0.84242.
+**Public rank:** 867 / 2361 (top 37%) · best 0.83839 (B20) · #100 0.83924 · #1 0.84256.
 
 **Phase 3 verdict so far:** 8 families have failed Gate 2 by about −0.0001: FT, NODE, TabR, two GAMs, and TabPFN twice. The pool already carries the nearly additive structure plus the income lookup. Remaining gains are in Final-A hardening (seed bags, stack vs rank-mean) and Phase 4 (public pool). CP3 is Dec 19 and can come earlier.
 

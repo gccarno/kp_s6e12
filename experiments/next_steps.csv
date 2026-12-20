@@ -7,7 +7,7 @@ Dec 23,phase,CHECKPOINT,CP4: Final B frozen; Dec 24-26 banked
 Dec 20,public_pool,DONE,"Wave 1 (8 datasets, 3.0 GB) on the VM; audit 555 -> 305 usable (tier A 191 fold-verified, B 114 unverified)"
 Dec 20,public_pool,DONE,"FB1 0.837815 (+0.000556 vs B13, 11 SE): Final B candidate. FB2 0.837796 (public only). FB3 0.837841 = FB1 +0.000025 (alignment doesn't matter)"
 Dec 20 23:15Z,submissions,PLANNED,"5/5 queued: FB1 FB2 FB3, then GA1b B25 on auto-fill"
-Dec 20 17:30Z-19Z,public_pool,RUNNING,VM chain vm_dec21_ablations: FB1d/FB1a/FB1r/FB1n (FB1 minus one source) + FB5 (B13 legs + rank-mean public leg)
+Dec 20 17:30Z-19Z,public_pool,DONE,"FB1d -0.000311 (super-bank = 56% of gain), FB1a -0.000101, FB1r/FB1n ~0, FB5 -0.000540 vs FB1: FB1 stays Final B cand."
 Dec 21 00:05Z,submissions,PLANNED,Chain enqueues Monday's 5: FB1d FB5 FB1r FB1a FB1n (Dec 21 23:15Z)
 Dec 21 00:30Z,checkin,PLANNED,Public read of FB1/FB2/FB3 (signs only; public SD 0.00022)
 Dec 22,public_pool,PLANNED,Wave 2 datasets (needs your OK for the downloads); Final B shortlist

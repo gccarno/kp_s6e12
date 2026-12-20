@@ -1111,3 +1111,23 @@ Tier-A members by source: dariushafshar super-bank 152, amanatar 19, areebbb 17,
 Mechanism: the ablations measure each source's marginal contribution at the fixed C. FB5 separates "the public pool's mean signal" from "the stack picking members". None of them can become Final B by public score; public reads only check signs.
 
 All five are built tonight on the VM with NOSUBMIT notes, so tonight's auto-fill skips them. A VM tmux chain enqueues them at 00:05Z Dec 21, so they take Monday's slots.
+
+### 2026-12-20 (e): Monday's ablations, read (20:03Z fill guard)
+
+Paired SE vs FB1 in brackets. FB1 = 0.837815, +0.000556 over B13.
+
+| run | OOF | vs FB1 | vs B13 | prediction | read |
+|---|---|---|---|---|---|
+| FB1d (no super-bank) | 0.837504 | −0.000311 (0.000039, 8 SE) | +0.000245 | −0.0002..−0.0004: **hit** | the super-bank carries 56% of the gain. FB1d keeps 44%, short of the 2/3 bar: **the gain is concentrated in one source** |
+| FB1a (no amanatar) | 0.837715 | −0.000101 (0.000018, 5.6 SE) | +0.000456 | ±0.00005: **miss** | amanatar is load-bearing. Its 19 tier-A members are not just re-hosts of super-bank models |
+| FB1r (no areebbb) | 0.837819 | +0.000004 (0.000008) | +0.000560 | −0.00002..−0.00008: **miss** | adds nothing: its GA2M/RealMLP signal is already in the pool |
+| FB1n (no noir1112) | 0.837817 | +0.000001 (0.000006) | +0.000558 | ±0.00002: hit | adds nothing; serves as the public-noise control |
+| FPA (rank-mean of 191 tier A) | 0.837077 | n/a | n/a | n/a | a strong single: above every leg of ours (RM5e4 0.836734) |
+| FB5 (B13 + FPA as one leg) | 0.837276 | −0.000540 (0.000048) | +0.000017 (0.000003) | recovers < 1/2: **hit** (3%) | the gain needs per-member weights. One averaged public leg is nearly collinear with B13's own legs |
+
+**What it means for CP4.**
+- FB1 stays the Final B candidate. FB5's simpler shape loses 11 SE, so the "take the simpler one" rule does not apply.
+- Concentration is the risk to name. Over half the gain rides on one dataset's 152 members, so a hidden problem in that bank would hit Final B hard. The super-bank's own member table marks these 152 "exact" fold matches, and FB3 showed no alignment sensitivity, so there's no evidence of a problem; the risk is only that it rests on one bank.
+- Two hedge options for CP4: FB1 as is, or FB1r/FB1n-style pruning, which changes nothing. Final A (B13, ours-only) already covers the "public bank is wrong" scenario, which is the reason for the A/B split.
+
+Monday (Dec 21 23:15Z) submits all five stacks. Their public reads check signs only (public SD 0.00022), and FB1d vs FB1 (−0.00031) is the only gap big enough to perhaps show.
