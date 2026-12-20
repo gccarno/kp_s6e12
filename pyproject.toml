@@ -16,6 +16,7 @@ dependencies = [
     "catboost==1.2.10",
     "kaggle==2.2.3",
     "interpret-core==0.7.3",
+    "pyarrow>=26.0.1",
 ]
 
 [dependency-groups]
