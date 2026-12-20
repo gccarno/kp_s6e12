@@ -1002,3 +1002,54 @@ Tonight 5/5 queued (B20 B21 TF1b TF1s1 B23). Dec 20 had 4 banked, so one cheap l
 | TF1s1 vs TF1 | +0.000027 | 0.83776 | +0.00016 |
 
 B20 is our best public score, yet it is 3.3 paired SE *below* B13 on OOF. A +0.00004 public gap is a fifth of the paired public SD (0.00022), so it is the kind of public-only effect the playbook says never to act on (S6E11: two public tie-breaks cost ~0.0003 private each). Final A stays B13. The single-leg reads (TF1b, TF1s1 above TF1) agree in sign with OOF. Rank 824/2271.
+
+### 2026-12-20 (b): CHECKPOINT 3 approved; Phase 4 plan (public pool + Final B)
+
+**CP3 approved by the user (Dec 20, before the 12:00 UTC default).**
+- D1: Final A = the B13 recipe, frozen. OOF 0.837259, public 0.83835.
+- D2: Phase 4 starts now. CP4 is Dec 23.
+- D3: superseded; the GPU went to gpu12.
+
+**Why a public pool.** Every probe in Phase 3 stopped clearing Gate 2 against B13: new families, seed bags, meta-stacks. The one outside leg we ever tested, the public RealMLP, cleared it by 7 SD (Step 1b). The public top (0.839+) are nested stacks over hundreds of public OOF banks. The 0.0007 gap to #100 is breadth of the pool, not a missing feature. S6E9 and S6E11 both found public OOF/test *pairs* safe and worth ~+0.0001 to +0.0003 private when they enter fold-aligned with a manifest. Public *scores* or submission files are a different matter: banked public submissions evaporated in S6E7, and a public-only top collapsed in S6E11. Final A stays ours-only, so the A/B hedge costs nothing.
+
+**Inventory (Dec 20).** About 40 public S6E12 OOF/test datasets, from 3 MB to 1.7 GB.
+
+| wave | dataset | size | what it claims |
+|---|---|---|---|
+| 1 | dariushafshar/s6e12-oof-super-bank | 1.69 GB | 393 models, one split |
+| 1 | georgymamarin/s6e12-oof-test-predictions-16-models-one-split | 345 MB | 55 models, one split |
+| 1 | areebbb/s6e12-screened-ga2m-token-realmlp-oof | 205 MB | 21 own models (GA2M, RealMLP, TE-GBDT) |
+| 1 | amanatar/s6e12-5fold-canonical-oof-bank | 179 MB | 5-fold canonical bank |
+| 1 | dimitriostsiakoulias/s6e12-attrition-oof-test-predictions | 127 MB | 23 models |
+| 1 | noir1112/s6e12-attrition-oof-and-test-prediction-bank | 112 MB | prediction bank (updated Dec 19) |
+| 1 | masayakawamata/s6e12-gpt2-small-five-fold-predictions | 26 MB | GPT-2 small, 5 folds (an LM family, like TF1) |
+| 1 | lucifer19/golden-signal-s6e12-members | 10 MB | members behind a top public stack |
+| 2 | the ~30 smaller banks (superduperspacezebra, jinusun, monya1, zhurunda, aphoristicartist, …) | 3–390 MB each | specialised members; many likely re-hosted inside the wave-1 super-banks |
+
+Wave 1 totals ~2.7 GB. It goes to the VM (data/public/, gitignored; 43 GB free), not the laptop. Downloads are untrusted data: .npy files load with allow_pickle=False, and nothing in them is executed.
+
+**Audit (`public_lib.py audit`, the S6E10/S6E11 rules), per OOF/test pair:**
+- Shape and values: shape 699,689 / 299,867 and finite values.
+- **Fold alignment:** the member must be StratifiedKFold(5, shuffle, seed 42) on our id order, checked against a shipped fold file where there is one. 10-fold or unverified members are kept out of FB1 and tested only in the twin FB3.
+  - Why it matters: a stacker fitted on our folds over a member whose OOF came from other folds sees rows whose member prediction was trained with their fold-mates. That makes the stack's OOF optimistic.
+- **LEAK:** solo OOF > 0.8380, set just above the best honest public single seen (GIRAFFE 0.836980) and our best (RM5e4 0.836734).
+- **META:** names that say stack, blend, ensemble or submission are excluded. A stack of other members double-counts them.
+- **Near-copies:** rank correlation > 0.999 with a stronger kept member. In S6E10, 181 of 340 OOFs in one library were near-copies.
+
+**Final B candidates (pre-registered; recipe pinned at C 0.01, no tuning on OOF).**
+
+| run | what | prediction | gate |
+|---|---|---|---|
+| FB1 | nested L2 logit stack, C 0.01: B13's 15 legs + all kept, fold-aligned public members | +0.0003 to +0.0008 OOF over B13 | becomes Final B if Δ > 2 paired SE and ≥ 0.000044. Δ > 0.0015 means suspected leak: audit before any submit |
+| FB2 | the same over the kept public members only | below FB1 | diagnostic: FB1 − FB2 is what our own legs add on top of the public pool |
+| FB3 | FB1 plus the 10-fold / unverified-fold members | inside ±0.0001 of FB1 if alignment doesn't matter | alignment twin. If FB3 beats FB1 by more than the floor, treat it as leakage, not gain |
+
+After FB1, bank ablations (FB1 minus each source dataset) show which sources carry the gain. The stack is never re-tuned on OOF (S6E11: C 0.1 lost on private in 8 of 8 twins).
+
+**Compute.** A few hundred legs × 700k rows go into float32 memmaps (`pack_pool.py`, ~4 MB per leg). The nested stack runs on the VM (11 GB RAM, 2 cores), or as `burst_meta.py` in a Kaggle CPU kernel if it is too slow.
+
+**Timeline.**
+- **Dec 20:** wave-1 download, audit and manifest (needs the user's OK for the downloads). Tonight's slots stay on our auto-fill (GA1b B25 B24 RM5e4b RM5e4s1).
+- **Dec 21:** import the kept members; build FB1, FB2 and FB3; queue them for Dec 21.
+- **Dec 22:** bank ablations and wave 2.
+- **Dec 23, CP4:** freeze Final B. Dec 24–26 banked.

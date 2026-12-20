@@ -124,3 +124,6 @@ TF1s1f2,3,lm,TF1f2,component,DONE,"fold 2 of TF1s1: 0.835974 vs TF1f2 0.835902 (
 TF1s1f3,3,lm,TF1f3,component,DONE,"fold 3 of TF1s1: 0.837114 vs TF1f3 0.837144 (-0.000030, seed noise)"
 TF1s1f4,3,lm,TF1f4,component,DONE,"fold 4 of TF1s1: 0.836506 vs TF1f4 0.836483 (+0.000023, seed noise)"
 GA1b,3,gam,GA1,bag,GATE2 FAIL,"0.836313: +0.000014 vs GA1 (pred +0.00003..+0.0001: miss, low). Gate 2 ADD -0.000062, SWAP -0.000068: fail as predicted. EBM seeds barely differ. Dec 20 bank"
+FB1,4,public_pool,B13,final_b,PLANNED,"PRE-REG: nested L2 C 0.01 of B13's 15 legs + kept fold-aligned public members. Pred +0.0003..+0.0008 OOF over B13; Final B if > 2 SE and >= 0.000044; > 0.0015 = suspected leak"
+FB2,4,public_pool,FB1,diagnostic,PLANNED,"PRE-REG: FB1 over public members only. FB1 - FB2 = what our legs add to the public pool"
+FB3,4,public_pool,FB1,diagnostic,PLANNED,"PRE-REG: FB1 + 10-fold / unverified-fold members (alignment twin). Pred within +-0.0001 of FB1; a gain above the floor = leakage, not signal"

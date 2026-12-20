@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-20 00:35 UTC · PHASE 3 done: every new family and every seed bag ties or loses in the stack; Final A = B13 · CP3 awaiting approval · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-20 01:30 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP4 Dec 23 · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -27,7 +27,7 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 
 **Tonight (Dec 20 23:15Z):** 5/5 banked on auto-fill: GA1b B25 B24 RM5e4b RM5e4s1. If Phase 4 starts at 12:00Z, its first public-pool stacks get queued ahead of these.
 
-**CP3 is ready for you** (README 2026-12-18 b, updated 2026-12-19 c). D1: freeze Final A = B13 recipe (now confirmed: B20/B21 lost). D2: start Phase 4 (public pool + Final B). D3: superseded, the GPU went to gpu12. Defaults apply Dec 20 12:00 UTC.
+**CP3 approved (Dec 20).** Final A = B13 recipe, frozen. **Phase 4 plan** (README 2026-12-20 b): download 8 public OOF/test banks (~2.7 GB) to the VM → audit (fold alignment, leak > 0.8380, meta, near-copies) → FB1 = B13 legs + kept public members at C 0.01 (pred +0.0003..+0.0008 OOF), FB2 public-only, FB3 alignment twin → Final B at CP4 Dec 23. **Waiting on your OK for the downloads.**
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
 **GPU week Dec 19–25:** ~0.8 / 30 h used (TF1s1f2 + f3 running since 00:10Z; f4 next, ~12 h total); resets Dec 26 00:00 UTC.
 **Public rank:** 824 / 2271 · best 0.83839 (B20) · #100 0.83913 · #1 0.84203.
