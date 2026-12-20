@@ -370,6 +370,8 @@ def cmd_disagree(ref, keys):
 
 
 def cmd_write(keys, tag, description, notes):
+    global _NOCACHE
+    _NOCACHE = len(keys) > 100  # wide public pools: don't hold every leg in memory
     check_aligned(keys)
     archive(keys, tag, description, notes, oof=blend_oof(keys), test=blend_test(keys),
             method="rank_mean")

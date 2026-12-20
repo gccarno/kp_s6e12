@@ -1077,3 +1077,37 @@ The user approved the downloads. All 8 datasets are on the VM: 3.0 GB under data
 - So alignment comes from provenance (`public_tiers.py`). FB1 takes tier A only; FB3 adds tier B.
 
 The best tier-A single is 0.837002 (a RealMLP); the best of ours is RM5e4 at 0.836734. An honest public single sits where ours do, which is what the LEAK and stack thresholds assume.
+
+### 2026-12-20 (d): FB1/FB2/FB3 results; Monday's 5 pre-registered (source ablations + a rank-mean twin)
+
+**Results (all nested L2 logit stacks, C 0.01, B13's paired SE as the yardstick):**
+
+| run | legs | OOF | vs B13 | vs FB1 | verdict |
+|---|---|---|---|---|---|
+| FB1 | 15 ours + 191 tier A | 0.837815 | +0.000556 (SE 0.000049) | n/a | **PASS: Final B candidate.** Inside the +0.0003..+0.0008 prediction; under the 0.0015 leak line |
+| FB2 | 191 tier A only | 0.837796 | +0.000537 | −0.000019 (SE 0.000013) | INFO: our 15 legs add ~+0.00002 on top of the public pool (1.5 SE, below the floor) |
+| FB3 | FB1 + 114 tier B | 0.837841 | +0.000582 (SE 0.000057) | +0.000025 (SE 0.000027) | INFO: inside ±0.0001 as predicted. Alignment doesn't measurably matter, and there's no leak signal. FB1 stays the candidate: OOF can't separate them, and the smaller, fold-verified pool is the safer choice |
+
+Test-side check: rank correlation with B13's test predictions is 0.9984 (FB1), 0.9982 (FB2) and 0.9981 (FB3). These are the same sizes as the OOF correlations (0.9978 / 0.9976 / 0.9972), so the public members behave the same on test as on OOF.
+
+**Two infra fixes along the way.**
+- `blend.py stack` skips its leg cache above 100 legs and builds X column by column. FB3's 320 legs had been OOM-killed (11.7 GB RSS on the 11 GB VM). B6 still reproduces 0.837183.
+- `vm_sync` dropped every public member row: their `p+7hex` run_ids failed its well-formed filter. It now keeps them on the VM (`merge --keep-public`); pulls to the laptop still skip them.
+
+**Tonight (Dec 20 23:15Z):** FB1, FB2 and FB3 are queued, followed by GA1b and B25 on auto-fill. B24 stays banked.
+
+**Monday (Dec 21 23:15Z), pre-registered.** The ablations from the Dec 22 plan move up a day, because FB1 is ready now. Each run is FB1's recipe with one input changed.
+
+Tier-A members by source: dariushafshar super-bank 152, amanatar 19, areebbb 17, noir1112 3.
+
+| run | what | hypothesis / prediction | gate / use |
+|---|---|---|---|
+| FB1d | FB1 minus the dariushafshar super-bank (54 legs left) | the super-bank carries most of the gain: −0.0002 to −0.0004 vs FB1 | if FB1d keeps ≥ 2/3 of FB1's gain over B13, the gain isn't one source. That's the concentration-risk check for CP4 |
+| FB1a | FB1 minus amanatar (187) | small source largely re-hosted in the super-bank: within ±0.00005 of FB1 | outside ±2 SE means the source is load-bearing; audit it before CP4 |
+| FB1r | FB1 minus areebbb (189) | its GA2M/token-RealMLP families may be unique: −0.00002 to −0.00008 | same |
+| FB1n | FB1 minus noir1112 (203) | 3 members: within ±0.00002 | same; also a public-noise control, since FB1n ≈ FB1 |
+| FB5 | B13's 15 legs + **one** leg FPA = rank-mean of the 191 tier-A members | the stack's per-member weights matter: FB5 recovers < 1/2 of FB1's gain over B13 | if FB5 is within 2 paired SE of FB1, prefer FB5 as Final B: 16 weights instead of 206, same OOF, less to overfit (playbook: take the simpler one) |
+
+Mechanism: the ablations measure each source's marginal contribution at the fixed C. FB5 separates "the public pool's mean signal" from "the stack picking members". None of them can become Final B by public score; public reads only check signs.
+
+All five are built tonight on the VM with NOSUBMIT notes, so tonight's auto-fill skips them. A VM tmux chain enqueues them at 00:05Z Dec 21, so they take Monday's slots.

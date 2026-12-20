@@ -124,6 +124,12 @@ TF1s1f2,3,lm,TF1f2,component,DONE,"fold 2 of TF1s1: 0.835974 vs TF1f2 0.835902 (
 TF1s1f3,3,lm,TF1f3,component,DONE,"fold 3 of TF1s1: 0.837114 vs TF1f3 0.837144 (-0.000030, seed noise)"
 TF1s1f4,3,lm,TF1f4,component,DONE,"fold 4 of TF1s1: 0.836506 vs TF1f4 0.836483 (+0.000023, seed noise)"
 GA1b,3,gam,GA1,bag,GATE2 FAIL,"0.836313: +0.000014 vs GA1 (pred +0.00003..+0.0001: miss, low). Gate 2 ADD -0.000062, SWAP -0.000068: fail as predicted. EBM seeds barely differ. Dec 20 bank"
-FB1,4,public_pool,B13,final_b,PLANNED,"PRE-REG: nested L2 C 0.01 of B13's 15 legs + kept fold-aligned public members. Pred +0.0003..+0.0008 OOF over B13; Final B if > 2 SE and >= 0.000044; > 0.0015 = suspected leak"
-FB2,4,public_pool,FB1,diagnostic,PLANNED,"PRE-REG: FB1 over public members only. FB1 - FB2 = what our legs add to the public pool"
-FB3,4,public_pool,FB1,diagnostic,PLANNED,"PRE-REG: FB1 + 10-fold / unverified-fold members (alignment twin). Pred within +-0.0001 of FB1; a gain above the floor = leakage, not signal"
+FB1,4,public_pool,B13,final_b,PASS (Final B cand.),"0.837815: +0.000556 vs B13 (paired SE 0.000049, 11 SE; pred +0.0003..+0.0008: hit; under the 0.0015 leak line). 206 legs: B13 15 + 191 fold-verified public. All 305 public test files match their OOF scale (sd ratio 0.93-1.02), so the plain logit stack is safe on test"
+FB2,4,public_pool,FB1,diagnostic,INFO,0.837796: +0.000537 vs B13. Public tier A only; FB1 - FB2 = +0.000019 = what our 15 legs add on top of 191 public members
+FB3,4,public_pool,FB1,diagnostic,INFO,"0.837841: +0.000025 vs FB1 (SE 0.000027), +0.000582 vs B13. Inside the predicted +-0.0001: fold alignment doesn't measurably matter, no leak signal. FB1 stays the candidate (smaller, fold-verified pool; OOF can't separate)"
+FB1d,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 minus dariushafshar super-bank (152). Pred -0.0002..-0.0004 vs FB1; keeps >= 2/3 of FB1's gain = gain not concentrated
+FB1a,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 minus amanatar (19). Pred within +-0.00005 of FB1
+FB1r,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 minus areebbb (17). Pred -0.00002..-0.00008 vs FB1
+FB1n,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 minus noir1112 (3). Pred within +-0.00002; public-noise control
+FPA,4,public_pool,FB2,component,RUNNING,component: rank-mean of the 191 tier-A public members (leg of FB5)
+FB5,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: B13 15 legs + FPA (one rank-mean public leg). Pred recovers < 1/2 of FB1's gain; within 2 SE of FB1 = prefer FB5 (simpler)
