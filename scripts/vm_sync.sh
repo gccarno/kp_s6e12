@@ -23,7 +23,7 @@ if ! git pull -q --ff-only; then
   echo "VM_SYNC FAILED: git pull --ff-only refused (runs.csv restored)" >&2; exit 1
 fi
 if [ "$had" = 1 ]; then
-  if [ -f experiments/runs.csv ]; then python scripts/sync_runs.py merge "$BAK"; else cp "$BAK" experiments/runs.csv; fi
+  if [ -f experiments/runs.csv ]; then python scripts/sync_runs.py merge "$BAK" --keep-public; else cp "$BAK" experiments/runs.csv; fi
 fi
 dirty="$(git status --porcelain --untracked-files=no | grep -v ' experiments/runs.csv$' || true)"
 if [ -n "$dirty" ]; then

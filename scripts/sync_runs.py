@@ -35,23 +35,37 @@ def well_formed(r):
     return bool(re.fullmatch(r"[0-9a-f]{8}", rid)) and r.get("preds_dir") == f"experiments/preds/{rid}"
 
 
-def plan_merge(local, other, only=None):
+def public_row(r):
+    """Imported public members (public_lib.py import): run_id "p" + 7 hex. They live on the VM
+    only (Final B stacks are built there); the laptop never pulls their ~30 MB preds dirs."""
+    rid = r.get("run_id", "")
+    return bool(re.fullmatch(r"p[0-9a-f]{7}", rid)) and r.get("preds_dir") == f"experiments/preds/{rid}"
+
+
+def plan_merge(local, other, only=None, keep_public=False):
     """Returns (rows to append, {run_id: {col: value}} fills). Pure, so it can be tested."""
     have = {r["run_id"]: r for r in local}
-    append, fills = [], {}
+    append, fills, n_public = [], {}, 0
     for r in other:
         rid = r.get("run_id", "")
         if only is not None and rid not in only:
             continue
         if not well_formed(r):
-            print(f"  skip malformed row {rid!r}")
-            continue
+            if public_row(r):
+                if not keep_public:
+                    n_public += 1
+                    continue
+            else:
+                print(f"  skip malformed row {rid!r}")
+                continue
         if rid not in have:
             append.append(r)
             continue
         f = {c: r[c] for c in FILL if (r.get(c) or "").strip() and not (have[rid].get(c) or "").strip()}
         if f:
             fills[rid] = f
+    if n_public:
+        print(f"  {n_public} public member row(s) left on the VM (not merged here)")
     return append, fills
 
 
@@ -60,8 +74,8 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
-def merge(path, only=None):
-    append, fills = plan_merge(runlog.read_rows(), read_csv(path), only)
+def merge(path, only=None, keep_public=False):
+    append, fills = plan_merge(runlog.read_rows(), read_csv(path), only, keep_public)
     for r in append:
         runlog.append_run_row({k: v for k, v in r.items() if v is not None})
         print(f"  + {r['run_id']} {r.get('run_tag', '')}")
@@ -113,13 +127,15 @@ def main():
     m = sub.add_parser("merge")
     m.add_argument("path")
     m.add_argument("--only", nargs="+", default=None)
+    m.add_argument("--keep-public", action="store_true",
+                   help="also merge public member rows (vm_sync.sh: they must survive a pull on the VM)")
     a = ap.parse_args()
     if a.cmd == "pull":
         pull()
     elif a.cmd == "push":
         push(a.runs)
     else:
-        merge(a.path, set(a.only) if a.only else None)
+        merge(a.path, set(a.only) if a.only else None, a.keep_public)
 
 
 if __name__ == "__main__":
