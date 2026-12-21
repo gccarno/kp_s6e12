@@ -1131,3 +1131,43 @@ Paired SE vs FB1 in brackets. FB1 = 0.837815, +0.000556 over B13.
 - Two hedge options for CP4: FB1 as is, or FB1r/FB1n-style pruning, which changes nothing. Final A (B13, ours-only) already covers the "public bank is wrong" scenario, which is the reason for the A/B split.
 
 Monday (Dec 21 23:15Z) submits all five stacks. Their public reads check signs only (public SD 0.00022), and FB1d vs FB1 (−0.00031) is the only gap big enough to perhaps show.
+
+### 2026-12-21: public read of FB1–FB5; plan for Dec 22–23 (pre-registered)
+
+**Public scores (B13 = 0.83835).**
+
+| run | OOF Δ vs FB1 | public | public Δ vs FB1 | sign agrees? |
+|---|---|---|---|---|
+| FB1 | n/a (+0.000556 vs B13) | **0.83880** | n/a (+0.00045 vs B13) | yes: our best public, +2 SD over B13 |
+| FB2 | −0.000019 | 0.83876 | −0.00004 | yes (noise) |
+| FB3 | +0.000025 | 0.83874 | −0.00006 | no (noise; both inside 1 SD) |
+| FB1d | −0.000311 | 0.83852 | −0.00028 | **yes, at the same size** |
+| FB1a | −0.000101 | 0.83886 | +0.00006 | no (inside 1 SD) |
+| FB1r / FB1n | ~0 | 0.83884 / 0.83879 | +0.00004 / −0.00001 | n/a (noise control) |
+| FB5 | −0.000540 | 0.83836 | −0.00044 | **yes**: FB5 = B13 on both |
+| B25 / GA1b | n/a | 0.83833 / 0.83755 | n/a | n/a |
+
+The two large OOF gaps (FB1 vs B13, FB1d vs FB1) show up on public at almost the same size. Small gaps are noise, as expected. So the public members are not leaking into OOF: a leak would inflate OOF and not public.
+
+**Where the super-bank's 56% comes from.** The 152 super-bank tier-A members re-host 25 authors: georgymamarin 34, dimitriostsiakoulias 22, qiuqiuh 20, sametsssx 9, and 21 others with 67 between them. If the gain is spread over authors, the "one source" concentration is a hosting artefact. If one author carries it, that author is the real single point of failure.
+
+**Dec 22 slots (5), pre-registered.** Each is FB1 minus one author group inside the super-bank (same C 0.01, same everything else):
+
+| run | removes | prediction | use |
+|---|---|---|---|
+| FB1g | georgymamarin (34) | −0.00005..−0.00015 | sum of the five ≈ FB1d's −0.000311 if groups don't overlap. Any one group ≥ 2/3 of −0.000311 = that author is the concentration. All < 1/3 = spread, so the risk is a hosting artefact |
+| FB1t | dimitriostsiakoulias (22) | −0.00003..−0.0001 | same |
+| FB1q | qiuqiuh (20) | −0.00003..−0.0001 | same |
+| FB1s | sametsssx (9) | −0.00001..−0.00006 | same |
+| FB1o | the other 67 super-bank members | −0.00005..−0.00015 | same |
+
+**Dec 23 slots (5): Final B robustness, read at CP4.**
+
+| run | what | prediction | gate / use |
+|---|---|---|---|
+| FB7 | FB1 with rank-logit inputs (`--rank-logit`) | ±0.00003 vs FB1 | test-scale robustness twin. A tie confirms the plain logit stack. If it wins by > 2 SE, prefer it: it's immune to OOF/test scale drift |
+| FB8 | FB1 + every other full-data single of ours (OOF ≥ 0.835, not per-fold components) | 0..+0.00005 vs FB1 | becomes the Final B candidate only if > 2 SE and ≥ 0.000044 over FB1. Else FB1 stays (fewer legs) |
+| FB1p | FB1 minus areebbb + noir1112 (the two zero-contributors) | ±0.00002 vs FB1 | the "simpler" twin; with a tie, CP4 prefers whichever has fewer legs |
+| B24, RM5e4b | banked Final-A seed variants | n/a | fillers. If the user approves wave 2, they give their slots to FB6 (FB1 + wave-2 tier A) |
+
+**Dec 24–26 (15, banked by CP4)** get planned at CP4 from these results. The default is wave-2 variants if approved, else the FB1 confirmations above, then the remaining auto-fill bank.

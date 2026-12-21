@@ -119,17 +119,25 @@ B21,3,stack,B13,stack,FAIL,"0.837193: -0.000066 vs B13 (paired SE 0.000010, 6.6 
 TF1s1f0,3,lm,TF1f0,component,DONE,"fold 0 of TF1s1: 0.836909 vs TF1f0 0.836789 (+0.000120, seed noise)"
 TF1s1f1,3,lm,TF1f1,component,DONE,"fold 1 of TF1s1: 0.836931 vs TF1f1 0.837006 (-0.000075, seed noise)"
 B24,3,stack,B17,blend,TIE,0.837224: -0.000035 vs B13 (paired SE 0.000009; below the 0.000044 floor). Pred tie: hit. Both bags together still just reshuffle weight. Saturday auto-fill bank
-B25,3,stack,B13,blend,TIE,"0.837278: +0.000019 vs B13 (paired SE 0.000008, 2.4 SE but below the 0.000044 seed floor, so no replacement). Pred tie: hit. Best OOF stack so far by a hair. Saturday auto-fill bank"
+B25,3,stack,B13,blend,TIE,"0.837278: +0.000019 vs B13 (paired SE 0.000008, 2.4 SE but below the 0.000044 seed floor, so no replacement). Pred tie: hit. Best OOF stack so far by a hair. Saturday auto-fill bank; public 0.83833"
 TF1s1f2,3,lm,TF1f2,component,DONE,"fold 2 of TF1s1: 0.835974 vs TF1f2 0.835902 (+0.000072, seed noise)"
 TF1s1f3,3,lm,TF1f3,component,DONE,"fold 3 of TF1s1: 0.837114 vs TF1f3 0.837144 (-0.000030, seed noise)"
 TF1s1f4,3,lm,TF1f4,component,DONE,"fold 4 of TF1s1: 0.836506 vs TF1f4 0.836483 (+0.000023, seed noise)"
-GA1b,3,gam,GA1,bag,GATE2 FAIL,"0.836313: +0.000014 vs GA1 (pred +0.00003..+0.0001: miss, low). Gate 2 ADD -0.000062, SWAP -0.000068: fail as predicted. EBM seeds barely differ. Dec 20 bank"
+GA1b,3,gam,GA1,bag,GATE2 FAIL,"0.836313: +0.000014 vs GA1 (pred +0.00003..+0.0001: miss, low). Gate 2 ADD -0.000062, SWAP -0.000068: fail as predicted. EBM seeds barely differ. Dec 20 bank; public 0.83755"
 FB1,4,public_pool,B13,final_b,PASS (Final B cand.),"0.837815: +0.000556 vs B13 (paired SE 0.000049, 11 SE; pred +0.0003..+0.0008: hit; under the 0.0015 leak line). 206 legs: B13 15 + 191 fold-verified public. All 305 public test files match their OOF scale (sd ratio 0.93-1.02), so the plain logit stack is safe on test"
 FB2,4,public_pool,FB1,diagnostic,INFO,0.837796: +0.000537 vs B13. Public tier A only; FB1 - FB2 = +0.000019 = what our 15 legs add on top of 191 public members
-FB3,4,public_pool,FB1,diagnostic,INFO,"0.837841: +0.000025 vs FB1 (SE 0.000027), +0.000582 vs B13. Inside the predicted +-0.0001: fold alignment doesn't measurably matter, no leak signal. FB1 stays the candidate (smaller, fold-verified pool; OOF can't separate)"
-FB1d,4,public_pool,FB1,diagnostic,INFO,"0.837504: -0.000311 vs FB1 (8 SE), +0.000245 vs B13. Super-bank carries 56% of FB1's gain (pred -0.0002..-0.0004: hit); gain concentrated in one source"
-FB1a,4,public_pool,FB1,diagnostic,INFO,0.837715: -0.000101 vs FB1 (5.6 SE). amanatar load-bearing (pred +-0.00005: miss)
-FB1r,4,public_pool,FB1,diagnostic,INFO,0.837819: +0.000004 vs FB1. areebbb adds nothing (pred small loss: miss)
+FB3,4,public_pool,FB1,diagnostic,INFO,"0.837841: +0.000025 vs FB1 (SE 0.000027), +0.000582 vs B13. Inside the predicted +-0.0001: fold alignment doesn't measurably matter, no leak signal. FB1 stays the candidate (smaller, fold-verified pool; OOF can't separate); public 0.83874"
+FB1d,4,public_pool,FB1,diagnostic,INFO,"0.837504: -0.000311 vs FB1 (8 SE), +0.000245 vs B13. Super-bank carries 56% of FB1's gain (pred -0.0002..-0.0004: hit); gain concentrated in one source; public 0.83852"
+FB1a,4,public_pool,FB1,diagnostic,INFO,0.837715: -0.000101 vs FB1 (5.6 SE). amanatar load-bearing (pred +-0.00005: miss); public 0.83886
+FB1r,4,public_pool,FB1,diagnostic,INFO,0.837819: +0.000004 vs FB1. areebbb adds nothing (pred small loss: miss); public 0.83884
 FB1n,4,public_pool,FB1,diagnostic,INFO,0.837817: +0.000001 vs FB1. noir1112 adds nothing (pred: hit); public-noise control
 FPA,4,public_pool,FB2,component,LEG,0.837077: rank-mean of 191 tier-A members; stronger than any single of ours
 FB5,4,public_pool,FB1,diagnostic,FAIL,"0.837276: -0.000540 vs FB1, +0.000017 vs B13. One averaged public leg adds ~nothing: FB1's gain needs per-member weights (pred < 1/2 recovered: hit). FB1 stays Final B cand."
+FB1g,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 minus super-bank georgymamarin (34). Pred -0.00005..-0.00015
+FB1t,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 minus super-bank dimitriostsiakoulias (22). Pred -0.00003..-0.0001
+FB1q,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 minus super-bank qiuqiuh (20). Pred -0.00003..-0.0001
+FB1s,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 minus super-bank sametsssx (9). Pred -0.00001..-0.00006
+FB1o,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 minus the other 67 super-bank members. Pred -0.00005..-0.00015
+FB7,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 with rank-logit inputs. Pred +-0.00003; > 2 SE win = prefer (scale-robust)
+FB8,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 + all our other full-data singles (OOF >= 0.835). Pred 0..+0.00005; Final B cand. only if > 2 SE and >= 0.000044
+FB1p,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 minus areebbb + noir1112 (zero contributors). Pred +-0.00002; simpler twin
