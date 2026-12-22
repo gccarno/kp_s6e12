@@ -133,11 +133,11 @@ FB1r,4,public_pool,FB1,diagnostic,INFO,0.837819: +0.000004 vs FB1. areebbb adds 
 FB1n,4,public_pool,FB1,diagnostic,INFO,0.837817: +0.000001 vs FB1. noir1112 adds nothing (pred: hit); public-noise control
 FPA,4,public_pool,FB2,component,LEG,0.837077: rank-mean of 191 tier-A members; stronger than any single of ours
 FB5,4,public_pool,FB1,diagnostic,FAIL,"0.837276: -0.000540 vs FB1, +0.000017 vs B13. One averaged public leg adds ~nothing: FB1's gain needs per-member weights (pred < 1/2 recovered: hit). FB1 stays Final B cand."
-FB1g,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 minus super-bank georgymamarin (34). Pred -0.00005..-0.00015
-FB1t,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 minus super-bank dimitriostsiakoulias (22). Pred -0.00003..-0.0001
-FB1q,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 minus super-bank qiuqiuh (20). Pred -0.00003..-0.0001
-FB1s,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 minus super-bank sametsssx (9). Pred -0.00001..-0.00006
-FB1o,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 minus the other 67 super-bank members. Pred -0.00005..-0.00015
-FB7,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 with rank-logit inputs. Pred +-0.00003; > 2 SE win = prefer (scale-robust)
+FB1g,4,public_pool,FB1,diagnostic,INFO,0.837814: -0.000002 vs FB1 (pred -0.00005..-0.00015: miss). Other authors substitute fully
+FB1t,4,public_pool,FB1,diagnostic,INFO,0.837772: -0.000044 vs FB1 (2.8 SE; pred hit). Largest single author: 14% of FB1d's loss
+FB1q,4,public_pool,FB1,diagnostic,INFO,0.837818: +0.000003 vs FB1 (pred miss). Substituted
+FB1s,4,public_pool,FB1,diagnostic,INFO,0.837809: -0.000006 vs FB1 (pred just outside). Substituted
+FB1o,4,public_pool,FB1,diagnostic,INFO,"0.837769: -0.000046 vs FB1 (2.6 SE). 5 groups sum -0.000095 << FB1d -0.000311: super-bank value is redundant breadth, no single author"
+FB7,4,public_pool,FB1,diagnostic,FAIL,0.837747: -0.000068 vs FB1 (2.8 SE; pred +-0.00003: miss). Plain logit stack stays
 FB8,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 + all our other full-data singles (OOF >= 0.835). Pred 0..+0.00005; Final B cand. only if > 2 SE and >= 0.000044
-FB1p,4,public_pool,FB1,diagnostic,RUNNING,PRE-REG: FB1 minus areebbb + noir1112 (zero contributors). Pred +-0.00002; simpler twin
+FB1p,4,public_pool,FB1,diagnostic,TIE,0.837809: -0.000007 vs FB1 (pred hit). Ties with 20 fewer legs: default Final B at CP4 unless FB8 clears

@@ -1171,3 +1171,24 @@ The two large OOF gaps (FB1 vs B13, FB1d vs FB1) show up on public at almost the
 | B24, RM5e4b | banked Final-A seed variants | n/a | fillers. If the user approves wave 2, they give their slots to FB6 (FB1 + wave-2 tier A) |
 
 **Dec 24–26 (15, banked by CP4)** get planned at CP4 from these results. The default is wave-2 variants if approved, else the FB1 confirmations above, then the remaining auto-fill bank.
+
+### 2026-12-22: Dec 22–23 builds, read (01:13Z)
+
+Paired SE in brackets. FB1 = 0.837815.
+
+| run | OOF | vs FB1 | prediction | read |
+|---|---|---|---|---|
+| FB1g (no georgymamarin, 34) | 0.837814 | −0.000002 (0.000013) | −0.00005..−0.00015: miss | others substitute fully |
+| FB1t (no dimitriostsiakoulias, 22) | 0.837772 | −0.000044 (0.000016, 2.8 SE) | −0.00003..−0.0001: hit | the largest single author, 14% of FB1d's loss |
+| FB1q (no qiuqiuh, 20) | 0.837818 | +0.000003 (0.000010) | −0.00003..−0.0001: miss | substituted |
+| FB1s (no sametsssx, 9) | 0.837809 | −0.000006 (0.000008) | −0.00001..−0.00006: just outside | substituted |
+| FB1o (no other 67) | 0.837769 | −0.000046 (0.000018, 2.6 SE) | −0.00005..−0.00015: edge | 15% |
+| FB7 (rank-logit inputs) | 0.837747 | −0.000068 (0.000024, 2.8 SE) | ±0.00003: miss, worse | plain logit stays. The scale check had already shown no OOF/test drift, so rank-logit only throws away calibration information |
+| FB1p (no areebbb, noir1112) | 0.837809 | −0.000007 (0.000009) | ±0.00002: hit | a tie with 20 fewer legs |
+| FB8 (FB1 + 44 more of ours) | rebuilding | n/a | 0..+0.00005 | the first build failed: A0k is a CV-only probe with no test file. Rebuilt from complete, fold-aligned pairs only |
+
+**The concentration question is answered: no single author carries FB1.** The five author groups sum to −0.000095, under a third of FB1d's −0.000311. The super-bank's value is redundant across its authors: removing any one group costs at most 15%, because the others carry the same signal. What FB1 needs is the bank's *breadth*, not any one person's models. A hidden problem would have to sit at the bank level, which FB3 (alignment twin) and the bank's per-member "exact" fold labels already address.
+
+**For CP4 (Dec 23):** plain logit is confirmed (FB7). FB1p ties FB1 with fewer legs, so by the simpler-on-a-tie rule it's the default Final B unless FB8 clears its gate.
+
+**Queue fix.** The chain's single `enqueue` call aborted when FB8 was missing, and enqueued nothing; tonight would have auto-filled newest-first. Re-queued by hand at 01:13Z: Dec 22 FB1g FB1t FB1q FB1s FB1o; Dec 23 FB7 FB1p B24 FB8 RM5e4b (FB8 once built).

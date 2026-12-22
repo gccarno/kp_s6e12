@@ -3,11 +3,9 @@ Dec 18 23:15Z,submissions,DONE,"B17 0.83832, B18 0.83834, B19 0.83831, TM1s1 0.8
 Dec 18 02:15Z-06:30Z,gpu,DONE,"gpu12 wave 1: RM5e4s1 + RM5e4b PASS Gate 2, B23 TIE; TF1s1f0 0.836909 and f1 0.836931 adopted (per-fold seed deltas +0.00012 / -0.000075)"
 Dec 19 00:05Z-08:42Z,gpu,DONE,"gpu12 wave 2: TF1s1 0.836680 and TF1b 0.836806 fail Gate 2 (SWAP <= 0); B20 -0.000033, B21 -0.000066 vs B13: Final A stays B13"
 Dec 19 23:15Z,submissions,DONE,"B20 0.83839 (best public; OOF says -0.000033), B21 0.83834, B23 0.83832, TF1b 0.83780, TF1s1 0.83776. All inside public noise vs their twins"
-Dec 23,phase,CHECKPOINT,CP4: Final B frozen; Dec 24-26 banked
-Dec 20,public_pool,DONE,"Wave 1 (8 datasets, 3.0 GB) on the VM; audit 555 -> 305 usable (tier A 191 fold-verified, B 114 unverified)"
-Dec 20,public_pool,DONE,"FB1 0.837815 (+0.000556 vs B13, 11 SE): Final B candidate. FB2 0.837796 (public only). FB3 0.837841 = FB1 +0.000025 (alignment doesn't matter)"
-Dec 20 23:15Z,submissions,PLANNED,"5/5 queued: FB1 FB2 FB3, then GA1b B25 on auto-fill"
-Dec 20 17:30Z-19Z,public_pool,DONE,"FB1d -0.000311 (super-bank = 56% of gain), FB1a -0.000101, FB1r/FB1n ~0, FB5 -0.000540 vs FB1: FB1 stays Final B cand."
-Dec 21 00:05Z,submissions,PLANNED,Chain enqueues Monday's 5: FB1d FB5 FB1r FB1a FB1n (Dec 21 23:15Z)
-Dec 21 00:30Z,checkin,PLANNED,Public read of FB1/FB2/FB3 (signs only; public SD 0.00022)
-Dec 22,public_pool,PLANNED,Wave 2 datasets (needs your OK for the downloads); Final B shortlist
+Dec 21,public_pool,DONE,"Public: FB1 0.83880 (best; +0.00045 vs B13), FB1d 0.83852, FB5 0.83836: large OOF gaps reproduce on public"
+Dec 22,public_pool,DONE,Author ablations: no single super-bank author carries FB1 (max 15% of FB1d's loss); FB7 rank-logit -0.000068 fails; FB1p ties FB1 with 20 fewer legs
+Dec 22 23:15Z,submissions,PLANNED,5/5 queued: FB1g FB1t FB1q FB1s FB1o
+Dec 23 23:15Z,submissions,PLANNED,5/5 queued: FB7 FB1p B24 FB8 RM5e4b
+Dec 22,public_pool,PLANNED,Wave 2 public banks: awaiting your OK for the download; FB6 = FB1 + wave-2 tier A
+Dec 23,phase,CHECKPOINT,CP4: freeze Final B (default FB1p unless FB8/FB6 clear the gate); bank Dec 24-26 (15 runs)
