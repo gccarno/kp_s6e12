@@ -96,7 +96,7 @@ def cmd_fetch(datasets):
 
 REF = re.compile(r"^(.*\.(?:npz|csv|npy)):([^:\\/]+)$")   # "file.npz:key" / "file.csv:column" / "file.npy:<col>"
 TEST_SUFFIX = ("test", "full", "preds")                 # <n>_oof.npy pairs with the first that exists
-FOLD_FILES = ("train_ids_folds.csv", "folds.csv", "fold_ids.npy", "oof.csv")   # oof.csv: wide layout with id + fold (Nov 25)
+FOLD_FILES = ("train_ids_folds.csv", "folds.csv", "fold_ids.npy", "folds_skf5_seed42.npy", "oof.csv")   # oof.csv: wide layout with id + fold (Nov 25)
 
 
 def split_ref(ref):

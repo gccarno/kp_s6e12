@@ -29,6 +29,14 @@ OWN_FOLD_BANKS = {
     "dimitriostsiakoulias/s6e12-attrition-oof-test-predictions",
     "noir1112/s6e12-attrition-oof-and-test-prediction-bank",
     "masayakawamata/s6e12-gpt2-small-five-fold-predictions",
+    # wave 2 (Dec 22): own models, own fold file matching ours. Re-hosting banks
+    # (asteriospanoras starter-assets, next2060 oof-judge, lucifer19) stay out: their fold file is the host's.
+    "sametsssx/s6e12-oof-bank-glmboost-token-te",
+    "qiuqiuh/s6e12-gentf-surprise-oof-audit-bank",
+    "aphoristicartist/s6e12-oof-library",
+    "aphoristicartist/s6e12-tabm-realmlp-oof",
+    "ramprasadatluri/s6e12-catboost-xgb-lgbm-oof-bank",
+    "zhurunda/s6e12-attrition-oof-bank",
 }
 SUPER = "dariushafshar/s6e12-oof-super-bank"
 STACK_AUC = 0.8372

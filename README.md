@@ -1192,3 +1192,32 @@ Paired SE in brackets. FB1 = 0.837815.
 **For CP4 (Dec 23):** plain logit is confirmed (FB7). FB1p ties FB1 with fewer legs, so by the simpler-on-a-tie rule it's the default Final B unless FB8 clears its gate.
 
 **Queue fix.** The chain's single `enqueue` call aborted when FB8 was missing, and enqueued nothing; tonight would have auto-filled newest-first. Re-queued by hand at 01:13Z: Dec 22 FB1g FB1t FB1q FB1s FB1o; Dec 23 FB7 FB1p B24 FB8 RM5e4b (FB8 once built).
+
+**FB8 (read 02:10Z):** 0.837805, −0.000011 vs FB1 (SE 0.000014). Our 44 other singles add nothing on top of FB1: **fails its gate**, so FB1p stays the default Final B. Queued for Dec 23 as a public read.
+
+### 2026-12-22 (b): wave 2 downloaded (user-approved); FB6 / FB9 pre-registered
+
+The user approved the wave-2 download on Dec 22. 30 banks (~3 GB) are on the VM; /data has 31 GB free.
+
+Three found banks were left out: two `realvisheshbhardawaj` rank-blend / residual-fusion asset packs (blends of other people's members, so they double-count them) and `asteriospanoras/kaggle-notebook-style-kit` (no predictions).
+
+**Formats.**
+- 21 banks read as-is: npy pairs `<m>_oof/<m>_test`, `oof_<m>/test_<m>`, and CSV pairs.
+- 9 needed adapters in `public_normalize.py`:
+  - wide parquet: aphoristicartist ×2, qiuqiuh, ramprasadatluri, subodhdahal, zhurunda (no id column, taken in row order and checked by the audit's AUC);
+  - next2060 oof-judge: base CSVs;
+  - sanikamal: `logit_*` columns;
+  - sirrajnish: `oof_`/`pred_` pairs;
+  - megayak: `foldavg_<m>` as the test file, since `refit_<m>` is on a different scale.
+- Left out on purpose: qiuqiuh's `bayes_llr28_*` / `gentf_unsupervised_nll_*` (per-feature inputs, not predictions), and every shipped `*_blend` / `*_stack` / `oof_prob` column. Nothing shipped is run; the many `.py` files are ignored.
+
+**Tiers.** These own-model banks ship a fold file matching ours, so their members count as verified (tier A): sametsssx (folds.csv), qiuqiuh (folds_5_seed42.parquet), aphoristicartist ×2 (fold_id), ramprasadatluri (fold), zhurunda (fold). Re-hosting banks (asteriospanoras starter-assets, next2060 oof-judge) stay tier B even with a fold file, for the same reason as the super-bank: a host's fold file says nothing about each member. 10-fold banks (shahriarahmedseam, the k34 10f bank) are tier B.
+
+**Pre-registered (same recipe: nested L2 logit stack, C 0.01, no tuning):**
+
+| run | what | prediction | gate |
+|---|---|---|---|
+| FB6 | B13's 15 legs + tier A of waves 1+2 | +0.00005..+0.0002 vs FB1. Breadth was the lever: one 19-member bank (amanatar) carried +0.0001 | replaces FB1p as the Final B candidate if > 2 paired SE and ≥ 0.000044 over FB1. FB6 − B13 > 0.0015 = suspected leak: not queued, audit first |
+| FB9 | FB6 + tier B of waves 1+2 | within ±0.0001 of FB6 (FB3 was +0.000025 over FB1) | alignment twin. A gain above 0.000044 reads as fold leakage, not signal |
+
+Both go to the Dec 23 slots, replacing B24 and RM5e4b, if FB6 passes the leak line. Chain: `scripts/vm_dec22_wave2_fb.sh`.
