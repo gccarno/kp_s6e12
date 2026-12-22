@@ -90,3 +90,6 @@ ts,gpu,kernels,vm_chains,slots_free,would_fill,tonight,alerts
 2026-12-21 22:00Z,idle,nbc-submit:COMPLETE,,5,5,FB1d FB5 FB1r FB1a FB1n,GPU idle; CPU idle
 2026-12-22 00:00Z,idle,nbc-submit:COMPLETE,auth,5,5,FB1s FB1q FB1t FB1g B24,GPU idle
 2026-12-22 01:18Z,idle,nbc-submit:COMPLETE,fb8,5,5,FB1g FB1t FB1q FB1s FB1o,GPU idle; vm_dec22_fb_authors FAILED
+2026-12-22 02:00Z,idle,nbc-submit:COMPLETE,,5,5,FB1g FB1t FB1q FB1s FB1o,GPU idle; CPU idle; vm_dec22_fb_authors FAILED
+2026-12-22 04:00Z,idle,nbc-submit:COMPLETE,,5,5,FB1g FB1t FB1q FB1s FB1o,GPU idle; CPU idle; vm_dec22_fb_authors FAILED
+2026-12-22 04:08Z,idle,nbc-submit:COMPLETE,,5,5,FB1g FB1t FB1q FB1s FB1o,GPU idle; CPU idle; vm_dec22_fb_authors FAILED

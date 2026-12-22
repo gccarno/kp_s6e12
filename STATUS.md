@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-22 01:25 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP4 Dec 23 · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-22 04:10 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP4 Dec 23 · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -21,14 +21,15 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 **Phase 4: Final B (README 2026-12-20 c/d/e, 2026-12-21, 2026-12-22).**
 - **FB1** (B13's 15 legs + 191 fold-verified public models): OOF **0.837815** (+0.000556 vs B13), public **0.83880**, our best by 0.00045. The large OOF gaps reproduce on public at almost the same size: FB1d −0.00031 OOF vs −0.00028 public, FB5 = B13 on both. So no leak.
 - **Concentration answered.** Dropping the whole super-bank costs 56% of the gain. Dropping any one of its authors costs at most 15%, and the five author groups together cost 30%. The bank's value is redundant breadth, not one person's models.
-- **Robustness.** Rank-logit inputs (FB7) are −0.000068 worse, so the plain logit stays. **FB1p** (FB1 minus two banks that add nothing) ties FB1 with 20 fewer legs, which makes it the default Final B. FB8 (FB1 + 44 more of ours) is building; it replaces FB1p only if it clears the gate.
+- **Robustness.** Rank-logit inputs (FB7) are −0.000068 worse, so the plain logit stays. **FB1p** (FB1 minus two banks that add nothing) ties FB1 with 20 fewer legs, which makes it the default Final B. FB8 (FB1 + 44 more of ours) fails (−0.000011).
+- **Wave 2** (you approved Dec 22): 30 banks, but only 8 new fold-verified members survive the audit; most were copies of super-bank members. **FB6** (B13 + all 199 verified) ties FB1 at +0.000023 (under the 0.000044 floor). **FB9** (+ unverified) gains +0.000082 over FB6, above the alignment gate, so it reads as fold leakage: never a final.
 
-**Tonight (Dec 22 23:15Z):** FB1g FB1t FB1q FB1s FB1o (author ablations). **Dec 23:** FB7 FB1p B24 FB8 RM5e4b.
-**Waiting on you:** the OK to download wave 2 (~30 smaller public banks to the VM), for FB6 = FB1 + the new banks that pass the audit. **CP4 Dec 23:** freeze Final B, and bank Dec 24–26.
+**Tonight (Dec 22 23:15Z):** FB1g FB1t FB1q FB1s FB1o (author ablations). **Dec 23:** FB7 FB1p FB8 FB6 FB9. **Dec 24:** B24 RM5e4b + 3 to plan.
+**CP4 Dec 23:** freeze Final B (default **FB1p**), and bank Dec 24–26.
 
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
 **GPU week Dec 19–25:** ~12.3 / 30 h used; resets Dec 26 00:00 UTC. Phase 4 needs no GPU.
-**Public rank:** 867 / 2361 (Dec 20 snapshot) · best **0.83880 (FB1)** · #100 0.83924 · #1 0.84256.
+**Public rank:** **534 / 2497 (top 21%**, Dec 22; was top 37%) · best **0.83886 (FB1a)** · #100 0.83936 · #1 0.84277.
 
 **Phase 3 verdict so far:** 8 families have failed Gate 2 by about −0.0001: FT, NODE, TabR, two GAMs, and TabPFN twice. The pool already carries the nearly additive structure plus the income lookup. Remaining gains are in Final-A hardening (seed bags, stack vs rank-mean) and Phase 4 (public pool). CP3 is Dec 19 and can come earlier.
 

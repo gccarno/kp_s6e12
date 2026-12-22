@@ -6,6 +6,7 @@ Dec 19 23:15Z,submissions,DONE,"B20 0.83839 (best public; OOF says -0.000033), B
 Dec 21,public_pool,DONE,"Public: FB1 0.83880 (best; +0.00045 vs B13), FB1d 0.83852, FB5 0.83836: large OOF gaps reproduce on public"
 Dec 22,public_pool,DONE,Author ablations: no single super-bank author carries FB1 (max 15% of FB1d's loss); FB7 rank-logit -0.000068 fails; FB1p ties FB1 with 20 fewer legs
 Dec 22 23:15Z,submissions,PLANNED,5/5 queued: FB1g FB1t FB1q FB1s FB1o
-Dec 23 23:15Z,submissions,PLANNED,5/5 queued: FB7 FB1p B24 FB8 RM5e4b
-Dec 22,public_pool,PLANNED,Wave 2 public banks: awaiting your OK for the download; FB6 = FB1 + wave-2 tier A
-Dec 23,phase,CHECKPOINT,CP4: freeze Final B (default FB1p unless FB8/FB6 clear the gate); bank Dec 24-26 (15 runs)
+Dec 23 23:15Z,submissions,PLANNED,5/5 queued: FB7 FB1p FB8 FB6 FB9
+Dec 22,public_pool,DONE,"Wave 2: 30 banks; 377 of 956 members survive the audit, tier A 199 (+8). FB6 0.837839 ties FB1 (+0.000023); FB9 +0.000082 over FB6 = alignment fail"
+Dec 24 23:15Z,submissions,PLANNED,"2/5 queued: B24 RM5e4b; 3 to plan at CP4"
+Dec 23,phase,CHECKPOINT,"CP4: freeze Final B (default FB1p: FB8 fails, FB6 ties); bank Dec 24-26 (15 runs)"
