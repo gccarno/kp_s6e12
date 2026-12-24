@@ -1280,3 +1280,15 @@ Final B stays **FB1p**: nothing clears the gate. Generative token models carry t
 | FBb25 | + TM1s1 as its own leg | tie |
 
 They're informative for the playbook's technique list and are not Final B candidates. A change to FB1p still needs > 2 SE, ≥ 0.000044 and the user's OK.
+
+**Result, Dec 26 batch (04:51Z Dec 24), all vs FB1p:**
+
+| run | OOF | Δ | prediction | read |
+|---|---|---|---|---|
+| FBnfo no fixed-order generative (−15) | 0.837730 | −0.000079 (4.2 SE) | −0.00002..−0.00008 | hit. 44% of the generative family's value is in these 15 |
+| FBnte no token/TE/pair trees (−26) | 0.837815 | +0.000006 | −0.00002..−0.00006 | **miss, tie**. Redundant beside the GLMs and generative models |
+| FBnrt no plain-named trees (−46) | 0.837732 | −0.000076 (4.2 SE) | −0.00002..+0.00001 | **miss**. These carry all of the tree family's value |
+| FBngb no GLM-started boosters (−20) | 0.837805 | −0.000004 | −0.00001..−0.00005 | miss, tie. Strongest public GBDT solo, redundant in the pool |
+| FBb25 + TM1s1 | 0.837812 | +0.000004 | tie | hit |
+
+**The pattern across both batches.** The best *single* techniques (GLM-boost, token/TE trees, public RealMLP/TabM) add nothing to the pool. The value sits in views that differ from the rest: generative models scored by Bayes' rule (above all the fixed-order ones), plain trees in a pool that is otherwise token-heavy, and GLMs. A member earns its place by being different from the pool, not by being strong alone. FB1p stays Final B.

@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-24 04:20 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP4 Dec 23 · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-24 05:00 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP4 Dec 23 · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -26,8 +26,9 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 
 **Public Dec 22–23:** all 10 FB variants 0.83874–0.83882, inside noise; FB1p 0.83880 = FB1. **CP4 passed in silence: Final A = B13, Final B = FB1p.**
 - **Meta and families (Dec 24):** the residual meta-stack FM3 fails (−0.000038; third null, closed); disagreement features FB1m tie (+0.000016). Removing a public family from FB1p costs: generative −0.000178, trees −0.000077, GLMs −0.000069, nets −0.000006. Trees carry negative net stack weight yet help, so weights aren't contributions.
+- **Inside the families:** fixed-order generative models −0.000079 and plain trees −0.000076 when removed; token/TE trees, GLM-boost and a 2nd TabM seed all tie. The strongest solo techniques are redundant; the different views carry the gain.
 
-**Tonight (Dec 24):** B24 RM5e4b FM3 FB1m RM5e4s1. **Dec 25:** FBnt FBng FBnl FBnn FBgl. **Dec 26 (building):** FBnfo FBnte FBnrt FBngb FBb25 (techniques inside the families).
+**Tonight (Dec 24):** B24 RM5e4b FM3 FB1m RM5e4s1. **Dec 25:** FBnt FBng FBnl FBnn FBgl. **Dec 26:** FBnfo FBnte FBnrt FBngb FBb25. **Dec 27:** nothing banked yet: planned at CP5 prep, banked by the Dec 26 20:00Z fill guard.
 **Next:** **CP5 Dec 27**: finals shortlist (defaults A = B13, B = FB1p) + predicted private · finals selected on Kaggle Dec 29.
 
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
