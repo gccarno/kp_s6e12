@@ -200,6 +200,14 @@ def build(runs, led, axes, tech, cfgs):
     eda = json.loads(eda_f.read_text()) if eda_f.exists() else None
 
     now = datetime.now(timezone.utc)
+    # The board is a snapshot: these inputs carry their own "today". If one was written on an
+    # earlier UTC day (checkin.py / subs_snapshot.py not re-run), say so on the board and here.
+    today = now.strftime("%Y-%m-%d")
+    stale = [f"{name} are from {src['today']}" for name, src in
+             (("submission slot lanes", lanes), ("slots-today figures", subs))
+             if src and src.get("today") and src["today"] != today]
+    for msg in stale:
+        print(f"WARNING: {msg}, not {today}: run scripts/checkin.py and scripts/subs_snapshot.py first")
     sub = runs[runs.public_lb_score.notna()]
     ps = ROOT / "experiments" / "private_scores.csv"   # every submission, incl. resubmits
     n_subs = len(pd.read_csv(ps)) if ps.exists() else len(sub)
@@ -207,7 +215,7 @@ def build(runs, led, axes, tech, cfgs):
     if FINAL and ps.exists() and FINAL["tag"] in r.index:
         final = {**FINAL, "private": num(r.loc[FINAL["tag"], "private_lb_score"])}
     return {
-        "generated": now.strftime("%Y-%m-%d %H:%M UTC"),
+        "generated": now.strftime("%Y-%m-%d %H:%M UTC"), "stale": stale,
         "days_left": max(0, (DEADLINE - now).days),
         "subs_used": int(n_subs), "subs_unique": int(len(sub)), "subs_total": DAILY_LIMIT * ((DEADLINE - FIRST_DAY).days + 1), "final": final,
         "champ": champ, "comp": comp, "rows": rows, "axes": ax, "phases": phases,

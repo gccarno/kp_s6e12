@@ -110,6 +110,8 @@ nav.tabs a:hover, nav.tabs a:focus-visible { color: var(--accent); outline: none
 .lanes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 760px) { .lanes { grid-template-columns: 1fr; } }
 .lane { border: 1px solid var(--line); border-radius: 6px; padding: 8px; display: grid; gap: 6px; align-content: start; }
+.stale-banner { margin: 8px 0; padding: 8px 12px; border: 1px solid #b26b00; border-radius: 6px; background: #fff4e0; color: #5a3600; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .stale-banner { background: #3a2a10; color: #ffd9a0; } }
 .lane.today { border-color: var(--accent); background: var(--accent-soft); }
 .lane h3 { margin: 0; font: 600 .9rem var(--f-display); display: flex; justify-content: space-between; gap: 6px; }
 .lane h3 small { font: 500 .72rem var(--f-body); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
@@ -314,6 +316,17 @@ const gpuReset = () => new Date(D.gpu.next_reset + "T00:00:00Z").toUTCString().s
 
 // ================= experiments tab
 $("#gen").textContent = D.generated;
+{ // staleness: the page is a snapshot, so compare its dates with the viewer's clock (UTC)
+  const nowDay = new Date().toISOString().slice(0, 10), genDay = D.generated.slice(0, 10);
+  const msgs = [...(D.stale || [])];
+  if (genDay < nowDay) msgs.unshift(`This board is a snapshot from ${D.generated}; it is now ${nowDay} UTC, so "today" and "tonight" below mean ${genDay}`);
+  if (msgs.length) {
+    const b = document.createElement("div");
+    b.className = "stale-banner"; b.setAttribute("role", "status");
+    b.textContent = "Out of date: " + msgs.join(" · ") + ".";
+    $("#gen").closest(".sub").after(b);
+  }
+}
 const c = D.champ, legsN = D.comp.length;
 $("#tiles").innerHTML = [
   ["champ", "Champion", c.tag, `OOF ${f6(c.oof)} · public ${f5(c.pub)} · ${legsN} legs`],

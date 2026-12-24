@@ -1,7 +1,7 @@
 {
- "snapshot_utc": "2026-12-20 00:33",
+ "snapshot_utc": "2026-12-24 14:31",
  "daily_limit": 5,
- "today": "2026-12-20",
+ "today": "2026-12-24",
  "used_today": 0,
  "left_today": 5,
  "days": [
@@ -102,47 +102,67 @@
   },
   {
    "date": "2026-12-20",
+   "used": 5,
+   "left": 0
+  },
+  {
+   "date": "2026-12-21",
+   "used": 5,
+   "left": 0
+  },
+  {
+   "date": "2026-12-22",
+   "used": 5,
+   "left": 0
+  },
+  {
+   "date": "2026-12-23",
+   "used": 5,
+   "left": 0
+  },
+  {
+   "date": "2026-12-24",
    "used": 0,
    "left": 5
   }
  ],
- "total_used": 95,
+ "total_used": 115,
  "total_unused": 0,
- "left_overall": 60,
+ "left_overall": 40,
  "tonight": [
-  {
-   "run_id": "6e7bd92a",
-   "tag": "GA1b",
-   "oof": 0.836313,
-   "src": "auto",
-   "description": "GA1b: rank-mean of GA1 + GA1s1 (EBM GA2M 2-seed bag)"
-  },
-  {
-   "run_id": "1e6e3262",
-   "tag": "B25",
-   "oof": 0.837278,
-   "src": "auto",
-   "description": "B25: B13 plus TM1s1 as a separate 16th leg (stack weighs the"
-  },
   {
    "run_id": "e2751e4a",
    "tag": "B24",
    "oof": 0.837224,
-   "src": "auto",
+   "src": "queue",
    "description": "B24: B13 with both seed bags (TMb for TM1, RM5e4b for RM5e4)"
   },
   {
    "run_id": "664fe187",
    "tag": "RM5e4b",
    "oof": 0.836769,
-   "src": "auto",
+   "src": "queue",
    "description": "RM5e4b: rank-mean of RM5e4 + RM5e4s1 (RealMLP 4-epoch 2-seed"
+  },
+  {
+   "run_id": "0e808b20",
+   "tag": "FM3",
+   "oof": 0.837771,
+   "src": "queue",
+   "description": "FM3: M2's method on FB1p's 186 legs (L2 stack + LightGBM res"
+  },
+  {
+   "run_id": "14c1749a",
+   "tag": "FB1m",
+   "oof": 0.837825,
+   "src": "queue",
+   "description": "FB1m: FB1p's stack + row meta features (member logit sd, sd"
   },
   {
    "run_id": "44735ffa",
    "tag": "RM5e4s1",
    "oof": 0.836673,
-   "src": "auto",
+   "src": "queue",
    "description": "RM5e4s1: RM5e4 (RealMLP, 4 epochs) at model_seed 1, Kaggle T"
   }
  ],
