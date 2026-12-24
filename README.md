@@ -1252,3 +1252,31 @@ Families are assigned from member names (rules in the chain). Our 15 legs stay i
 - **Dec 26.** Built after the Dec 25 read and banked by the Dec 25 20:00Z fill guard. Default: FBb25 (FB1p + TM1s1 as its own leg, B25's change), plus the family follow-ups the ablations point to. Examples: FBnt minus nets if FBnt ties, or the winning meta variant if FM3/FB1m clear.
 - **Dec 27 (CP5).** Finals shortlist, the predicted private score and rank band, and `predict_private.py`. Slots go to the finals' nearest twins.
 - **Dec 28–30.** Auto-fill is off, so each night's queue is set explicitly. Finals get selected on Kaggle on Dec 29, a day early.
+
+### 2026-12-24 (b): meta and family results; Dec 26 pre-registered
+
+**Result (02:32Z Dec 24), all vs FB1p (0.837809):**
+
+| run | OOF | Δ vs FB1p | prediction | verdict |
+|---|---|---|---|---|
+| FM3 residual meta-stack | 0.837771 | −0.000038 (2.9 SE) | −0.00003..+0.00003 | **FAIL**. LightGBM stopped at 3–28 rounds per fold. Third null for the meta-stacker (M1, M2, FM3): closed |
+| FB1m disagreement features | 0.837825 | +0.000016 (2.7 SE) | 0..+0.00003 | **TIE**: under the 0.000044 floor, weights near 0 |
+| FBnt no public trees (−72) | 0.837732 | −0.000077 (3.9 SE) | tie | **miss**. Trees carry net weight −0.62 yet are worth +0.00008. Offsetting signs are corrections, not dead weight: never prune by stack weight |
+| FBng no generative (−35) | 0.837631 | −0.000178 (6.4 SE) | −0.00005..−0.00015 | the most valuable public family |
+| FBnl no GLM / GAM / GLM-boost (−38) | 0.837739 | −0.000069 (4 SE) | −0.00003..−0.0001 | hit |
+| FBnn no public nets (−26) | 0.837802 | −0.000006 | −0.00001..−0.00005 | tie. Our RealMLP/TabM legs cover this view |
+| FBgl ours + gen + GLM only (88) | 0.837715 | −0.000093 | −0.00005..−0.00015 | hit. Keeps 83% of FB1p's gain over B13 |
+
+Final B stays **FB1p**: nothing clears the gate. Generative token models carry the most, then trees and GLMs about equally; public nets add nothing on top of ours.
+
+**Dec 26, pre-registered (`scripts/vm_dec26_subfam.sh`): which techniques inside the families carry the gain.**
+
+| run | what | prediction vs FB1p |
+|---|---|---|
+| FBnfo | minus 15 fixed-order / sequence generative models (Tsiakoulias r1b, sametsssx fo10) | −0.00002..−0.00008 |
+| FBnte | minus 26 trees on token / TE / pair features | −0.00002..−0.00006 |
+| FBnrt | minus 46 trees with no token/TE/pair in their name (some may encode internally) | −0.00002..+0.00001 |
+| FBngb | minus 20 GLM-started boosters (GLM-boost, lr-start) | −0.00001..−0.00005 |
+| FBb25 | + TM1s1 as its own leg | tie |
+
+They're informative for the playbook's technique list and are not Final B candidates. A change to FB1p still needs > 2 SE, ≥ 0.000044 and the user's OK.

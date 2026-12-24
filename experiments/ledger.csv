@@ -143,10 +143,15 @@ FB8,4,public_pool,FB1,diagnostic,FAIL,0.837805: -0.000011 vs FB1 (SE 0.000014). 
 FB1p,4,public_pool,FB1,diagnostic,TIE,0.837809: -0.000007 vs FB1 (pred hit). Ties with 20 fewer legs: default Final B at CP4 unless FB8 clears
 FB6,4,public_pool,FB1,final_b,TIE,0.837839: +0.000023 vs FB1 (2.6 SE but under the 0.000044 floor; pred +0.00005..+0.0002 missed low). Wave 2 added only 8 tier-A members (199 vs 191): most were dups of super-bank members. FB1p stays default Final B
 FB9,4,public_pool,FB6,diagnostic,FAIL,"0.837921: +0.000082 vs FB6 (+0.000106 vs FB1). Inside the +-0.0001 prediction but above the 0.000044 alignment gate: read as fold leakage from unverified tier B, not signal. Never a final"
-FM3,4,meta,FB1p,diagnostic,RUNNING,PRE-REG: residual meta-stack (M2 method) on FB1p's 186 legs. Pred -0.00003..+0.00003 vs FB1p
-FB1m,4,meta,FB1p,diagnostic,RUNNING,"PRE-REG: FB1p + row meta features (member sd, sd x mean). Pred 0..+0.00003 vs FB1p"
-FBnt,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p minus 72 public trees. Pred tie (-0.00003..+0.00002)
-FBng,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p minus 35 public generative/sequence models. Pred -0.00005..-0.00015
-FBnl,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p minus 38 public GLM/GAM/GLM-boost. Pred -0.00003..-0.0001
-FBnn,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p minus 26 public nets. Pred -0.00001..-0.00005
-FBgl,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: ours + public gen + GLM families only. Pred -0.00005..-0.00015
+FM3,4,meta,FB1p,diagnostic,FAIL,0.837771: -0.000038 vs FB1p (2.9 SE; pred -0.00003..+0.00003: just below). LightGBM stopped at 3-28 rounds per fold: the residual of a 186-leg stack holds nothing trees can find. Meta axis closed for good
+FB1m,4,meta,FB1p,diagnostic,TIE,"0.837825: +0.000016 vs FB1p (2.7 SE but under the 0.000044 floor; pred 0..+0.00003: hit). Disagreement features get tiny weights (sd -0.0007, sd x mean -0.089). Not a Final B change"
+FBnt,4,public_pool,FB1p,diagnostic,INFO,"0.837732: -0.000077 vs FB1p (3.9 SE; pred tie: MISS). Trees net -0.62 weight yet are worth +0.00008: offsetting signs are corrections, not dead weight"
+FBng,4,public_pool,FB1p,diagnostic,INFO,0.837631: -0.000178 vs FB1p (6.4 SE; pred -0.00005..-0.00015: slightly beyond). Generative token models are the most valuable public family
+FBnl,4,public_pool,FB1p,diagnostic,INFO,0.837739: -0.000069 vs FB1p (4 SE; pred -0.00003..-0.0001: hit). GLM/GAM/GLM-boost earn their place
+FBnn,4,public_pool,FB1p,diagnostic,TIE,"0.837802: -0.000006 vs FB1p (pred -0.00001..-0.00005: hit, tie). Our 9 RealMLP/TabM legs already cover public nets"
+FBgl,4,public_pool,FB1p,diagnostic,INFO,0.837715: -0.000093 vs FB1p (pred hit). 88 legs keep 83% of FB1p's gain over B13: gen + GLM + ours carry most of it
+FBnfo,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p minus 15 fixed-order/sequence generative. Pred -0.00002..-0.00008
+FBnte,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p minus 26 token/TE/pair trees. Pred -0.00002..-0.00006
+FBnrt,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p minus 46 plain-named trees. Pred -0.00002..+0.00001
+FBngb,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p minus 20 GLM-started boosters. Pred -0.00001..-0.00005
+FBb25,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p + TM1s1 own leg. Pred tie (-0.00001..+0.00002)

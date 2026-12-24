@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-24 01:55 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP4 Dec 23 · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-24 04:20 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP4 Dec 23 · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -25,8 +25,10 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 - **Wave 2** (you approved Dec 22): 30 banks, but only 8 new fold-verified members survive the audit; most were copies of super-bank members. **FB6** (B13 + all 199 verified) ties FB1 at +0.000023 (under the 0.000044 floor). **FB9** (+ unverified) gains +0.000082 over FB6, above the alignment gate, so it reads as fold leakage: never a final.
 
 **Public Dec 22–23:** all 10 FB variants 0.83874–0.83882, inside noise; FB1p 0.83880 = FB1. **CP4 passed in silence: Final A = B13, Final B = FB1p.**
-**Tonight (Dec 24):** B24 RM5e4b **FM3** (residual meta-stack on FB1p) **FB1m** (FB1p + member-disagreement features) RM5e4s1. **Dec 25:** family ablations of FB1p: FBnt (no public trees), FBng (no generative), FBnl (no GLM), FBnn (no nets), FBgl (gen + GLM only). Building on the VM now.
-**Next:** Dec 26 batch chosen from the Dec 25 read · **CP5 Dec 27**: finals shortlist + predicted private · finals selected on Kaggle Dec 29.
+- **Meta and families (Dec 24):** the residual meta-stack FM3 fails (−0.000038; third null, closed); disagreement features FB1m tie (+0.000016). Removing a public family from FB1p costs: generative −0.000178, trees −0.000077, GLMs −0.000069, nets −0.000006. Trees carry negative net stack weight yet help, so weights aren't contributions.
+
+**Tonight (Dec 24):** B24 RM5e4b FM3 FB1m RM5e4s1. **Dec 25:** FBnt FBng FBnl FBnn FBgl. **Dec 26 (building):** FBnfo FBnte FBnrt FBngb FBb25 (techniques inside the families).
+**Next:** **CP5 Dec 27**: finals shortlist (defaults A = B13, B = FB1p) + predicted private · finals selected on Kaggle Dec 29.
 
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
 **GPU week Dec 19–25:** ~12.3 / 30 h used; resets Dec 26 00:00 UTC. Phase 4 needs no GPU.
