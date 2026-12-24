@@ -1227,3 +1227,28 @@ Both go to the Dec 23 slots, replacing B24 and RM5e4b, if FB6 passes the leak li
 - **FB6** (214 legs) OOF **0.837839**: +0.000023 vs FB1 (paired SE 0.000009, 2.6 SE), +0.000580 vs B13. The prediction (+0.00005..+0.0002) missed low. It clears 2 SE but not the 0.000044 floor, so it is a **TIE**. Why it fell short: the breadth lever needs *new* verified members, and wave 2 was mostly copies of what FB1 already had. FB1p stays the default Final B (OOF tie → the simpler stack).
 - **FB9** (387 legs) OOF 0.837921: +0.000082 vs FB6, +0.000106 vs FB1 (3.1 SE). It is inside the ±0.0001 prediction but above the pre-registered 0.000044 alignment gate, so it reads as fold leakage from unverified tier B. **FAIL**: it is never a final, whatever public says. FB3 (the wave-1 twin) was +0.000025 and scored 0.00006 *below* FB1 on public.
 - Leak line not crossed (FB6 − B13 = 0.00058 < 0.0015). The queue is now Dec 23: FB7 FB1p FB8 FB6 FB9; Dec 24: B24 RM5e4b, plus 3 to plan at CP4.
+
+### 2026-12-24: public read of Dec 22–23; meta tests and family ablations pre-registered; Dec 25–30 plan
+
+**Public (Dec 22–23).** FB1g 0.83878, FB1t 0.83879, FB1q 0.83874, FB1s 0.83878, FB1o 0.83879, FB7 0.83878, FB1p 0.83880, FB8 0.83882, FB6 0.83879, FB9 0.83875. All 12 FB variants sit inside 0.00012 (half a public SD), so public can't rank them. FB1p ties FB1 on both. CP4 passed in silence, so the defaults hold: **Final A = B13, Final B = FB1p**.
+
+**Where the stack's weight goes (FB1 full-data weights, net by public family).** Generative token transformers +0.32 (20 members), GLMs +0.30, GLM-boost +0.19, TabM +0.11, RealMLP and GAM about 0, GBDTs −0.62 (87 members). Ours +0.22, with TF1 +0.15 the second-largest single weight. Correlated trees take offsetting signs, so single weights aren't contributions. The ablations below measure the families directly.
+
+**Pre-registered (chain `scripts/vm_dec24_meta_fam.sh`).** Every run is compared against FB1p. Anything that would replace FB1p needs > 2 SE and ≥ 0.000044, *and* the user's OK, since CP4 has passed.
+
+| run | slot | what | prediction |
+|---|---|---|---|
+| FM3 | Dec 24 | M2's residual meta-stack (L2 stack + LightGBM on its residual from logits and raw columns, nested) on FB1p's 186 legs | −0.00003..+0.00003 (M1/M2 and S6E11 found nothing) |
+| FB1m | Dec 24 | FB1p's stack + row meta features: member-logit sd and sd × mean (`scripts/meta_feats_stack.py`) | 0..+0.00003 |
+| FBnt | Dec 25 | FB1p minus the 72 public trees | −0.00003..+0.00002 (tie). A tie makes a ~115-leg pool the simpler option, raised at CP5 |
+| FBng | Dec 25 | FB1p minus the 35 public generative/sequence models | −0.00005..−0.00015 |
+| FBnl | Dec 25 | FB1p minus the 38 public GLM / GAM / GLM-boost models | −0.00003..−0.0001 |
+| FBnn | Dec 25 | FB1p minus the 26 public nets | −0.00001..−0.00005 |
+| FBgl | Dec 25 | ours + public generative + GLM only | −0.00005..−0.00015 |
+
+Families are assigned from member names (rules in the chain). Our 15 legs stay in every run. Tonight's queue: B24 RM5e4b FM3 FB1m RM5e4s1.
+
+**Plan for Dec 26–30.**
+- **Dec 26.** Built after the Dec 25 read and banked by the Dec 25 20:00Z fill guard. Default: FBb25 (FB1p + TM1s1 as its own leg, B25's change), plus the family follow-ups the ablations point to. Examples: FBnt minus nets if FBnt ties, or the winning meta variant if FM3/FB1m clear.
+- **Dec 27 (CP5).** Finals shortlist, the predicted private score and rank band, and `predict_private.py`. Slots go to the finals' nearest twins.
+- **Dec 28–30.** Auto-fill is off, so each night's queue is set explicitly. Finals get selected on Kaggle on Dec 29, a day early.

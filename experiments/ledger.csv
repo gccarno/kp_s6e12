@@ -143,3 +143,10 @@ FB8,4,public_pool,FB1,diagnostic,FAIL,0.837805: -0.000011 vs FB1 (SE 0.000014). 
 FB1p,4,public_pool,FB1,diagnostic,TIE,0.837809: -0.000007 vs FB1 (pred hit). Ties with 20 fewer legs: default Final B at CP4 unless FB8 clears
 FB6,4,public_pool,FB1,final_b,TIE,0.837839: +0.000023 vs FB1 (2.6 SE but under the 0.000044 floor; pred +0.00005..+0.0002 missed low). Wave 2 added only 8 tier-A members (199 vs 191): most were dups of super-bank members. FB1p stays default Final B
 FB9,4,public_pool,FB6,diagnostic,FAIL,"0.837921: +0.000082 vs FB6 (+0.000106 vs FB1). Inside the +-0.0001 prediction but above the 0.000044 alignment gate: read as fold leakage from unverified tier B, not signal. Never a final"
+FM3,4,meta,FB1p,diagnostic,RUNNING,PRE-REG: residual meta-stack (M2 method) on FB1p's 186 legs. Pred -0.00003..+0.00003 vs FB1p
+FB1m,4,meta,FB1p,diagnostic,RUNNING,"PRE-REG: FB1p + row meta features (member sd, sd x mean). Pred 0..+0.00003 vs FB1p"
+FBnt,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p minus 72 public trees. Pred tie (-0.00003..+0.00002)
+FBng,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p minus 35 public generative/sequence models. Pred -0.00005..-0.00015
+FBnl,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p minus 38 public GLM/GAM/GLM-boost. Pred -0.00003..-0.0001
+FBnn,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p minus 26 public nets. Pred -0.00001..-0.00005
+FBgl,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: ours + public gen + GLM families only. Pred -0.00005..-0.00015
