@@ -1332,3 +1332,54 @@ They're informative for the playbook's technique list and are not Final B candid
 **Decision: Final B stays FB1p.** Public never breaks an OOF result (README §5, S6E11), and Final A = B13 has no public members, so it already hedges this. Raised at CP5 with FBnam as the named alternative.
 
 **Dec 27 queue:** FBnat FBnot FBnam FBnan FBnro (after tonight's FBnfo FBnte FBnrt FBngb FBb25).
+
+### 2026-12-26 (b): the last 20 slots (Dec 28–31) pre-registered
+
+Asked for by the user: build all 20 on the VM now. Chain `scripts/vm_dec28_31_final_week.sh`, pools `scripts/final_week_pools.py`. Every stack is the FB1p recipe (nested L2 logit, C 0.01) unless stated. Family groups come from member names, as before.
+
+**Rule for all 20.** They are diagnostics. With 20 looks at the same OOF, one will look good by luck, so none becomes a final unless it beats FB1p by > 2 paired SE *and* ≥ 0.000044 *and* the user agrees. FBw2 is the only one built as an upgrade. FBc3 and FBc30 are never candidates, because C stays pinned (S6E11: tuning C on OOF lost on private in 8 of 8 twins).
+
+**Dec 28: does a lean pool hold, and does the amanatar gain appear on other pools?**
+
+| run | what | prediction |
+|---|---|---|
+| FBln | lean pool: ours + generative + GLM + amanatar trees | −0.00002..−0.00008 vs FB1p |
+| FBlx | lean pool without amanatar's trees | −0.00005..−0.00013 vs FBln |
+| FAam | B13 legs + amanatar's 11 trees | +0.00005..+0.0002 vs B13 |
+| FAot | B13 legs + the other 35 plain-named trees | +0.00003..+0.00015 vs B13 |
+| FBw2 | FB1p + 10 wave-2 verified members | 0..+0.00004 vs FB1p |
+
+**Dec 29: which single public family is worth most when added to B13?** (the add-one side of the leave-one-out ablations)
+
+| run | what | prediction |
+|---|---|---|
+| FAgn | B13 legs + 31 public generative models | +0.0002..+0.0004 vs B13 |
+| FAfo | B13 legs + 15 fixed-order generative models | +0.00015..+0.0003 vs B13 |
+| FAro | B13 legs + the 16 other generative models | +0.0001..+0.0003 vs B13 |
+| FAgl | B13 legs + 16 public GLM/GAM models | +0.0001..+0.00025 vs B13 |
+| FAgb | B13 legs + 20 GLM-started boosters | +0.0001..+0.00025 vs B13 |
+
+**Dec 30: how much do the recipe and the pool draw matter?**
+
+| run | what | prediction |
+|---|---|---|
+| FBc3 | FB1p at stronger L2 (C 0.003) | −0.00004..+0.00001 vs FB1p |
+| FBc30 | FB1p at weaker L2 (C 0.03) | −0.00001..+0.00003 vs FB1p |
+| FBh1 | ours + random half 1 of the public legs | −0.00004..−0.00015 vs FB1p |
+| FBh2 | ours + random half 2 of the public legs | −0.00004..−0.00015 vs FB1p |
+| FBhm | rank-mean of the two half-pool stacks | −0.00002..−0.00008 vs FB1p |
+
+**Dec 31: neighbours of the finals.**
+
+| run | what | prediction |
+|---|---|---|
+| FAnn | B13 legs + 24 public nets | +0.00003..+0.00012 vs B13 |
+| FBtf | FB1p minus our TF1 | −0.00001..−0.00005 vs FB1p |
+| FBor | FB1p minus our RealMLP and TabM legs | −0.00003..+0.00001 vs FB1p |
+| FBav | rank-mean of the two finals (B13, FB1p) | −0.00005..−0.00015 vs FB1p |
+| FBcl | Caruana selection on the lean pool | −0.00002..−0.0001 vs FBln |
+
+How the reads work:
+- **amanatar.** If its trees add about the same OOF to a lean pool (FBln vs FBlx) and to B13 alone (FAam), the OOF gain is robust to the pool. That does not separate signal from a leak, since a leak would transfer too. FAam vs B13 on public is the cleaner check: a large OOF gain with no public gain points to a leak. FAot is the control.
+- **Halves.** FBh1 against FBh2 shows how much a random draw of public members moves the stack. FBhm shows whether averaging two half-pools matches one full stack.
+- **FBav** is what submitting a mix of the finals would give. It isn't a third final.
