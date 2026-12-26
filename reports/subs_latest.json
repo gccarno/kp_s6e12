@@ -1,7 +1,7 @@
 {
- "snapshot_utc": "2026-12-24 14:31",
+ "snapshot_utc": "2026-12-26 12:19",
  "daily_limit": 5,
- "today": "2026-12-24",
+ "today": "2026-12-26",
  "used_today": 0,
  "left_today": 5,
  "days": [
@@ -122,48 +122,58 @@
   },
   {
    "date": "2026-12-24",
+   "used": 5,
+   "left": 0
+  },
+  {
+   "date": "2026-12-25",
+   "used": 5,
+   "left": 0
+  },
+  {
+   "date": "2026-12-26",
    "used": 0,
    "left": 5
   }
  ],
- "total_used": 115,
+ "total_used": 125,
  "total_unused": 0,
- "left_overall": 40,
+ "left_overall": 30,
  "tonight": [
   {
-   "run_id": "e2751e4a",
-   "tag": "B24",
-   "oof": 0.837224,
+   "run_id": "515e3e9f",
+   "tag": "FBnfo",
+   "oof": 0.83773,
    "src": "queue",
-   "description": "B24: B13 with both seed bags (TMb for TM1, RM5e4b for RM5e4)"
+   "description": "FBnfo: FB1p minus fixed-order/sequence generative members, n"
   },
   {
-   "run_id": "664fe187",
-   "tag": "RM5e4b",
-   "oof": 0.836769,
+   "run_id": "02a5bd9c",
+   "tag": "FBnte",
+   "oof": 0.837815,
    "src": "queue",
-   "description": "RM5e4b: rank-mean of RM5e4 + RM5e4s1 (RealMLP 4-epoch 2-seed"
+   "description": "FBnte: FB1p minus public token/TE/pair trees, nested L2 logi"
   },
   {
-   "run_id": "0e808b20",
-   "tag": "FM3",
-   "oof": 0.837771,
+   "run_id": "ccd92943",
+   "tag": "FBnrt",
+   "oof": 0.837732,
    "src": "queue",
-   "description": "FM3: M2's method on FB1p's 186 legs (L2 stack + LightGBM res"
+   "description": "FBnrt: FB1p minus public trees whose names show no token/TE/"
   },
   {
-   "run_id": "14c1749a",
-   "tag": "FB1m",
-   "oof": 0.837825,
+   "run_id": "63b64ff9",
+   "tag": "FBngb",
+   "oof": 0.837805,
    "src": "queue",
-   "description": "FB1m: FB1p's stack + row meta features (member logit sd, sd"
+   "description": "FBngb: FB1p minus GLM-started boosters, nested L2 logit stac"
   },
   {
-   "run_id": "44735ffa",
-   "tag": "RM5e4s1",
-   "oof": 0.836673,
+   "run_id": "570731de",
+   "tag": "FBb25",
+   "oof": 0.837812,
    "src": "queue",
-   "description": "RM5e4s1: RM5e4 (RealMLP, 4 epochs) at model_seed 1, Kaggle T"
+   "description": "FBb25: FB1p + TM1s1 as its own leg, nested L2 logit stack C"
   }
  ],
  "banked_beyond": [],

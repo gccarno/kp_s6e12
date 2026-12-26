@@ -1292,3 +1292,21 @@ They're informative for the playbook's technique list and are not Final B candid
 | FBb25 + TM1s1 | 0.837812 | +0.000004 | tie | hit |
 
 **The pattern across both batches.** The best *single* techniques (GLM-boost, token/TE trees, public RealMLP/TabM) add nothing to the pool. The value sits in views that differ from the rest: generative models scored by Bayes' rule (above all the fixed-order ones), plain trees in a pool that is otherwise token-heavy, and GLMs. A member earns its place by being different from the pool, not by being strong alone. FB1p stays Final B.
+
+### 2026-12-26: Dec 24–25 public read; the 0.845 cluster explained; Dec 27 pre-registered
+
+**Public (Dec 24–25).** B24 0.83829, RM5e4b 0.83812, RM5e4s1 0.83811, FM3 0.83882, FB1m 0.83880, FBnt 0.83884, FBng 0.83879, FBnl 0.83874, FBnn 0.83881, FBgl 0.83882. The FB runs span 0.0001 on public. That's under half a public SD (0.00022), so public neither confirms nor contradicts the OOF family ablations (largest OOF gap 0.000178). FB1p (0.83880) stays Final B.
+
+**The 0.845 cluster (148 teams ≥ 0.844, none between 0.843 and 0.844; #100 went 0.83936 → 0.84498 in four days).** Read from the public notebook `omralinovtllama/s6e12-narwhal-public-super-blend` (0.84496). It uses 913 public submissions with their public scores to update each test row's attrition probability, i.e. it reconstructs the public labels. The author says it deliberately fits the public split, and that in simulation it lost about 0.002–0.006 on the private 80%. We don't use it. Our finals are fitted on OOF only. Expect that group to fall on private.
+
+**Correction to the Dec 24 read.** FBnrt's 46 "plain-named" trees include amanatar's 11, and dropping the amanatar bank had already cost −0.000101 (FB1a). So "plain trees carry the value because the pool is token-heavy" was not established: it may be one bank. The names also don't show which features a tree uses. The next batch separates the two.
+
+**Dec 27, pre-registered (`scripts/vm_dec27_amanatar.sh`), all vs FB1p. Informative only, not Final B candidates.**
+
+| run | minus | prediction |
+|---|---|---|
+| FBnat | amanatar's 11 trees | −0.00004..−0.00009 |
+| FBnot | the other 35 plain-named trees | −0.00002..+0.00001 |
+| FBnam | the whole amanatar bank (19) | −0.00007..−0.00013 |
+| FBnan | amanatar's 8 non-tree members | −0.00001..−0.00004 |
+| FBnro | the 16 generative members outside FBnfo and amanatar | −0.00003..−0.0001 |

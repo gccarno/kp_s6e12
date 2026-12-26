@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-24 05:00 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP4 Dec 23 · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-26 12:45 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP5 Dec 27 · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -26,15 +26,15 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 
 **Public Dec 22–23:** all 10 FB variants 0.83874–0.83882, inside noise; FB1p 0.83880 = FB1. **CP4 passed in silence: Final A = B13, Final B = FB1p.**
 - **Meta and families (Dec 24):** the residual meta-stack FM3 fails (−0.000038; third null, closed); disagreement features FB1m tie (+0.000016). Removing a public family from FB1p costs: generative −0.000178, trees −0.000077, GLMs −0.000069, nets −0.000006. Trees carry negative net stack weight yet help, so weights aren't contributions.
-- **Inside the families:** fixed-order generative models −0.000079 and plain trees −0.000076 when removed; token/TE trees, GLM-boost and a 2nd TabM seed all tie. The strongest solo techniques are redundant; the different views carry the gain.
+- **Inside the families:** fixed-order generative models −0.000079 and 46 plain-named trees −0.000076 when removed (11 of those are amanatar's: being separated); token/TE trees, GLM-boost and a 2nd TabM seed all tie. The strongest solo techniques are redundant.
 
-**Tonight (Dec 24):** B24 RM5e4b FM3 FB1m RM5e4s1. **Dec 25:** FBnt FBng FBnl FBnn FBgl. **Dec 26:** FBnfo FBnte FBnrt FBngb FBb25. **Dec 27:** nothing banked yet: planned at CP5 prep, banked by the Dec 26 20:00Z fill guard.
+**Public Dec 24–25:** FB runs 0.83874–0.83884, inside noise. **Tonight (Dec 26):** FBnfo FBnte FBnrt FBngb FBb25. **Dec 27 (building):** FBnat FBnot FBnam FBnan FBnro, which test whether the plain-tree effect is really one bank (amanatar). **Dec 28–31:** 20 slots, nothing banked; auto-fill is off from Dec 28.
 **Next:** **CP5 Dec 27**: finals shortlist (defaults A = B13, B = FB1p) + predicted private · finals selected on Kaggle Dec 29.
 
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
-**GPU week Dec 19–25:** ~12.3 / 30 h used; resets Dec 26 00:00 UTC. Phase 4 needs no GPU.
-**Public rank:** **534 / 2497 (top 21%**, Dec 22; was top 37%) · best **0.83886 (FB1a)** · #100 0.83936 · #1 0.84277.
+**GPU week Dec 26–Jan 1:** 0 / 30 h used.
+**Public rank:** **668 / 2957 (top 23%)** · best **0.83886 (FB1a)** · #100 0.84498 · #1 0.84711. 148 teams sit at 0.844+ using a public method that reconstructs the public labels from ~900 scored files; its author reports losing 0.002–0.006 on private in simulation. Not used here.
 
 **Phase 3 verdict so far:** 8 families have failed Gate 2 by about −0.0001: FT, NODE, TabR, two GAMs, and TabPFN twice. The pool already carries the nearly additive structure plus the income lookup. Remaining gains are in Final-A hardening (seed bags, stack vs rank-mean) and Phase 4 (public pool). CP3 is Dec 19 and can come earlier.
 
-**Next check-ins (UTC):** VM cron every 2 h · Dec 22 20:00 fill guard · Dec 23 CP4.
+**Next check-ins (UTC):** VM cron every 2 h · Dec 27 CP5.

@@ -109,8 +109,8 @@ TMb,3,tabm,TM1,bag,GATE2 PASS,"0.836826: +0.000216 vs TM1 (above pred +0.00005..
 B17,3,stack,B13,stack,TIE,0.837261: +0.000002 vs B13 (pred +0.00001..+0.00004; below seed floor). TMb weight +0.053 vs TM1's +0.206 in B16. Tie -> B13 stays the Final-A stack recipe. Not queued (public cannot break a tie) Public 0.83832 vs B13 0.83835 (-0.00003; tie as predicted).
 B18,3,stack,B13,stack,PASS,"0.837186: -0.000072 vs B13 (paired SE 0.000013, 5.5 SD). TF1 is load-bearing -> protect its 5 fold kernels. Pred -0.0001..-0.0003: smaller, because TD1 (distilgpt2, also text) soaks up weight +0.107 -> +0.311. Banked Dec 18 Public 0.83834 vs B13 0.83835 (-0.00001; same sign as OOF -0.000072, well inside public SD 0.00022)."
 B19,3,stack,B13,stack,FAIL,"0.837217: -0.000042 vs B13 (paired SE 0.000008, 5 SD). The 6 RealMLP variants + CB0 carry real signal; 8-leg recipe rejected, Final A stays B13's 15 legs. Banked Dec 18 Public 0.83831 vs B13 0.83835 (-0.00004; agrees with OOF -0.000042)."
-RM5e4s1,3,realmlp,RM5e4,seed,GATE2 PASS,"0.836673: -0.000031 vs RM5e4 (pred +-0.0002: hit). Gate 2 ADD +0.000030 +/- 0.000014 (2.1 SD), SWAP +0.000017: pass. Extra (auto-fill later)"
-RM5e4b,3,realmlp,RM5e4,bag,GATE2 PASS,0.836769: +0.000065 vs RM5e4 (pred +0.00002..+0.00010: hit). Gate 2 ADD +0.000038 +/- 0.000013 (2.9 SD). But in B23 its weight falls to +0.022 (RM5e4 had +0.189): the stack spreads it over the other RealMLP variants. Extra
+RM5e4s1,3,realmlp,RM5e4,seed,GATE2 PASS,"0.836673: -0.000031 vs RM5e4 (pred +-0.0002: hit). Gate 2 ADD +0.000030 +/- 0.000014 (2.1 SD), SWAP +0.000017: pass. Extra (auto-fill later). Public 0.83811"
+RM5e4b,3,realmlp,RM5e4,bag,GATE2 PASS,0.836769: +0.000065 vs RM5e4 (pred +0.00002..+0.00010: hit). Gate 2 ADD +0.000038 +/- 0.000013 (2.9 SD). But in B23 its weight falls to +0.022 (RM5e4 had +0.189): the stack spreads it over the other RealMLP variants. Extra. Public 0.83812
 B23,3,stack,B13,stack,TIE,"0.837236: -0.000023 vs B13 (paired SE 0.000005; under the 0.000044 seed floor). Pred +0..+0.00003: miss low. Bagging one of 7 interchangeable RealMLP legs moves weight around, not signal; B13 stays. Saturday insurance Public 0.83832 (-0.00003 vs B13)."
 TF1s1,3,lm,TF1,seed,GATE2 FAIL,"0.836680 vs TF1 0.836653 (+0.000027; pred +-0.0003: hit). Folds reproduce TF1 fold-for-fold (f2 0.83597 vs 0.83590, f3 0.83711 vs 0.83714): the 0.0012 fold spread is fold difficulty, not seed noise. Gate 2 ADD +0.000049, SWAP -0.000001: fail Public 0.83776 vs TF1 0.83760 (+0.00016; OOF +0.000027)."
 TF1b,3,lm,TF1,bag,GATE2 FAIL,"0.836806: +0.000153 over TF1 (pred +0.0002..+0.0005: miss, low). Gate 2 ADD +0.000037, SWAP -0.000021: fail. Averaging seeds improves TF1 alone but not what it adds to the pool Public 0.83780 vs TF1 0.83760 (+0.00020; agrees with OOF +0.00015)."
@@ -118,7 +118,7 @@ B20,3,stack,B13,stack,FAIL,"0.837226: -0.000033 vs B13 (paired SE 0.000010, 3.3 
 B21,3,stack,B13,stack,FAIL,"0.837193: -0.000066 vs B13 (paired SE 0.000010, 6.6 SE, above the floor): worse. Both bags together lose. Final A stays B13 Public 0.83834 (-0.00001 vs B13)."
 TF1s1f0,3,lm,TF1f0,component,DONE,"fold 0 of TF1s1: 0.836909 vs TF1f0 0.836789 (+0.000120, seed noise)"
 TF1s1f1,3,lm,TF1f1,component,DONE,"fold 1 of TF1s1: 0.836931 vs TF1f1 0.837006 (-0.000075, seed noise)"
-B24,3,stack,B17,blend,TIE,0.837224: -0.000035 vs B13 (paired SE 0.000009; below the 0.000044 floor). Pred tie: hit. Both bags together still just reshuffle weight. Saturday auto-fill bank
+B24,3,stack,B17,blend,TIE,0.837224: -0.000035 vs B13 (paired SE 0.000009; below the 0.000044 floor). Pred tie: hit. Both bags together still just reshuffle weight. Saturday auto-fill bank. Public 0.83829
 B25,3,stack,B13,blend,TIE,"0.837278: +0.000019 vs B13 (paired SE 0.000008, 2.4 SE but below the 0.000044 seed floor, so no replacement). Pred tie: hit. Best OOF stack so far by a hair. Saturday auto-fill bank; public 0.83833"
 TF1s1f2,3,lm,TF1f2,component,DONE,"fold 2 of TF1s1: 0.835974 vs TF1f2 0.835902 (+0.000072, seed noise)"
 TF1s1f3,3,lm,TF1f3,component,DONE,"fold 3 of TF1s1: 0.837114 vs TF1f3 0.837144 (-0.000030, seed noise)"
@@ -143,15 +143,20 @@ FB8,4,public_pool,FB1,diagnostic,FAIL,0.837805: -0.000011 vs FB1 (SE 0.000014). 
 FB1p,4,public_pool,FB1,diagnostic,TIE,0.837809: -0.000007 vs FB1 (pred hit). Ties with 20 fewer legs: default Final B at CP4 unless FB8 clears
 FB6,4,public_pool,FB1,final_b,TIE,0.837839: +0.000023 vs FB1 (2.6 SE but under the 0.000044 floor; pred +0.00005..+0.0002 missed low). Wave 2 added only 8 tier-A members (199 vs 191): most were dups of super-bank members. FB1p stays default Final B
 FB9,4,public_pool,FB6,diagnostic,FAIL,"0.837921: +0.000082 vs FB6 (+0.000106 vs FB1). Inside the +-0.0001 prediction but above the 0.000044 alignment gate: read as fold leakage from unverified tier B, not signal. Never a final"
-FM3,4,meta,FB1p,diagnostic,FAIL,0.837771: -0.000038 vs FB1p (2.9 SE; pred -0.00003..+0.00003: just below). LightGBM stopped at 3-28 rounds per fold: the residual of a 186-leg stack holds nothing trees can find. Meta axis closed for good
-FB1m,4,meta,FB1p,diagnostic,TIE,"0.837825: +0.000016 vs FB1p (2.7 SE but under the 0.000044 floor; pred 0..+0.00003: hit). Disagreement features get tiny weights (sd -0.0007, sd x mean -0.089). Not a Final B change"
-FBnt,4,public_pool,FB1p,diagnostic,INFO,"0.837732: -0.000077 vs FB1p (3.9 SE; pred tie: MISS). Trees net -0.62 weight yet are worth +0.00008: offsetting signs are corrections, not dead weight"
-FBng,4,public_pool,FB1p,diagnostic,INFO,0.837631: -0.000178 vs FB1p (6.4 SE; pred -0.00005..-0.00015: slightly beyond). Generative token models are the most valuable public family
-FBnl,4,public_pool,FB1p,diagnostic,INFO,0.837739: -0.000069 vs FB1p (4 SE; pred -0.00003..-0.0001: hit). GLM/GAM/GLM-boost earn their place
-FBnn,4,public_pool,FB1p,diagnostic,TIE,"0.837802: -0.000006 vs FB1p (pred -0.00001..-0.00005: hit, tie). Our 9 RealMLP/TabM legs already cover public nets"
-FBgl,4,public_pool,FB1p,diagnostic,INFO,0.837715: -0.000093 vs FB1p (pred hit). 88 legs keep 83% of FB1p's gain over B13: gen + GLM + ours carry most of it
+FM3,4,meta,FB1p,diagnostic,FAIL,0.837771: -0.000038 vs FB1p (2.9 SE; pred -0.00003..+0.00003: just below). LightGBM stopped at 3-28 rounds per fold: the residual of a 186-leg stack holds nothing trees can find. Meta axis closed for good. Public 0.83882
+FB1m,4,meta,FB1p,diagnostic,TIE,"0.837825: +0.000016 vs FB1p (2.7 SE but under the 0.000044 floor; pred 0..+0.00003: hit). Disagreement features get tiny weights (sd -0.0007, sd x mean -0.089). Not a Final B change. Public 0.83880"
+FBnt,4,public_pool,FB1p,diagnostic,INFO,"0.837732: -0.000077 vs FB1p (3.9 SE; pred tie: MISS). Trees net -0.62 weight yet are worth +0.00008: offsetting signs are corrections, not dead weight. Public 0.83884"
+FBng,4,public_pool,FB1p,diagnostic,INFO,0.837631: -0.000178 vs FB1p (6.4 SE; pred -0.00005..-0.00015: slightly beyond). Generative token models are the most valuable public family. Public 0.83879
+FBnl,4,public_pool,FB1p,diagnostic,INFO,0.837739: -0.000069 vs FB1p (4 SE; pred -0.00003..-0.0001: hit). GLM/GAM/GLM-boost earn their place. Public 0.83874
+FBnn,4,public_pool,FB1p,diagnostic,TIE,"0.837802: -0.000006 vs FB1p (pred -0.00001..-0.00005: hit, tie). Our 9 RealMLP/TabM legs already cover public nets. Public 0.83881"
+FBgl,4,public_pool,FB1p,diagnostic,INFO,0.837715: -0.000093 vs FB1p (pred hit). 88 legs keep 83% of FB1p's gain over B13: gen + GLM + ours carry most of it. Public 0.83882
 FBnfo,4,public_pool,FB1p,diagnostic,INFO,0.837730: -0.000079 vs FB1p (4.2 SE; pred -0.00002..-0.00008: hit). 15 fixed-order generative models = 44% of the whole gen family's -0.000178
 FBnte,4,public_pool,FB1p,diagnostic,TIE,0.837815: +0.000006 vs FB1p (pred -0.00002..-0.00006: miss). 26 token/TE/pair trees add nothing: the GLMs and gen models already carry token information
-FBnrt,4,public_pool,FB1p,diagnostic,INFO,0.837732: -0.000076 vs FB1p (4.2 SE; pred -0.00002..+0.00001: MISS). Plain-named trees carry all of the tree family's value (FBnt -0.000077): a raw view the token-heavy pool lacks
+FBnrt,4,public_pool,FB1p,diagnostic,INFO,0.837732: -0.000076 vs FB1p (4.2 SE; pred -0.00002..+0.00001: MISS). Confounded: 11 of the 46 trees are amanatar's (FB1a -0.000101); FBnat/FBnot separate them
 FBngb,4,public_pool,FB1p,diagnostic,TIE,"0.837805: -0.000004 vs FB1p (pred -0.00001..-0.00005: miss, tie). GLM-boost, the strongest public GBDT recipe solo, is redundant beside plain GLMs + trees"
 FBb25,4,public_pool,FB1p,diagnostic,TIE,0.837812: +0.000004 vs FB1p (pred tie: hit). The second TabM seed adds nothing on the Final B pool
+FBnat,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p minus amanatar's 11 trees. Pred -0.00004..-0.00009
+FBnot,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p minus the other 35 plain-named trees. Pred -0.00002..+0.00001
+FBnam,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p minus the whole amanatar bank. Pred -0.00007..-0.00013
+FBnan,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p minus amanatar's 8 non-tree members. Pred -0.00001..-0.00004
+FBnro,4,public_pool,FB1p,diagnostic,RUNNING,PRE-REG: FB1p minus 16 generative members outside FBnfo and amanatar. Pred -0.00003..-0.0001

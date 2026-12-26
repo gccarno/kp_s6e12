@@ -123,3 +123,27 @@ ts,gpu,kernels,vm_chains,slots_free,would_fill,tonight,alerts
 2026-12-24 12:00Z,idle,nbc-submit:COMPLETE,,5,5,B24 RM5e4b FM3 FB1m RM5e4s1,GPU idle; CPU idle
 2026-12-24 14:00Z,idle,nbc-submit:COMPLETE,,5,5,B24 RM5e4b FM3 FB1m RM5e4s1,GPU idle; CPU idle
 2026-12-24 14:31Z,idle,nbc-submit:COMPLETE,,5,5,B24 RM5e4b FM3 FB1m RM5e4s1,GPU idle; CPU idle
+2026-12-24 16:00Z,idle,nbc-submit:COMPLETE,,5,5,B24 RM5e4b FM3 FB1m RM5e4s1,GPU idle; CPU idle
+2026-12-24 18:00Z,idle,nbc-submit:COMPLETE,,5,5,B24 RM5e4b FM3 FB1m RM5e4s1,GPU idle; CPU idle
+2026-12-24 20:00Z,idle,nbc-submit:COMPLETE,nbcseg,5,5,B24 RM5e4b FM3 FB1m RM5e4s1,GPU idle
+2026-12-24 22:00Z,idle,nbc-submit:COMPLETE,,5,5,B24 RM5e4b FM3 FB1m RM5e4s1,GPU idle; CPU idle
+2026-12-25 00:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnt FBng FBnl FBnn FBgl,GPU idle; CPU idle
+2026-12-25 02:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnt FBng FBnl FBnn FBgl,GPU idle; CPU idle
+2026-12-25 04:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnt FBng FBnl FBnn FBgl,GPU idle; CPU idle
+2026-12-25 06:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnt FBng FBnl FBnn FBgl,GPU idle; CPU idle
+2026-12-25 08:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnt FBng FBnl FBnn FBgl,GPU idle; CPU idle
+2026-12-25 10:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnt FBng FBnl FBnn FBgl,GPU idle; CPU idle
+2026-12-25 12:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnt FBng FBnl FBnn FBgl,GPU idle; CPU idle
+2026-12-25 14:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnt FBng FBnl FBnn FBgl,GPU idle; CPU idle
+2026-12-25 16:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnt FBng FBnl FBnn FBgl,GPU idle; CPU idle
+2026-12-25 18:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnt FBng FBnl FBnn FBgl,GPU idle; CPU idle
+2026-12-25 20:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnt FBng FBnl FBnn FBgl,GPU idle; CPU idle
+2026-12-25 22:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnt FBng FBnl FBnn FBgl,GPU idle; CPU idle
+2026-12-26 00:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnfo FBnte FBnrt FBngb FBb25,GPU idle; CPU idle
+2026-12-26 02:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnfo FBnte FBnrt FBngb FBb25,GPU idle; CPU idle
+2026-12-26 04:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnfo FBnte FBnrt FBngb FBb25,GPU idle; CPU idle
+2026-12-26 06:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnfo FBnte FBnrt FBngb FBb25,GPU idle; CPU idle
+2026-12-26 08:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnfo FBnte FBnrt FBngb FBb25,GPU idle; CPU idle
+2026-12-26 10:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnfo FBnte FBnrt FBngb FBb25,GPU idle; CPU idle
+2026-12-26 12:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnfo FBnte FBnrt FBngb FBb25,GPU idle; CPU idle
+2026-12-26 12:19Z,idle,nbc-submit:COMPLETE,,5,5,FBnfo FBnte FBnrt FBngb FBb25,GPU idle; CPU idle
