@@ -1383,3 +1383,41 @@ How the reads work:
 - **amanatar.** If its trees add about the same OOF to a lean pool (FBln vs FBlx) and to B13 alone (FAam), the OOF gain is robust to the pool. That does not separate signal from a leak, since a leak would transfer too. FAam vs B13 on public is the cleaner check: a large OOF gain with no public gain points to a leak. FAot is the control.
 - **Halves.** FBh1 against FBh2 shows how much a random draw of public members moves the stack. FBhm shows whether averaging two half-pools matches one full stack.
 - **FBav** is what submitting a mix of the finals would give. It isn't a third final.
+
+**Result (15:25Z Dec 26): all 20 built and queued, none failed. 13 predictions hit, 7 missed.**
+
+| run | twin | OOF | Δ (SE) | prediction | verdict | read |
+|---|---|---|---|---|---|---|
+| FBln | FB1p | 0.837770 | −0.000039 (1.7) | −0.00002..−0.00008 | hit | 73 legs do almost the work of 186 |
+| FBlx | FBln | 0.837689 | −0.000081 (5.1) | −0.00005..−0.00013 | hit | amanatar's trees matter in the lean pool too |
+| FAam | B13 | 0.837293 | +0.000034 (2.6) | +0.00005..+0.0002 | miss (low) | they add little to B13 alone |
+| FAot | B13 | 0.837357 | +0.000098 (4.3) | +0.00003..+0.00015 | hit | the control beats amanatar here |
+| FBw2 | FB1p | 0.837829 | +0.000020 (2.2) | 0..+0.00004 | hit | TIE: under the 0.000044 floor, so no upgrade |
+| FAgn | B13 | 0.837684 | +0.000425 (10.6) | +0.0002..+0.0004 | miss (high) | 77% of FB1p's gain from one family |
+| FAfo | B13 | 0.837672 | +0.000413 (10.6) | +0.00015..+0.0003 | miss (high) | 75% of FB1p's gain from 15 models |
+| FAro | B13 | 0.837550 | +0.000291 (8.8) | +0.0001..+0.0003 | hit | strong alone, nearly redundant beside the fixed-order 15 |
+| FAgl | B13 | 0.837383 | +0.000124 (4.8) | +0.0001..+0.00025 | hit |  |
+| FAgb | B13 | 0.837464 | +0.000205 (6.8) | +0.0001..+0.00025 | hit | second-best family alone, worth nothing in the full pool |
+| FBc3 | FB1p | 0.837817 | +0.000009 (1.0) | −0.00004..+0.00001 | hit | C hardly matters |
+| FBc30 | FB1p | 0.837810 | +0.000002 (0.3) | −0.00001..+0.00003 | hit | C hardly matters |
+| FBh1 | FB1p | 0.837703 | −0.000105 (4.6) | −0.00004..−0.00015 | hit |  |
+| FBh2 | FB1p | 0.837753 | −0.000056 (2.5) | −0.00004..−0.00015 | hit | the two random halves differ by 0.00005 |
+| FBhm | FB1p | 0.837799 | −0.000010 (0.7) | −0.00002..−0.00008 | miss (better) | averaging two half-pools recovers the full stack |
+| FAnn | B13 | 0.837438 | +0.000179 (6.4) | +0.00003..+0.00012 | miss (high) | nets help B13, but add nothing to the full pool |
+| FBtf | FB1p | 0.837806 | −0.000003 (0.4) | −0.00001..−0.00005 | miss, tie | our TF1 is covered by the public generative models |
+| FBor | FB1p | 0.837808 | −0.000001 (0.2) | −0.00003..+0.00001 | hit | our nets are covered by the public ones |
+| FBav | FB1p | 0.837696 | −0.000113 (4.7) | −0.00005..−0.00015 | hit | mixing the finals just lands between them |
+| FBcl | FBln | 0.837655 | −0.000115 (5.2) | −0.00002..−0.0001 | miss (low) | picks only positive weights, so it loses the corrections |
+
+**What we learned.**
+- **One family does most of the work.** Fifteen fixed-order generative models added to B13 give +0.000413, 75% of FB1p's +0.000550. The other 16 generative models add +0.000291 alone but only +0.000012 on top of those fifteen.
+- **Add-one and leave-one-out answer different questions.** Public nets are worth +0.000179 added to B13 and 0.000006 removed from FB1p; GLM-boost +0.000205 and 0.000004. The families overlap: their separate gains sum to about twice the joint gain. Add-one says what to build first; leave-one-out says what can be dropped now.
+- **The recipe is stable.** A tenfold range of C (0.003 to 0.03) moves OOF by under 0.00001. Two random half-pools differ by 0.00005, and their average matches the full stack.
+- **Greedy selection loses to the L2 stack** (FBcl −0.000115). It can only add models, never subtract, and it kept 13 of 73.
+- **Our own legs are replaceable in FB1p.** Dropping TF1 (FBtf) or our eight RealMLP/TabM legs (FBor) changes nothing, though TF1 is load-bearing in B13 (B18 −0.000072).
+
+**amanatar, updated.** Its trees cost −0.00008..−0.00009 when removed from pools holding the public generative and GLM models, but add only +0.000034 to B13. Their net stack weight is negative (−0.27 in FAam, −0.44 in FBln, −0.48 in FB1p), so the stack mostly uses them as a correction to other models. An optimistic, leaky leg would normally earn positive weight and help B13 as well, so this leans against a simple leak without ruling one out. **The planned public check has little power:** FAam's OOF gain is smaller than one paired public SD (about 0.00006), so its public score can't settle this, whatever it shows.
+
+**Finals unchanged: A = B13, B = FB1p.** The best OOF of the 20, FBw2, is +0.000020 over FB1p, under the 0.000044 floor.
+
+**Queue: 30 of 30 remaining slots filled, in order,** Dec 26 to Dec 31.

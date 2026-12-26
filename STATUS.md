@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-26 14:00 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP5 Dec 27 · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-26 15:50 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP5 Dec 27 · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -28,13 +28,14 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 - **Meta and families (Dec 24):** the residual meta-stack FM3 fails (−0.000038; third null, closed); disagreement features FB1m tie (+0.000016). Removing a public family from FB1p costs: generative −0.000178, trees −0.000077, GLMs −0.000069, nets −0.000006. Trees carry negative net stack weight yet help, so weights aren't contributions.
 - **Inside the families:** fixed-order generative models −0.000079 and 46 plain-named trees −0.000076 when removed. **All of that tree effect is one bank's 11 trees** (amanatar: −0.000090; the other 35 tie at +0.000017); token/TE trees, GLM-boost and a 2nd TabM seed all tie. The strongest solo techniques are redundant.
 
-**Public Dec 24–25:** FB runs 0.83874–0.83884, inside noise. **Tonight (Dec 26):** FBnfo FBnte FBnrt FBngb FBb25. **Dec 27 (5/5 queued):** FBnat FBnot FBnam FBnan FBnro. **Dec 28–31:** all 20 slots building on the VM since 13:51Z and queued in order (README 2026-12-26 b). Dec 28 lean pool + amanatar on other pools; Dec 29 one public family added to B13; Dec 30 recipe twins; Dec 31 neighbours of the finals. All diagnostics; auto-fill is off from Dec 28.
-**Open for CP5:** FB1p gets 0.00009 OOF from amanatar's trees, but dropping that bank scored *higher* on public (FB1a, a 2.5 SD disagreement, partly selection). Their folds match ours; a leak inside a fold can't be ruled out. Default stays FB1p; the alternative is FBnam (OOF 0.837720).
+**Public Dec 24–25:** FB runs 0.83874–0.83884, inside noise. **Tonight (Dec 26):** FBnfo FBnte FBnrt FBngb FBb25. **Dec 27 (5/5 queued):** FBnat FBnot FBnam FBnan FBnro. **Dec 28–31: 20/20 built and queued** (README 2026-12-26 b), so all 30 remaining slots are filled.
+- **Last 20, main reads:** 15 fixed-order generative models added to B13 give 75% of FB1p's gain (+0.000413). A 73-leg lean pool is within 0.00004 of the 186-leg one. C from 0.003 to 0.03 changes nothing. FBw2 (+10 wave-2 members) +0.000020: tie. **Finals unchanged.**
+**Open for CP5:** FB1p gets 0.00009 OOF from amanatar's trees, while FB1a (without that bank) scored higher on public (2.5 SD, partly selection). New: those trees add only +0.000034 to B13 and carry negative net weight, so they act as corrections, which leans against a simple leak. Not settled, and public can't settle it. Default stays FB1p; the alternative is FBnam (0.837720).
 **Next:** **CP5 Dec 27**: finals shortlist (defaults A = B13, B = FB1p) + predicted private · finals selected on Kaggle Dec 29.
 
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
 **GPU week Dec 26–Jan 1:** 0 / 30 h used.
-**Public rank:** **669 / 2961 (top 23%)** · best **0.83886 (FB1a)** · #100 0.84499 · #1 0.84711. 148 teams sit at 0.844+ using a public method that reconstructs the public labels from ~900 scored files; its author reports losing 0.002–0.006 on private in simulation. Not used here.
+**Public rank:** **674 / 2975 (top 23%)** · best **0.83886 (FB1a)** · #100 0.84501 · #1 0.84711. 148 teams sit at 0.844+ using a public method that reconstructs the public labels from ~900 scored files; its author reports losing 0.002–0.006 on private in simulation. Not used here.
 
 **Phase 3 verdict so far:** 8 families have failed Gate 2 by about −0.0001: FT, NODE, TabR, two GAMs, and TabPFN twice. The pool already carries the nearly additive structure plus the income lookup. Remaining gains are in Final-A hardening (seed bags, stack vs rank-mean) and Phase 4 (public pool). CP3 is Dec 19 and can come earlier.
 

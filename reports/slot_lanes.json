@@ -1,6 +1,6 @@
 {
  "daily_limit": 5,
- "generated_utc": "2026-12-26 13:57",
+ "generated_utc": "2026-12-26 15:39",
  "lanes": [
   {
    "date": "2026-12-24",
@@ -393,13 +393,52 @@
      "verdict": "RUNNING"
     },
     {
-     "state": "open"
+     "axis": "public_pool",
+     "created": "2026-12-26 13:58",
+     "description": "FAam: B13 legs + amanatar's 11 trees, nested L2 logit stack C 0.01",
+     "learner": "blend",
+     "one_liner": "PRE-REG: B13 legs + amanatar's 11 trees. Pred +0.00005..+0.0002 vs B13",
+     "oof": 0.837293,
+     "phase": "4",
+     "role": "diagnostic",
+     "run_id": "49e7274c",
+     "src": "queue",
+     "state": "planned",
+     "tag": "FAam",
+     "twin": "B13",
+     "verdict": "RUNNING"
     },
     {
-     "state": "open"
+     "axis": "public_pool",
+     "created": "2026-12-26 14:00",
+     "description": "FAot: B13 legs + the other 35 plain-named trees, nested L2 logit stack C 0.01",
+     "learner": "blend",
+     "one_liner": "PRE-REG: B13 legs + the other 35 plain-named trees. Pred +0.00003..+0.00015 vs B13",
+     "oof": 0.837357,
+     "phase": "4",
+     "role": "diagnostic",
+     "run_id": "16c2afff",
+     "src": "queue",
+     "state": "planned",
+     "tag": "FAot",
+     "twin": "B13",
+     "verdict": "RUNNING"
     },
     {
-     "state": "open"
+     "axis": "public_pool",
+     "created": "2026-12-26 14:09",
+     "description": "FBw2: FB1p + 10 wave-2 verified members, nested L2 logit stack C 0.01",
+     "learner": "blend",
+     "one_liner": "PRE-REG: FB1p + 10 wave-2 verified members. Pred 0..+0.00004 vs FB1p",
+     "oof": 0.837829,
+     "phase": "4",
+     "role": "diagnostic",
+     "run_id": "5a965ddc",
+     "src": "queue",
+     "state": "planned",
+     "tag": "FBw2",
+     "twin": "FB1p",
+     "verdict": "RUNNING"
     }
    ]
   }
@@ -416,7 +455,25 @@
   "385e0ae5",
   "99860941",
   "ceb06fcf",
-  "89f0a408"
+  "89f0a408",
+  "49e7274c",
+  "16c2afff",
+  "5a965ddc",
+  "26442dee",
+  "3f41d699",
+  "1cc62d12",
+  "e6d88e1c",
+  "ada6b8fa",
+  "c15f62c1",
+  "f3ada88e",
+  "f54e6156",
+  "d4631b81",
+  "c3f70301",
+  "f42ef76d",
+  "58ed2977",
+  "7d18f066",
+  "30b5f373",
+  "b646e340"
  ],
  "scheduler_utc": "23:15",
  "today": "2026-12-26"
