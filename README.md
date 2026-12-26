@@ -1310,3 +1310,25 @@ They're informative for the playbook's technique list and are not Final B candid
 | FBnam | the whole amanatar bank (19) | −0.00007..−0.00013 |
 | FBnan | amanatar's 8 non-tree members | −0.00001..−0.00004 |
 | FBnro | the 16 generative members outside FBnfo and amanatar | −0.00003..−0.0001 |
+
+**Result, Dec 27 batch (13:00Z Dec 26), all vs FB1p (0.837809):**
+
+| run | OOF | Δ | prediction | read |
+|---|---|---|---|---|
+| FBnat no amanatar trees (−11) | 0.837719 | −0.000090 (5.6 SE) | −0.00004..−0.00009 | hit. The whole "plain-tree" effect |
+| FBnot no other plain-named trees (−35) | 0.837826 | +0.000017 (1.7 SE) | −0.00002..+0.00001 | tie, just above the range. These add nothing |
+| FBnam no amanatar at all (−19) | 0.837720 | −0.000089 (5.2 SE) | −0.00007..−0.00013 | hit. Same as dropping only its trees |
+| FBnan no amanatar non-trees (−8) | 0.837805 | −0.000004 | −0.00001..−0.00004 | miss, tie |
+| FBnro no other generative (−16) | 0.837799 | −0.000010 (1 SE) | −0.00003..−0.0001 | miss, tie |
+
+**What this settles.** The Dec 24 "plain trees differ from a token-heavy pool" explanation is wrong: 35 of the 46 plain-named trees add nothing, and one author's 11 carry all of it. We don't know what makes those 11 different. On the generative side, removing the 15 fixed-order models costs −0.000079, the other 16 −0.000010, but all 35 −0.000178. The groups partly stand in for each other, so single-group ablations understate the family.
+
+**Is the amanatar gain real, or a small leak?** Open. The evidence:
+- *For concern:* FB1a (FB1 without amanatar) lost 0.000101 on OOF but scored 0.00006 higher on public. The paired bootstrap SD at public size is 0.000065 for that pair, so OOF and public disagree by about 2.5 SD. FBnt, which also lacks these trees, is joint second on public.
+- *Against:* FB1a was noticed because it is the highest of 25 FB/FM public scores, which overstates the surprise. FB1r, tied with FBnt, keeps the bank. FBnt is scored on the same public rows, so it isn't a second independent sign; tonight's FBnrt and tomorrow's FBnat and FBnam won't be either.
+- *Checked:* amanatar's own fold file equals ours on all 699,689 rows, so declared fold mismatch is ruled out. Leakage inside a fold (early stopping or encoding on the scored fold) can't be seen from predictions.
+- *Stakes:* at most about 0.0001 of FB1p's 0.00055 OOF gain. FBnam without the bank is still +0.00046 over B13.
+
+**Decision: Final B stays FB1p.** Public never breaks an OOF result (README §5, S6E11), and Final A = B13 has no public members, so it already hedges this. Raised at CP5 with FBnam as the named alternative.
+
+**Dec 27 queue:** FBnat FBnot FBnam FBnan FBnro (after tonight's FBnfo FBnte FBnrt FBngb FBb25).
