@@ -1,6 +1,6 @@
 {
  "daily_limit": 5,
- "generated_utc": "2026-12-26 13:19",
+ "generated_utc": "2026-12-26 13:57",
  "lanes": [
   {
    "date": "2026-12-24",
@@ -225,7 +225,7 @@
      "created": "2026-12-24 04:34",
      "description": "FBnrt: FB1p minus public trees whose names show no token/TE/pair features, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "0.837732: -0.000076 vs FB1p (4.2 SE; pred -0.00002..+0.00001: MISS). Confounded: 11 of the 46 trees are amanatar's (FB1a -0.000101); FBnat/FBnot separate them",
+     "one_liner": "0.837732: -0.000076 vs FB1p (4.2 SE; pred -0.00002..+0.00001: MISS). Resolved Dec 26: all of it is amanatar's 11 trees (FBnat -0.000090; the other 35 tie, FBnot)",
      "oof": 0.837732,
      "phase": "4",
      "role": "diagnostic",
@@ -279,7 +279,7 @@
      "created": "2026-12-26 12:29",
      "description": "FBnat: FB1p minus amanatar's trees, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG: FB1p minus amanatar's 11 trees. Pred -0.00004..-0.00009",
+     "one_liner": "0.837719: -0.000090 vs FB1p (5.6 SE; pred -0.00004..-0.00009: hit). amanatar's 11 trees carry the whole plain-tree effect",
      "oof": 0.837719,
      "phase": "4",
      "role": "diagnostic",
@@ -288,14 +288,14 @@
      "state": "planned",
      "tag": "FBnat",
      "twin": "FB1p",
-     "verdict": "RUNNING"
+     "verdict": "INFO"
     },
     {
      "axis": "public_pool",
      "created": "2026-12-26 12:36",
      "description": "FBnot: FB1p minus the other plain-named public trees, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG: FB1p minus the other 35 plain-named trees. Pred -0.00002..+0.00001",
+     "one_liner": "0.837826: +0.000017 vs FB1p (1.7 SE; pred -0.00002..+0.00001: just above; TIE). The other 35 plain-named trees add nothing",
      "oof": 0.837826,
      "phase": "4",
      "role": "diagnostic",
@@ -304,14 +304,14 @@
      "state": "planned",
      "tag": "FBnot",
      "twin": "FB1p",
-     "verdict": "RUNNING"
+     "verdict": "INFO"
     },
     {
      "axis": "public_pool",
      "created": "2026-12-26 12:43",
      "description": "FBnam: FB1p minus the whole amanatar bank, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG: FB1p minus the whole amanatar bank. Pred -0.00007..-0.00013",
+     "one_liner": "0.837720: -0.000089 vs FB1p (5.2 SE; pred -0.00007..-0.00013: hit). Same as dropping only its trees",
      "oof": 0.83772,
      "phase": "4",
      "role": "diagnostic",
@@ -320,14 +320,14 @@
      "state": "planned",
      "tag": "FBnam",
      "twin": "FB1p",
-     "verdict": "RUNNING"
+     "verdict": "INFO"
     },
     {
      "axis": "public_pool",
      "created": "2026-12-26 12:51",
      "description": "FBnan: FB1p minus amanatar's non-tree members, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG: FB1p minus amanatar's 8 non-tree members. Pred -0.00001..-0.00004",
+     "one_liner": "0.837805: -0.000004 vs FB1p (0.4 SE; pred -0.00001..-0.00004: miss; TIE). amanatar's non-tree members add nothing",
      "oof": 0.837805,
      "phase": "4",
      "role": "diagnostic",
@@ -336,14 +336,14 @@
      "state": "planned",
      "tag": "FBnan",
      "twin": "FB1p",
-     "verdict": "RUNNING"
+     "verdict": "INFO"
     },
     {
      "axis": "public_pool",
      "created": "2026-12-26 12:58",
      "description": "FBnro: FB1p minus the generative members outside FBnfo, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG: FB1p minus 16 generative members outside FBnfo and amanatar. Pred -0.00003..-0.0001",
+     "one_liner": "0.837799: -0.000010 vs FB1p (1 SE; pred -0.00003..-0.0001: miss; TIE). The value sits in the 15 fixed-order models, partly backed up by these 16",
      "oof": 0.837799,
      "phase": "4",
      "role": "diagnostic",
@@ -352,7 +352,7 @@
      "state": "planned",
      "tag": "FBnro",
      "twin": "FB1p",
-     "verdict": "RUNNING"
+     "verdict": "INFO"
     }
    ]
   },
@@ -361,10 +361,36 @@
    "offset": 2,
    "slots": [
     {
-     "state": "open"
+     "axis": "public_pool",
+     "created": "2026-12-26 13:52",
+     "description": "FBln: lean pool: ours + generative + GLM + amanatar trees, nested L2 logit stack C 0.01",
+     "learner": "blend",
+     "one_liner": "PRE-REG: lean pool: ours + generative + GLM + amanatar trees. Pred -0.00002..-0.00008 vs FB1p",
+     "oof": 0.83777,
+     "phase": "4",
+     "role": "diagnostic",
+     "run_id": "ceb06fcf",
+     "src": "queue",
+     "state": "planned",
+     "tag": "FBln",
+     "twin": "FB1p",
+     "verdict": "RUNNING"
     },
     {
-     "state": "open"
+     "axis": "public_pool",
+     "created": "2026-12-26 13:55",
+     "description": "FBlx: lean pool without amanatar's trees, nested L2 logit stack C 0.01",
+     "learner": "blend",
+     "one_liner": "PRE-REG: lean pool without amanatar's trees. Pred -0.00005..-0.00013 vs FBln",
+     "oof": 0.837689,
+     "phase": "4",
+     "role": "diagnostic",
+     "run_id": "89f0a408",
+     "src": "queue",
+     "state": "planned",
+     "tag": "FBlx",
+     "twin": "FBln",
+     "verdict": "RUNNING"
     },
     {
      "state": "open"
@@ -388,7 +414,9 @@
   "da35cc2e",
   "c92f9aab",
   "385e0ae5",
-  "99860941"
+  "99860941",
+  "ceb06fcf",
+  "89f0a408"
  ],
  "scheduler_utc": "23:15",
  "today": "2026-12-26"

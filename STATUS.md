@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-26 13:45 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP5 Dec 27 · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-26 14:00 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP5 Dec 27 · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -28,7 +28,7 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 - **Meta and families (Dec 24):** the residual meta-stack FM3 fails (−0.000038; third null, closed); disagreement features FB1m tie (+0.000016). Removing a public family from FB1p costs: generative −0.000178, trees −0.000077, GLMs −0.000069, nets −0.000006. Trees carry negative net stack weight yet help, so weights aren't contributions.
 - **Inside the families:** fixed-order generative models −0.000079 and 46 plain-named trees −0.000076 when removed. **All of that tree effect is one bank's 11 trees** (amanatar: −0.000090; the other 35 tie at +0.000017); token/TE trees, GLM-boost and a 2nd TabM seed all tie. The strongest solo techniques are redundant.
 
-**Public Dec 24–25:** FB runs 0.83874–0.83884, inside noise. **Tonight (Dec 26):** FBnfo FBnte FBnrt FBngb FBb25. **Dec 27 (5/5 queued):** FBnat FBnot FBnam FBnan FBnro. **Dec 28–31:** 20 slots, nothing banked; auto-fill is off from Dec 28.
+**Public Dec 24–25:** FB runs 0.83874–0.83884, inside noise. **Tonight (Dec 26):** FBnfo FBnte FBnrt FBngb FBb25. **Dec 27 (5/5 queued):** FBnat FBnot FBnam FBnan FBnro. **Dec 28–31:** all 20 slots building on the VM since 13:51Z and queued in order (README 2026-12-26 b). Dec 28 lean pool + amanatar on other pools; Dec 29 one public family added to B13; Dec 30 recipe twins; Dec 31 neighbours of the finals. All diagnostics; auto-fill is off from Dec 28.
 **Open for CP5:** FB1p gets 0.00009 OOF from amanatar's trees, but dropping that bank scored *higher* on public (FB1a, a 2.5 SD disagreement, partly selection). Their folds match ours; a leak inside a fold can't be ruled out. Default stays FB1p; the alternative is FBnam (OOF 0.837720).
 **Next:** **CP5 Dec 27**: finals shortlist (defaults A = B13, B = FB1p) + predicted private · finals selected on Kaggle Dec 29.
 
