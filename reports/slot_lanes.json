@@ -1,101 +1,10 @@
 {
  "daily_limit": 5,
- "generated_utc": "2026-12-26 15:39",
+ "generated_utc": "2026-12-27 00:20",
  "lanes": [
   {
-   "date": "2026-12-24",
-   "offset": -2,
-   "slots": [
-    {
-     "axis": "stack",
-     "created": "2026-12-19 01:04",
-     "description": "B24: B13 with both seed bags (TMb for TM1, RM5e4b for RM5e4); nested L2 logit stack C 0.01",
-     "learner": "blend",
-     "one_liner": "0.837224: -0.000035 vs B13 (paired SE 0.000009; below the 0.000044 floor). Pred tie: hit. Both bags together still just reshuffle weight. Saturday auto-fill bank. Public 0.83829",
-     "oof": 0.837224,
-     "phase": "3",
-     "public": 0.83829,
-     "role": "blend",
-     "run_id": "e2751e4a",
-     "state": "scored",
-     "submitted": "2026-12-24 23:15",
-     "tag": "B24",
-     "twin": "B17",
-     "verdict": "TIE"
-    },
-    {
-     "axis": "realmlp",
-     "created": "2026-12-18 02:31",
-     "description": "RM5e4b: rank-mean of RM5e4 + RM5e4s1 (RealMLP 4-epoch 2-seed bag)",
-     "learner": "blend",
-     "one_liner": "0.836769: +0.000065 vs RM5e4 (pred +0.00002..+0.00010: hit). Gate 2 ADD +0.000038 +/- 0.000013 (2.9 SD). But in B23 its weight falls to +0.022 (RM5e4 had +0.189): the stack spreads it over the other RealMLP variants. Extra. Public 0.83812",
-     "oof": 0.836769,
-     "phase": "3",
-     "public": 0.83812,
-     "role": "bag",
-     "run_id": "664fe187",
-     "state": "scored",
-     "submitted": "2026-12-24 23:15",
-     "tag": "RM5e4b",
-     "twin": "RM5e4",
-     "verdict": "GATE2 PASS"
-    },
-    {
-     "axis": "meta",
-     "created": "2026-12-24 01:55",
-     "description": "FM3: M2's method on FB1p's 186 legs (L2 stack + LightGBM residual on logits and raw columns, nested)",
-     "learner": "blend",
-     "one_liner": "0.837771: -0.000038 vs FB1p (2.9 SE; pred -0.00003..+0.00003: just below). LightGBM stopped at 3-28 rounds per fold: the residual of a 186-leg stack holds nothing trees can find. Meta axis closed for good. Public 0.83882",
-     "oof": 0.837771,
-     "phase": "4",
-     "public": 0.83882,
-     "role": "diagnostic",
-     "run_id": "0e808b20",
-     "state": "scored",
-     "submitted": "2026-12-24 23:15",
-     "tag": "FM3",
-     "twin": "FB1p",
-     "verdict": "FAIL"
-    },
-    {
-     "axis": "meta",
-     "created": "2026-12-24 02:01",
-     "description": "FB1m: FB1p's stack + row meta features (member logit sd, sd x mean), nested L2 logit stack C 0.01",
-     "learner": "blend",
-     "one_liner": "0.837825: +0.000016 vs FB1p (2.7 SE but under the 0.000044 floor; pred 0..+0.00003: hit). Disagreement features get tiny weights (sd -0.0007, sd x mean -0.089). Not a Final B change. Public 0.83880",
-     "oof": 0.837825,
-     "phase": "4",
-     "public": 0.8388,
-     "role": "diagnostic",
-     "run_id": "14c1749a",
-     "state": "scored",
-     "submitted": "2026-12-24 23:15",
-     "tag": "FB1m",
-     "twin": "FB1p",
-     "verdict": "TIE"
-    },
-    {
-     "axis": "realmlp",
-     "created": "2026-12-18 02:30",
-     "description": "RM5e4s1: RM5e4 (RealMLP, 4 epochs) at model_seed 1, Kaggle T4",
-     "learner": "realmlp",
-     "one_liner": "0.836673: -0.000031 vs RM5e4 (pred +-0.0002: hit). Gate 2 ADD +0.000030 +/- 0.000014 (2.1 SD), SWAP +0.000017: pass. Extra (auto-fill later). Public 0.83811",
-     "oof": 0.836673,
-     "phase": "3",
-     "public": 0.83811,
-     "role": "seed",
-     "run_id": "44735ffa",
-     "state": "scored",
-     "submitted": "2026-12-24 23:15",
-     "tag": "RM5e4s1",
-     "twin": "RM5e4",
-     "verdict": "GATE2 PASS"
-    }
-   ]
-  },
-  {
    "date": "2026-12-25",
-   "offset": -1,
+   "offset": -2,
    "slots": [
     {
      "axis": "public_pool",
@@ -186,7 +95,7 @@
   },
   {
    "date": "2026-12-26",
-   "offset": 0,
+   "offset": -1,
    "slots": [
     {
      "axis": "public_pool",
@@ -196,10 +105,11 @@
      "one_liner": "0.837730: -0.000079 vs FB1p (4.2 SE; pred -0.00002..-0.00008: hit). 15 fixed-order generative models = 44% of the whole gen family's -0.000178",
      "oof": 0.83773,
      "phase": "4",
+     "public": 0.83882,
      "role": "diagnostic",
      "run_id": "515e3e9f",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-26 23:15",
      "tag": "FBnfo",
      "twin": "FB1p",
      "verdict": "INFO"
@@ -212,10 +122,11 @@
      "one_liner": "0.837815: +0.000006 vs FB1p (pred -0.00002..-0.00006: miss). 26 token/TE/pair trees add nothing: the GLMs and gen models already carry token information",
      "oof": 0.837815,
      "phase": "4",
+     "public": 0.83884,
      "role": "diagnostic",
      "run_id": "02a5bd9c",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-26 23:15",
      "tag": "FBnte",
      "twin": "FB1p",
      "verdict": "TIE"
@@ -228,10 +139,11 @@
      "one_liner": "0.837732: -0.000076 vs FB1p (4.2 SE; pred -0.00002..+0.00001: MISS). Resolved Dec 26: all of it is amanatar's 11 trees (FBnat -0.000090; the other 35 tie, FBnot)",
      "oof": 0.837732,
      "phase": "4",
+     "public": 0.83883,
      "role": "diagnostic",
      "run_id": "ccd92943",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-26 23:15",
      "tag": "FBnrt",
      "twin": "FB1p",
      "verdict": "INFO"
@@ -244,10 +156,11 @@
      "one_liner": "0.837805: -0.000004 vs FB1p (pred -0.00001..-0.00005: miss, tie). GLM-boost, the strongest public GBDT recipe solo, is redundant beside plain GLMs + trees",
      "oof": 0.837805,
      "phase": "4",
+     "public": 0.8388,
      "role": "diagnostic",
      "run_id": "63b64ff9",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-26 23:15",
      "tag": "FBngb",
      "twin": "FB1p",
      "verdict": "TIE"
@@ -260,10 +173,11 @@
      "one_liner": "0.837812: +0.000004 vs FB1p (pred tie: hit). The second TabM seed adds nothing on the Final B pool",
      "oof": 0.837812,
      "phase": "4",
+     "public": 0.8388,
      "role": "diagnostic",
      "run_id": "570731de",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-26 23:15",
      "tag": "FBb25",
      "twin": "FB1p",
      "verdict": "TIE"
@@ -272,7 +186,7 @@
   },
   {
    "date": "2026-12-27",
-   "offset": 1,
+   "offset": 0,
    "slots": [
     {
      "axis": "public_pool",
@@ -285,7 +199,7 @@
      "role": "diagnostic",
      "run_id": "25615374",
      "src": "queue",
-     "state": "planned",
+     "state": "tonight",
      "tag": "FBnat",
      "twin": "FB1p",
      "verdict": "INFO"
@@ -301,7 +215,7 @@
      "role": "diagnostic",
      "run_id": "da35cc2e",
      "src": "queue",
-     "state": "planned",
+     "state": "tonight",
      "tag": "FBnot",
      "twin": "FB1p",
      "verdict": "INFO"
@@ -317,7 +231,7 @@
      "role": "diagnostic",
      "run_id": "c92f9aab",
      "src": "queue",
-     "state": "planned",
+     "state": "tonight",
      "tag": "FBnam",
      "twin": "FB1p",
      "verdict": "INFO"
@@ -333,7 +247,7 @@
      "role": "diagnostic",
      "run_id": "385e0ae5",
      "src": "queue",
-     "state": "planned",
+     "state": "tonight",
      "tag": "FBnan",
      "twin": "FB1p",
      "verdict": "INFO"
@@ -349,7 +263,7 @@
      "role": "diagnostic",
      "run_id": "99860941",
      "src": "queue",
-     "state": "planned",
+     "state": "tonight",
      "tag": "FBnro",
      "twin": "FB1p",
      "verdict": "INFO"
@@ -358,14 +272,14 @@
   },
   {
    "date": "2026-12-28",
-   "offset": 2,
+   "offset": 1,
    "slots": [
     {
      "axis": "public_pool",
      "created": "2026-12-26 13:52",
      "description": "FBln: lean pool: ours + generative + GLM + amanatar trees, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG: lean pool: ours + generative + GLM + amanatar trees. Pred -0.00002..-0.00008 vs FB1p",
+     "one_liner": "0.837770: -0.000039 vs FB1p (1.7 SE; pred -0.00002..-0.00008: hit). 73 legs do almost the work of 186",
      "oof": 0.83777,
      "phase": "4",
      "role": "diagnostic",
@@ -374,14 +288,14 @@
      "state": "planned",
      "tag": "FBln",
      "twin": "FB1p",
-     "verdict": "RUNNING"
+     "verdict": "INFO"
     },
     {
      "axis": "public_pool",
      "created": "2026-12-26 13:55",
      "description": "FBlx: lean pool without amanatar's trees, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG: lean pool without amanatar's trees. Pred -0.00005..-0.00013 vs FBln",
+     "one_liner": "0.837689: -0.000081 vs FBln (5.1 SE; pred -0.00005..-0.00013: hit). Amanatar's trees matter in the lean pool too",
      "oof": 0.837689,
      "phase": "4",
      "role": "diagnostic",
@@ -390,14 +304,14 @@
      "state": "planned",
      "tag": "FBlx",
      "twin": "FBln",
-     "verdict": "RUNNING"
+     "verdict": "INFO"
     },
     {
      "axis": "public_pool",
      "created": "2026-12-26 13:58",
      "description": "FAam: B13 legs + amanatar's 11 trees, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG: B13 legs + amanatar's 11 trees. Pred +0.00005..+0.0002 vs B13",
+     "one_liner": "0.837293: +0.000034 vs B13 (2.6 SE; pred +0.00005..+0.0002: miss (low)). They add little to B13 alone",
      "oof": 0.837293,
      "phase": "4",
      "role": "diagnostic",
@@ -406,14 +320,14 @@
      "state": "planned",
      "tag": "FAam",
      "twin": "B13",
-     "verdict": "RUNNING"
+     "verdict": "INFO"
     },
     {
      "axis": "public_pool",
      "created": "2026-12-26 14:00",
      "description": "FAot: B13 legs + the other 35 plain-named trees, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG: B13 legs + the other 35 plain-named trees. Pred +0.00003..+0.00015 vs B13",
+     "one_liner": "0.837357: +0.000098 vs B13 (4.3 SE; pred +0.00003..+0.00015: hit). The control beats amanatar here",
      "oof": 0.837357,
      "phase": "4",
      "role": "diagnostic",
@@ -422,14 +336,14 @@
      "state": "planned",
      "tag": "FAot",
      "twin": "B13",
-     "verdict": "RUNNING"
+     "verdict": "INFO"
     },
     {
      "axis": "public_pool",
      "created": "2026-12-26 14:09",
      "description": "FBw2: FB1p + 10 wave-2 verified members, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG: FB1p + 10 wave-2 verified members. Pred 0..+0.00004 vs FB1p",
+     "one_liner": "0.837829: +0.000020 vs FB1p (2.2 SE; pred 0..+0.00004: hit). TIE: under the 0.000044 floor, so no upgrade",
      "oof": 0.837829,
      "phase": "4",
      "role": "diagnostic",
@@ -438,17 +352,98 @@
      "state": "planned",
      "tag": "FBw2",
      "twin": "FB1p",
-     "verdict": "RUNNING"
+     "verdict": "INFO"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "offset": 2,
+   "slots": [
+    {
+     "axis": "public_pool",
+     "created": "2026-12-26 14:12",
+     "description": "FAgn: B13 legs + 31 public generative models, nested L2 logit stack C 0.01",
+     "learner": "blend",
+     "one_liner": "0.837684: +0.000425 vs B13 (10.6 SE; pred +0.0002..+0.0004: miss (high)). 77% of FB1p's gain from one family",
+     "oof": 0.837684,
+     "phase": "4",
+     "role": "diagnostic",
+     "run_id": "26442dee",
+     "src": "queue",
+     "state": "planned",
+     "tag": "FAgn",
+     "twin": "B13",
+     "verdict": "INFO"
+    },
+    {
+     "axis": "public_pool",
+     "created": "2026-12-26 14:14",
+     "description": "FAfo: B13 legs + 15 fixed-order generative models, nested L2 logit stack C 0.01",
+     "learner": "blend",
+     "one_liner": "0.837672: +0.000413 vs B13 (10.6 SE; pred +0.00015..+0.0003: miss (high)). 75% of FB1p's gain from 15 models",
+     "oof": 0.837672,
+     "phase": "4",
+     "role": "diagnostic",
+     "run_id": "3f41d699",
+     "src": "queue",
+     "state": "planned",
+     "tag": "FAfo",
+     "twin": "B13",
+     "verdict": "INFO"
+    },
+    {
+     "axis": "public_pool",
+     "created": "2026-12-26 14:17",
+     "description": "FAro: B13 legs + the 16 other generative models, nested L2 logit stack C 0.01",
+     "learner": "blend",
+     "one_liner": "0.837550: +0.000291 vs B13 (8.8 SE; pred +0.0001..+0.0003: hit). Strong alone, nearly redundant beside the fixed-order 15",
+     "oof": 0.83755,
+     "phase": "4",
+     "role": "diagnostic",
+     "run_id": "1cc62d12",
+     "src": "queue",
+     "state": "planned",
+     "tag": "FAro",
+     "twin": "B13",
+     "verdict": "INFO"
+    },
+    {
+     "axis": "public_pool",
+     "created": "2026-12-26 14:20",
+     "description": "FAgl: B13 legs + 16 public GLM/GAM models, nested L2 logit stack C 0.01",
+     "learner": "blend",
+     "one_liner": "0.837383: +0.000124 vs B13 (4.8 SE; pred +0.0001..+0.00025: hit)",
+     "oof": 0.837383,
+     "phase": "4",
+     "role": "diagnostic",
+     "run_id": "e6d88e1c",
+     "src": "queue",
+     "state": "planned",
+     "tag": "FAgl",
+     "twin": "B13",
+     "verdict": "INFO"
+    },
+    {
+     "axis": "public_pool",
+     "created": "2026-12-26 14:22",
+     "description": "FAgb: B13 legs + 20 GLM-started boosters, nested L2 logit stack C 0.01",
+     "learner": "blend",
+     "one_liner": "0.837464: +0.000205 vs B13 (6.8 SE; pred +0.0001..+0.00025: hit). Second-best family alone, worth nothing in the full pool",
+     "oof": 0.837464,
+     "phase": "4",
+     "role": "diagnostic",
+     "run_id": "ada6b8fa",
+     "src": "queue",
+     "state": "planned",
+     "tag": "FAgb",
+     "twin": "B13",
+     "verdict": "INFO"
     }
    ]
   }
  ],
  "queue": [
-  "515e3e9f",
-  "02a5bd9c",
-  "ccd92943",
-  "63b64ff9",
-  "570731de",
   "25615374",
   "da35cc2e",
   "c92f9aab",
@@ -476,5 +471,5 @@
   "b646e340"
  ],
  "scheduler_utc": "23:15",
- "today": "2026-12-26"
+ "today": "2026-12-27"
 }

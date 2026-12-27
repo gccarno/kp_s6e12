@@ -150,11 +150,11 @@ FBng,4,public_pool,FB1p,diagnostic,INFO,0.837631: -0.000178 vs FB1p (6.4 SE; pre
 FBnl,4,public_pool,FB1p,diagnostic,INFO,0.837739: -0.000069 vs FB1p (4 SE; pred -0.00003..-0.0001: hit). GLM/GAM/GLM-boost earn their place. Public 0.83874
 FBnn,4,public_pool,FB1p,diagnostic,TIE,"0.837802: -0.000006 vs FB1p (pred -0.00001..-0.00005: hit, tie). Our 9 RealMLP/TabM legs already cover public nets. Public 0.83881"
 FBgl,4,public_pool,FB1p,diagnostic,INFO,0.837715: -0.000093 vs FB1p (pred hit). 88 legs keep 83% of FB1p's gain over B13: gen + GLM + ours carry most of it. Public 0.83882
-FBnfo,4,public_pool,FB1p,diagnostic,INFO,0.837730: -0.000079 vs FB1p (4.2 SE; pred -0.00002..-0.00008: hit). 15 fixed-order generative models = 44% of the whole gen family's -0.000178
-FBnte,4,public_pool,FB1p,diagnostic,TIE,0.837815: +0.000006 vs FB1p (pred -0.00002..-0.00006: miss). 26 token/TE/pair trees add nothing: the GLMs and gen models already carry token information
-FBnrt,4,public_pool,FB1p,diagnostic,INFO,"0.837732: -0.000076 vs FB1p (4.2 SE; pred -0.00002..+0.00001: MISS). Resolved Dec 26: all of it is amanatar's 11 trees (FBnat -0.000090; the other 35 tie, FBnot)"
-FBngb,4,public_pool,FB1p,diagnostic,TIE,"0.837805: -0.000004 vs FB1p (pred -0.00001..-0.00005: miss, tie). GLM-boost, the strongest public GBDT recipe solo, is redundant beside plain GLMs + trees"
-FBb25,4,public_pool,FB1p,diagnostic,TIE,0.837812: +0.000004 vs FB1p (pred tie: hit). The second TabM seed adds nothing on the Final B pool
+FBnfo,4,public_pool,FB1p,diagnostic,INFO,"0.837730: -0.000079 vs FB1p (4.2 SE; pred -0.00002..-0.00008: hit). 15 fixed-order generative models = 44% of the whole gen family's -0.000178. Public 0.83882"
+FBnte,4,public_pool,FB1p,diagnostic,TIE,"0.837815: +0.000006 vs FB1p (pred -0.00002..-0.00006: miss). 26 token/TE/pair trees add nothing: the GLMs and gen models already carry token information. Public 0.83884"
+FBnrt,4,public_pool,FB1p,diagnostic,INFO,"0.837732: -0.000076 vs FB1p (4.2 SE; pred -0.00002..+0.00001: MISS). Resolved Dec 26: all of it is amanatar's 11 trees (FBnat -0.000090; the other 35 tie, FBnot). Public 0.83883"
+FBngb,4,public_pool,FB1p,diagnostic,TIE,"0.837805: -0.000004 vs FB1p (pred -0.00001..-0.00005: miss, tie). GLM-boost, the strongest public GBDT recipe solo, is redundant beside plain GLMs + trees. Public 0.83880"
+FBb25,4,public_pool,FB1p,diagnostic,TIE,"0.837812: +0.000004 vs FB1p (pred tie: hit). The second TabM seed adds nothing on the Final B pool. Public 0.83880"
 FBnat,4,public_pool,FB1p,diagnostic,INFO,"0.837719: -0.000090 vs FB1p (5.6 SE; pred -0.00004..-0.00009: hit). amanatar's 11 trees carry the whole plain-tree effect"
 FBnot,4,public_pool,FB1p,diagnostic,INFO,"0.837826: +0.000017 vs FB1p (1.7 SE; pred -0.00002..+0.00001: just above; TIE). The other 35 plain-named trees add nothing"
 FBnam,4,public_pool,FB1p,diagnostic,INFO,"0.837720: -0.000089 vs FB1p (5.2 SE; pred -0.00007..-0.00013: hit). Same as dropping only its trees"

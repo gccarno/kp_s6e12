@@ -1421,3 +1421,19 @@ How the reads work:
 **Finals unchanged: A = B13, B = FB1p.** The best OOF of the 20, FBw2, is +0.000020 over FB1p, under the 0.000044 floor.
 
 **Queue: 30 of 30 remaining slots filled, in order,** Dec 26 to Dec 31.
+
+### 2026-12-27: Dec 26 public read; how many fixed-order models does B13 need?
+
+**Public (Dec 26).** FBnfo 0.83882, FBnte 0.83884, FBnrt 0.83883, FBngb 0.83880, FBb25 0.83880; FB1p is 0.83880. All inside noise. Six family ablations (FBnt FBng FBnl FBgl FBnfo FBnrt) lose 0.000095 on OOF on average and gain 0.000007 on public. They share FB1p as comparator and the same public rows, so that is one weak observation, not six. The large gap (FB1p over B13, +0.00055 OOF) does reproduce on public (+0.00045).
+
+**Exploratory, not pre-registered, not archived: B13 plus one or two fixed-order generative models** (same recipe, C 0.01).
+
+| added to B13 | OOF | vs B13 (0.837259) |
+|---|---|---|
+| fo10_mean (one member, an average over field orders) | 0.837545 | +0.000286 |
+| m019 r1b_causal_rev (one model) | 0.837432 | +0.000173 |
+| m018 r1b_causal (one model) | 0.837373 | +0.000114 |
+| fo10_mean + m019 | 0.837613 | +0.000354 |
+| all 15 (FAfo) | 0.837672 | +0.000413 |
+
+So one good member gives about half of FB1p's gain. That suggests a model of this type trained by us could lift the ours-only Final A, which is the only untried lever left. FBnfo says it would add little to FB1p.

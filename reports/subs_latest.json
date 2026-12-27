@@ -1,7 +1,7 @@
 {
- "snapshot_utc": "2026-12-26 15:39",
+ "snapshot_utc": "2026-12-27 11:13",
  "daily_limit": 5,
- "today": "2026-12-26",
+ "today": "2026-12-27",
  "used_today": 0,
  "left_today": 5,
  "days": [
@@ -132,48 +132,53 @@
   },
   {
    "date": "2026-12-26",
+   "used": 5,
+   "left": 0
+  },
+  {
+   "date": "2026-12-27",
    "used": 0,
    "left": 5
   }
  ],
- "total_used": 125,
+ "total_used": 130,
  "total_unused": 0,
- "left_overall": 30,
+ "left_overall": 25,
  "tonight": [
   {
-   "run_id": "515e3e9f",
-   "tag": "FBnfo",
-   "oof": 0.83773,
+   "run_id": "25615374",
+   "tag": "FBnat",
+   "oof": 0.837719,
    "src": "queue",
-   "description": "FBnfo: FB1p minus fixed-order/sequence generative members, n"
+   "description": "FBnat: FB1p minus amanatar's trees, nested L2 logit stack C"
   },
   {
-   "run_id": "02a5bd9c",
-   "tag": "FBnte",
-   "oof": 0.837815,
+   "run_id": "da35cc2e",
+   "tag": "FBnot",
+   "oof": 0.837826,
    "src": "queue",
-   "description": "FBnte: FB1p minus public token/TE/pair trees, nested L2 logi"
+   "description": "FBnot: FB1p minus the other plain-named public trees, nested"
   },
   {
-   "run_id": "ccd92943",
-   "tag": "FBnrt",
-   "oof": 0.837732,
+   "run_id": "c92f9aab",
+   "tag": "FBnam",
+   "oof": 0.83772,
    "src": "queue",
-   "description": "FBnrt: FB1p minus public trees whose names show no token/TE/"
+   "description": "FBnam: FB1p minus the whole amanatar bank, nested L2 logit s"
   },
   {
-   "run_id": "63b64ff9",
-   "tag": "FBngb",
+   "run_id": "385e0ae5",
+   "tag": "FBnan",
    "oof": 0.837805,
    "src": "queue",
-   "description": "FBngb: FB1p minus GLM-started boosters, nested L2 logit stac"
+   "description": "FBnan: FB1p minus amanatar's non-tree members, nested L2 log"
   },
   {
-   "run_id": "570731de",
-   "tag": "FBb25",
-   "oof": 0.837812,
+   "run_id": "99860941",
+   "tag": "FBnro",
+   "oof": 0.837799,
    "src": "queue",
-   "description": "FBb25: FB1p + TM1s1 as its own leg, nested L2 logit stack C"
+   "description": "FBnro: FB1p minus the generative members outside FBnfo, nest"
   }
  ],
  "banked_beyond": [],
