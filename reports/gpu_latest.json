@@ -1,9 +1,9 @@
 {
- "snapshot_utc": "2026-12-27 11:13",
+ "snapshot_utc": "2026-12-27 18:20",
  "week_start": "2026-12-26",
  "next_reset": "2027-01-02",
  "quota_hours": 30,
- "used_hours": 0.0,
+ "used_hours": 2.13,
  "in_flight": [],
  "weeks": [
   {
@@ -24,10 +24,27 @@
   },
   {
    "week": "2026-12-26",
-   "hours": 0.0
+   "hours": 2.13
   }
  ],
- "this_week_runs": [],
+ "this_week_runs": [
+  {
+   "run_tag": "FO1f0",
+   "hours": 0.35
+  },
+  {
+   "run_tag": "FO2f0",
+   "hours": 0.35
+  },
+  {
+   "run_tag": "FO1a",
+   "hours": 0.78
+  },
+  {
+   "run_tag": "FO1b",
+   "hours": 0.65
+  }
+ ],
  "readings": [
   {
    "snapshot_utc": "2026-12-05 18:45",

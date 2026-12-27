@@ -1460,3 +1460,33 @@ So one good member gives about half of FB1p's gain. That suggests a model of thi
 **Queue.** Tonight: FAfo FAgn first, then the new runs as they finish. FBc3 FBc30 FBtf FBor FBnan leave the queue when the new five enter.
 
 **Audit correction (fo10).** The five `sametsssx_fo10_*` members in tier A were trained on 10 folds, not our 5; the super-bank's "exact" label hid that. Their 10 folds sit inside ours apart from 2 of 699,689 rows, so no row was predicted by a model that saw its label or crossed our fold boundary. FB1p stands. Their models did train on 90% of the rows against our 80%, so part of their solo score (0.836984) comes from more data, and ours should land a little lower.
+
+**Result (Dec 27, 17:57Z).** B26 passes the gate and is the *proposed* Final A. Final A stays B13 until the user says otherwise.
+
+| run | OOF | read | prediction |
+|---|---|---|---|
+| FO1f0 / FO2f0 | 0.836998 / 0.836977 (fold 0) | health passes, 21 min per fold; FO2 is −0.000021, so FO1's recipe stays | hit |
+| FO1 | 0.836819 | level with RM5 (0.836811), our best single; TF1 is 0.836653 | hit |
+| FO1L | 0.836835 | +0.000016 vs FO1 | **miss** (+0.0001 at least) |
+| **B26** | **0.837386** | **+0.000128 vs B13**, SE 0.000019 (6.7 SE); folds +0.000097 +0.000144 +0.000042 +0.000144 +0.000145 | hit |
+| B27 | 0.837381 | +0.000122 vs B13 (6.4 SE), −0.000005 vs B26 | hit; not chosen |
+| FBfo | 0.837818 | +0.000009 vs FB1p: tie, under the 0.000044 floor | hit |
+
+Orders alone: csv 0.835563, reversed 0.835424, strongest first 0.836252, permutation 0.835887; their average is 0.836819. Averaging over orders gives +0.000567 over the best one.
+
+**Reading it.**
+- The family works when we train it ourselves, but it gives under half of what one public model (fo10_mean) gave B13 (+0.000286). FO1's solo score is only 0.000165 lower, so the difference isn't mostly solo strength. Candidate reasons, untested: their models saw 90% of the rows, and theirs averages more models.
+- FO1L missed because Bayes' rule already adds the token evidence with weight 1 each, and reweighting it found almost nothing.
+- FBfo ties, as FBnfo suggested: the public pool already holds this family.
+
+**Queue.** Checked on the VM: 25 runs, FAfo FAgn B27 B26 FO1 tonight; the five fillers are out.
+
+### Predicted private scores (committed 2026-12-27 18:18Z, before the reveal)
+
+Offset = median(public - OOF) over 130 paired runs = +0.00122 (IQR +0.00107 .. +0.00142); S6E10 prior offset +0.00046.
+
+| Run | OOF | Public | Predicted private | With S6E10 prior |
+|---|---|---|---|---|
+| B13 (cbb6f44e) | 0.83726 | 0.83835 | 0.83848 | 0.83772 |
+| B26 (407d7d53) | 0.83739 | nan | 0.83860 | 0.83785 |
+| FB1p (dc6e8d75) | 0.83781 | 0.8388 | 0.83903 | 0.83827 |

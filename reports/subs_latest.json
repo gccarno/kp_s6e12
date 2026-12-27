@@ -1,5 +1,5 @@
 {
- "snapshot_utc": "2026-12-27 11:40",
+ "snapshot_utc": "2026-12-27 18:19",
  "daily_limit": 5,
  "today": "2026-12-27",
  "used_today": 0,
@@ -160,25 +160,25 @@
    "description": "FAgn: B13 legs + 31 public generative models, nested L2 logi"
   },
   {
-   "run_id": "25615374",
-   "tag": "FBnat",
-   "oof": 0.837719,
+   "run_id": "5b8f9410",
+   "tag": "B27",
+   "oof": 0.837381,
    "src": "queue",
-   "description": "FBnat: FB1p minus amanatar's trees, nested L2 logit stack C"
+   "description": "B27: B13 + our FO1 and FO1L, nested L2 logit stack C 0.01"
   },
   {
-   "run_id": "da35cc2e",
-   "tag": "FBnot",
-   "oof": 0.837826,
+   "run_id": "407d7d53",
+   "tag": "B26",
+   "oof": 0.837386,
    "src": "queue",
-   "description": "FBnot: FB1p minus the other plain-named public trees, nested"
+   "description": "B26: B13 + our FO1, nested L2 logit stack C 0.01"
   },
   {
-   "run_id": "c92f9aab",
-   "tag": "FBnam",
-   "oof": 0.83772,
+   "run_id": "500a8234",
+   "tag": "FO1",
+   "oof": 0.836819,
    "src": "queue",
-   "description": "FBnam: FB1p minus the whole amanatar bank, nested L2 logit s"
+   "description": "FO1: our fixed-order generative field-token transformer (4 o"
   }
  ],
  "banked_beyond": [],

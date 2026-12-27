@@ -163,3 +163,8 @@ ts,gpu,kernels,vm_chains,slots_free,would_fill,tonight,alerts
 2026-12-27 10:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnat FBnot FBnam FBnan FBnro,GPU idle; CPU idle
 2026-12-27 11:13Z,idle,nbc-submit:COMPLETE,,5,5,FBnat FBnot FBnam FBnan FBnro,GPU idle; CPU idle
 2026-12-27 11:40Z,idle,nbc-submit:COMPLETE,,5,5,FAfo FAgn FBnat FBnot FBnam,GPU idle; CPU idle
+2026-12-27 12:00Z,busy,fo2f0:QUEUED fo1f0:QUEUED nbc-submit:COMPLETE,fogen,5,5,FAfo FAgn FBnat FBnot FBnam,
+2026-12-27 14:00Z,busy,fo2f0:RUNNING fo1f0:RUNNING nbc-submit:COMPLETE,fogen nbc5l,5,5,FAfo FAgn FBnat FBnot FBnam,
+2026-12-27 16:00Z,busy,fo1b:QUEUED fo1a:QUEUED nbc-submit:COMPLETE fo2f0:COMPLETE fo1f0:COMPLETE,fogen,5,5,FAfo FAgn FBnat FBnot FBnam,
+2026-12-27 18:00Z,idle,fo1b:COMPLETE fo1a:COMPLETE nbc-submit:COMPLETE fo2f0:COMPLETE fo1f0:COMPLETE,,5,5,FAfo FAgn B27 B26 FO1,GPU idle; CPU idle
+2026-12-27 18:18Z,idle,fo1b:COMPLETE fo1a:COMPLETE nbc-submit:COMPLETE fo2f0:COMPLETE fo1f0:COMPLETE,,5,5,FAfo FAgn B27 B26 FO1,GPU idle; CPU idle
