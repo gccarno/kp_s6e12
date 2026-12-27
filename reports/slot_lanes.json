@@ -1,6 +1,6 @@
 {
  "daily_limit": 5,
- "generated_utc": "2026-12-27 18:18",
+ "generated_utc": "2026-12-27 23:20",
  "lanes": [
   {
    "date": "2026-12-25",
@@ -196,10 +196,11 @@
      "one_liner": "0.837672: +0.000413 vs B13 (10.6 SE; pred +0.00015..+0.0003: miss (high)). 75% of FB1p's gain from 15 models",
      "oof": 0.837672,
      "phase": "4",
+     "public": 0.83868,
      "role": "diagnostic",
      "run_id": "3f41d699",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-27 23:15",
      "tag": "FAfo",
      "twin": "B13",
      "verdict": "INFO"
@@ -212,10 +213,11 @@
      "one_liner": "0.837684: +0.000425 vs B13 (10.6 SE; pred +0.0002..+0.0004: miss (high)). 77% of FB1p's gain from one family",
      "oof": 0.837684,
      "phase": "4",
+     "public": 0.83866,
      "role": "diagnostic",
      "run_id": "26442dee",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-27 23:15",
      "tag": "FAgn",
      "twin": "B13",
      "verdict": "INFO"
@@ -225,48 +227,51 @@
      "created": "2026-12-27 17:45",
      "description": "B27: B13 + our FO1 and FO1L, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG: B13 + FO1 + FO1L. Pred +0.0001..+0.00035 vs B13",
+     "one_liner": "0.837381: +0.000122 vs B13 (6.4 SE; hit) but -0.000005 vs B26: B26 is simpler and stays the candidate",
      "oof": 0.837381,
      "phase": "4",
+     "public": 0.83851,
      "role": "stack",
      "run_id": "5b8f9410",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-27 23:15",
      "tag": "B27",
      "twin": "B13",
-     "verdict": "RUNNING"
+     "verdict": "TIE"
     },
     {
      "axis": "generative",
      "created": "2026-12-27 17:43",
      "description": "B26: B13 + our FO1, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG: B13 + FO1. Pred +0.0001..+0.0003 vs B13; gate for Final A",
+     "one_liner": "0.837386: +0.000128 vs B13 (6.7 SE, all 5 folds up; pred +0.0001..+0.0003: hit). PROPOSED Final A, waiting for the user",
      "oof": 0.837386,
      "phase": "4",
+     "public": 0.83851,
      "role": "stack",
      "run_id": "407d7d53",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-27 23:15",
      "tag": "B26",
      "twin": "B13",
-     "verdict": "RUNNING"
+     "verdict": "PASS (gate)"
     },
     {
      "axis": "generative",
      "created": "2026-12-27 17:42",
      "description": "FO1: our fixed-order generative field-token transformer (4 orders), 5 folds",
      "learner": "fogen",
-     "one_liner": "PRE-REG: our fixed-order generative transformer. Pred solo 0.8360..0.8370",
+     "one_liner": "0.836819 solo (pred 0.8360..0.8370: hit). Level with RM5 0.836811, our best single; +0.000166 vs TF1",
      "oof": 0.836819,
      "phase": "4",
+     "public": 0.83836,
      "role": "family",
      "run_id": "500a8234",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-27 23:15",
      "tag": "FO1",
      "twin": "TF1",
-     "verdict": "RUNNING"
+     "verdict": "BANKED"
     }
    ]
   },
@@ -279,7 +284,7 @@
      "created": "2026-12-27 17:53",
      "description": "FBfo: FB1p + our FO1 and FO1L, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG: FB1p + FO1 + FO1L. Pred 0..+0.00004 vs FB1p",
+     "one_liner": "0.837818: +0.000009 vs FB1p (pred 0..+0.00004: hit). Under the 0.000044 floor: Final B unchanged",
      "oof": 0.837818,
      "phase": "4",
      "role": "diagnostic",
@@ -288,14 +293,14 @@
      "state": "planned",
      "tag": "FBfo",
      "twin": "FB1p",
-     "verdict": "RUNNING"
+     "verdict": "TIE"
     },
     {
      "axis": "generative",
      "created": "2026-12-27 17:43",
      "description": "FO1L: L2 logistic on FO1's 40 per-token LLRs + 4 order scores, nested, C 0.01",
      "learner": "blend",
-     "one_liner": "PRE-REG: L2 logistic on FO1 per-token LLRs. Pred +0.0001..+0.0004 vs FO1",
+     "one_liner": "0.836835: +0.000016 vs FO1 (pred +0.0001..+0.0004: miss). The per-token regression adds nothing to the plain score",
      "oof": 0.836835,
      "phase": "4",
      "role": "family",
@@ -304,7 +309,7 @@
      "state": "planned",
      "tag": "FO1L",
      "twin": "FO1",
-     "verdict": "RUNNING"
+     "verdict": "TIE"
     },
     {
      "axis": "public_pool",
@@ -444,11 +449,6 @@
   }
  ],
  "queue": [
-  "3f41d699",
-  "26442dee",
-  "5b8f9410",
-  "407d7d53",
-  "500a8234",
   "59cad890",
   "f2c89b84",
   "25615374",

@@ -1,11 +1,11 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-27 18:18 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP5 Dec 27 · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-27 23:37 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP5 Dec 27 · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
 |---|---|---|---|
-| **B26** B13 + FO1 | **0.837386** | tonight | **proposed Final A**: +0.000128 vs B13 (6.7 SE, all 5 folds). Needs your OK |
+| **B26** B13 + FO1 | **0.837386** | **0.83851** | **proposed Final A**: +0.000128 vs B13 (6.7 SE, all 5 folds). Needs your OK |
 | **B13** B11 + TM1 | **0.837259** | **0.83835** | current Final A (the default) |
 | **B6** stack TE1+TF1+RM5, C 0.01 | 0.837183 | 0.83829 | Final-A pool (CP2 default) |
 | R6 / R13 rank-means of B6 / B13 legs | 0.837148 / 0.837071 | 0.83828 / 0.83829 | stack beats rank-mean by 0.00004 (3 legs) / 0.00019 (15 legs) |
@@ -29,7 +29,7 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 - **Meta and families (Dec 24):** the residual meta-stack FM3 fails (−0.000038; third null, closed); disagreement features FB1m tie (+0.000016). Removing a public family from FB1p costs: generative −0.000178, trees −0.000077, GLMs −0.000069, nets −0.000006. Trees carry negative net stack weight yet help, so weights aren't contributions.
 - **Inside the families:** fixed-order generative models −0.000079 and 46 plain-named trees −0.000076 when removed. **All of that tree effect is one bank's 11 trees** (amanatar: −0.000090; the other 35 tie at +0.000017); token/TE trees, GLM-boost and a 2nd TabM seed all tie. The strongest solo techniques are redundant.
 
-**Public Dec 24–25:** FB runs 0.83874–0.83884, inside noise. **Dec 26:** 0.83880–0.83884, inside noise. **Tonight (Dec 27, 5/5 queued):** FAfo FAgn B27 B26 FO1. **Dec 28–31: 20/20 queued**, starting with FBfo FO1L FBnat FBnot FBnam.
+**Public Dec 24–25:** FB runs 0.83874–0.83884, inside noise. **Dec 26:** 0.83880–0.83884, inside noise. **Dec 27:** FAfo 0.83868, FAgn 0.83866, B26 0.83851, B27 0.83851, FO1 0.83836; the blends move the same way as on OOF. **Dec 28–31: 20/20 queued**, starting with FBfo FO1L FBnat FBnot FBnam.
 - **Last 20, main reads:** 15 fixed-order generative models added to B13 give 75% of FB1p's gain (+0.000413). A 73-leg lean pool is within 0.00004 of the 186-leg one. C from 0.003 to 0.03 changes nothing. FBw2 (+10 wave-2 members) +0.000020: tie. **Finals unchanged.**
 **Our own generative model is done** (README 2026-12-27 b). FO1 scores 0.836819 alone, level with our best single model. Added to B13 (B26) it gains +0.000128 and passes the gate. It adds nothing to FB1p (FBfo +0.000009), so Final B is unchanged.
 **Open for CP5:** FB1p gets 0.00009 OOF from amanatar's trees, while FB1a (without that bank) scored higher on public (2.5 SD, partly selection). New: those trees add only +0.000034 to B13 and carry negative net weight, so they act as corrections, which leans against a simple leak. Not settled, and public can't settle it. Default stays FB1p; the alternative is FBnam (0.837720).
@@ -37,8 +37,8 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
 **GPU week Dec 26–Jan 1:** ~2.1 / 30 h used.
-**Public rank:** **716 / 3093 (top 23%)** · best **0.83886 (FB1a)** · #100 0.84514 · #1 0.84711. 148 teams sit at 0.844+ using a public method that reconstructs the public labels from ~900 scored files; its author reports losing 0.002–0.006 on private in simulation. Not used here.
+**Public rank:** **721 / 3107 (top 23%)** · best **0.83886 (FB1a)** · #100 0.84515 · #1 0.84755. 148 teams sit at 0.844+ using a public method that reconstructs the public labels from ~900 scored files; its author reports losing 0.002–0.006 on private in simulation. Not used here.
 
 **Phase 3 verdict so far:** 8 families have failed Gate 2 by about −0.0001: FT, NODE, TabR, two GAMs, and TabPFN twice. The pool already carries the nearly additive structure plus the income lookup. Remaining gains are in Final-A hardening (seed bags, stack vs rank-mean) and Phase 4 (public pool). CP3 is Dec 19 and can come earlier.
 
-**Next check-ins (UTC):** VM cron every 2 h · CP5 today · Dec 28 read of tonight's five.
+**Next check-ins (UTC):** VM cron every 2 h · CP5 today · Dec 28 23:15Z next five · Dec 29 select finals.

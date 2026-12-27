@@ -1490,3 +1490,19 @@ Offset = median(public - OOF) over 130 paired runs = +0.00122 (IQR +0.00107 .. +
 | B13 (cbb6f44e) | 0.83726 | 0.83835 | 0.83848 | 0.83772 |
 | B26 (407d7d53) | 0.83739 | nan | 0.83860 | 0.83785 |
 | FB1p (dc6e8d75) | 0.83781 | 0.8388 | 0.83903 | 0.83827 |
+
+### 2026-12-27 (c): Dec 27 public read
+
+| run | OOF vs B13 | public | public vs B13 (0.83835) |
+|---|---|---|---|
+| FAfo | +0.000413 | 0.83868 | +0.00033 |
+| FAgn | +0.000425 | 0.83866 | +0.00031 |
+| B26 | +0.000128 | 0.83851 | +0.00016 |
+| B27 | +0.000122 | 0.83851 | +0.00016 |
+| FO1 | −0.000440 | 0.83836 | +0.00001 |
+
+The four blends move the same way on public as on OOF. For B26 vs B13 the paired SD at public size is about 0.000065 (OOF SE 0.000019 scaled to ~60k rows, assuming a 20% public split), so +0.00016 agrees with the OOF gain of +0.00013. It is a consistency check, not extra evidence for choosing: the gate was already decided on OOF. None beats FB1p (0.83880).
+
+FO1 alone equals B13 on public although it is 0.00044 behind on OOF. That is a solo model against a 15-leg blend, where the generic paired SD is 0.00022, so it is 2 SD of noise. It changes nothing.
+
+**Finals.** Final A = B13 (default; B26 proposed, the user has not answered yet). Final B = FB1p.
