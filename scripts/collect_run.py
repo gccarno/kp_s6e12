@@ -91,7 +91,7 @@ def archive(workdir, run_id):
     dest = PREDS_DIR / run_id
     dest.mkdir(parents=True, exist_ok=True)
     names = ["submission.csv"] + sorted(
-        {p.name for g in ("oof_proba_*.csv", "test_proba_*.csv") for p in workdir.rglob(g)})
+        {p.name for g in ("oof_proba_*.csv", "test_proba_*.csv", "fo_f*.npz") for p in workdir.rglob(g)})
     copied = []
     for n in names:
         hits = sorted(p for p in workdir.rglob(n) if p.is_file())
@@ -123,7 +123,7 @@ def adopt(override):
     return sha, run_id, ref, status
 
 
-TFM_LEARNERS = {"tabpfn", "tabicl", "llm"}
+TFM_LEARNERS = {"tabpfn", "tabicl", "llm", "fogen"}
 SESSION_LIMIT_H = 12.0      # Kaggle kernel hard limit
 SESSION_MARGIN_H = 1.0
 

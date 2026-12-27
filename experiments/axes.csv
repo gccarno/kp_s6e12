@@ -20,3 +20,4 @@ node,closed,,"NO1 (NODE on RM5's view, VM CPU) 0.834966; Gate 2 ADD -0.000182: f
 meta,closed,,"M1 (resid+raw LightGBM on the B6 pool) 0.837182 = B6; M2 (same on 15 legs) 0.837253 = B13. Both early-stopped within a minute: past the L2 logit stack, the raw columns carry nothing learnable. S6E11's lesson holds."
 gam,closed,,"GA0 (LightGBM GAM) 0.835235, GA1 (EBM GA2M) 0.836299 on raw columns: EBM beats 3-leaf LightGBM by +0.00024 with no TE, so the signal is nearly additive plus a few pairs. Both fail Gate 2 (ADD -0.000153 / -0.000065): the pool already has it."
 public_pool,open,,"Phase 4 (CP3 approved Dec 20): public OOF/test pairs, fold-aligned and audited (public_lib.py), enter Final B only. Final A = B13 stays ours-only."
+generative,open,,"Our own fixed-order generative transformer (Dec 27, user OK). One public model of this kind gave B13 +0.000286; FO1 tests whether ours can do it while Final A stays ours-only."

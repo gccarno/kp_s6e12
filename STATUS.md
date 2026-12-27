@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-27 11:30 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP5 Dec 27 · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-27 12:00 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP5 Dec 27 · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -30,6 +30,7 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 
 **Public Dec 24–25:** FB runs 0.83874–0.83884, inside noise. **Dec 26:** 0.83880–0.83884, inside noise. **Tonight (Dec 27, 5/5 queued):** FBnat FBnot FBnam FBnan FBnro. **Dec 28–31: 20/20 built and queued** (README 2026-12-26 b), so all 30 remaining slots are filled.
 - **Last 20, main reads:** 15 fixed-order generative models added to B13 give 75% of FB1p's gain (+0.000413). A 73-leg lean pool is within 0.00004 of the 186-leg one. C from 0.003 to 0.03 changes nothing. FBw2 (+10 wave-2 members) +0.000020: tie. **Finals unchanged.**
+**Building now (GPU):** FO1, our own fixed-order generative transformer (README 2026-12-27 b). One public model of this kind adds +0.000286 to B13. If B13 + FO1 (B26) clears the gate it becomes the proposed Final A; you decide. Tonight's queue starts with FAfo FAgn; the five filler runs leave when the new ones enter.
 **Open for CP5:** FB1p gets 0.00009 OOF from amanatar's trees, while FB1a (without that bank) scored higher on public (2.5 SD, partly selection). New: those trees add only +0.000034 to B13 and carry negative net weight, so they act as corrections, which leans against a simple leak. Not settled, and public can't settle it. Default stays FB1p; the alternative is FBnam (0.837720).
 **Next:** **CP5 Dec 27**: finals shortlist (defaults A = B13, B = FB1p) + predicted private · finals selected on Kaggle Dec 29.
 

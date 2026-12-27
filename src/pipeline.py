@@ -253,6 +253,10 @@ DEFAULTS = {
     # (0.72 after ~100 steps, 0.826 after ~550). ~12 min/epoch on a full fold.
     # EBM (GA2M): interpret's defaults except bags (2 cores) and n_jobs.
     "ebm_params": {"outer_bags": 8, "interactions": 10, "max_bins": 1024, "n_jobs": -1},
+    # fogen (src/fogen.py): fixed-order generative field-token transformer, scored by Bayes' rule.
+    "fogen_params": {"d_model": 192, "n_layers": 4, "n_heads": 6, "dropout": 0.1, "epochs": 20,
+                     "batch": 1024, "lr": 1e-3, "weight_decay": 0.01, "warmup": 0.05,
+                     "orders": ["csv", "rev", "driver", "perm"], "label_everywhere": False},
     "node_params": {"n_layers": 2, "n_trees": 256, "depth": 6, "tree_dim": 2,
                     "input_dropout": 0.0, "lr": 1e-3, "batch_size": 256, "epochs": 8,
                     "patience": 2, "max_onehot": 16, "init_rows": 4096, "threads": 0},
@@ -288,7 +292,7 @@ DEFAULTS = {
 }
 DICT_KEYS = ["lgb_params", "xgb_params", "cat_params", "glm_params", "teacher_params",
              "teacher_cat_params", "mlp_params", "tabpfn_params", "tabicl_params", "llm_params",
-             "ftt_params", "tabr_params", "node_params", "ebm_params"]
+             "ftt_params", "tabr_params", "node_params", "ebm_params", "fogen_params"]
 
 
 def load_cfg(override=None):

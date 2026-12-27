@@ -162,3 +162,4 @@ ts,gpu,kernels,vm_chains,slots_free,would_fill,tonight,alerts
 2026-12-27 08:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnat FBnot FBnam FBnan FBnro,GPU idle; CPU idle
 2026-12-27 10:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnat FBnot FBnam FBnan FBnro,GPU idle; CPU idle
 2026-12-27 11:13Z,idle,nbc-submit:COMPLETE,,5,5,FBnat FBnot FBnam FBnan FBnro,GPU idle; CPU idle
+2026-12-27 11:40Z,idle,nbc-submit:COMPLETE,,5,5,FAfo FAgn FBnat FBnot FBnam,GPU idle; CPU idle

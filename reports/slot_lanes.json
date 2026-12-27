@@ -1,6 +1,6 @@
 {
  "daily_limit": 5,
- "generated_utc": "2026-12-27 00:20",
+ "generated_utc": "2026-12-27 11:40",
  "lanes": [
   {
    "date": "2026-12-25",
@@ -190,6 +190,38 @@
    "slots": [
     {
      "axis": "public_pool",
+     "created": "2026-12-26 14:14",
+     "description": "FAfo: B13 legs + 15 fixed-order generative models, nested L2 logit stack C 0.01",
+     "learner": "blend",
+     "one_liner": "0.837672: +0.000413 vs B13 (10.6 SE; pred +0.00015..+0.0003: miss (high)). 75% of FB1p's gain from 15 models",
+     "oof": 0.837672,
+     "phase": "4",
+     "role": "diagnostic",
+     "run_id": "3f41d699",
+     "src": "queue",
+     "state": "tonight",
+     "tag": "FAfo",
+     "twin": "B13",
+     "verdict": "INFO"
+    },
+    {
+     "axis": "public_pool",
+     "created": "2026-12-26 14:12",
+     "description": "FAgn: B13 legs + 31 public generative models, nested L2 logit stack C 0.01",
+     "learner": "blend",
+     "one_liner": "0.837684: +0.000425 vs B13 (10.6 SE; pred +0.0002..+0.0004: miss (high)). 77% of FB1p's gain from one family",
+     "oof": 0.837684,
+     "phase": "4",
+     "role": "diagnostic",
+     "run_id": "26442dee",
+     "src": "queue",
+     "state": "tonight",
+     "tag": "FAgn",
+     "twin": "B13",
+     "verdict": "INFO"
+    },
+    {
+     "axis": "public_pool",
      "created": "2026-12-26 12:29",
      "description": "FBnat: FB1p minus amanatar's trees, nested L2 logit stack C 0.01",
      "learner": "blend",
@@ -235,23 +267,13 @@
      "tag": "FBnam",
      "twin": "FB1p",
      "verdict": "INFO"
-    },
-    {
-     "axis": "public_pool",
-     "created": "2026-12-26 12:51",
-     "description": "FBnan: FB1p minus amanatar's non-tree members, nested L2 logit stack C 0.01",
-     "learner": "blend",
-     "one_liner": "0.837805: -0.000004 vs FB1p (0.4 SE; pred -0.00001..-0.00004: miss; TIE). amanatar's non-tree members add nothing",
-     "oof": 0.837805,
-     "phase": "4",
-     "role": "diagnostic",
-     "run_id": "385e0ae5",
-     "src": "queue",
-     "state": "tonight",
-     "tag": "FBnan",
-     "twin": "FB1p",
-     "verdict": "INFO"
-    },
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "offset": 1,
+   "slots": [
     {
      "axis": "public_pool",
      "created": "2026-12-26 12:58",
@@ -263,17 +285,11 @@
      "role": "diagnostic",
      "run_id": "99860941",
      "src": "queue",
-     "state": "tonight",
+     "state": "planned",
      "tag": "FBnro",
      "twin": "FB1p",
      "verdict": "INFO"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-28",
-   "offset": 1,
-   "slots": [
+    },
     {
      "axis": "public_pool",
      "created": "2026-12-26 13:52",
@@ -337,7 +353,13 @@
      "tag": "FAot",
      "twin": "B13",
      "verdict": "INFO"
-    },
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "offset": 2,
+   "slots": [
     {
      "axis": "public_pool",
      "created": "2026-12-26 14:09",
@@ -352,44 +374,6 @@
      "state": "planned",
      "tag": "FBw2",
      "twin": "FB1p",
-     "verdict": "INFO"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-29",
-   "offset": 2,
-   "slots": [
-    {
-     "axis": "public_pool",
-     "created": "2026-12-26 14:12",
-     "description": "FAgn: B13 legs + 31 public generative models, nested L2 logit stack C 0.01",
-     "learner": "blend",
-     "one_liner": "0.837684: +0.000425 vs B13 (10.6 SE; pred +0.0002..+0.0004: miss (high)). 77% of FB1p's gain from one family",
-     "oof": 0.837684,
-     "phase": "4",
-     "role": "diagnostic",
-     "run_id": "26442dee",
-     "src": "queue",
-     "state": "planned",
-     "tag": "FAgn",
-     "twin": "B13",
-     "verdict": "INFO"
-    },
-    {
-     "axis": "public_pool",
-     "created": "2026-12-26 14:14",
-     "description": "FAfo: B13 legs + 15 fixed-order generative models, nested L2 logit stack C 0.01",
-     "learner": "blend",
-     "one_liner": "0.837672: +0.000413 vs B13 (10.6 SE; pred +0.00015..+0.0003: miss (high)). 75% of FB1p's gain from 15 models",
-     "oof": 0.837672,
-     "phase": "4",
-     "role": "diagnostic",
-     "run_id": "3f41d699",
-     "src": "queue",
-     "state": "planned",
-     "tag": "FAfo",
-     "twin": "B13",
      "verdict": "INFO"
     },
     {
@@ -439,36 +423,52 @@
      "tag": "FAgb",
      "twin": "B13",
      "verdict": "INFO"
+    },
+    {
+     "axis": "public_pool",
+     "created": "2026-12-26 14:43",
+     "description": "FBh1: ours + random half 1 of the public legs, nested L2 logit stack C 0.01",
+     "learner": "blend",
+     "one_liner": "0.837703: -0.000105 vs FB1p (4.6 SE; pred -0.00004..-0.00015: hit)",
+     "oof": 0.837703,
+     "phase": "4",
+     "role": "diagnostic",
+     "run_id": "f54e6156",
+     "src": "queue",
+     "state": "planned",
+     "tag": "FBh1",
+     "twin": "FB1p",
+     "verdict": "INFO"
     }
    ]
   }
  ],
  "queue": [
+  "3f41d699",
+  "26442dee",
   "25615374",
   "da35cc2e",
   "c92f9aab",
-  "385e0ae5",
   "99860941",
   "ceb06fcf",
   "89f0a408",
   "49e7274c",
   "16c2afff",
   "5a965ddc",
-  "26442dee",
-  "3f41d699",
   "1cc62d12",
   "e6d88e1c",
   "ada6b8fa",
-  "c15f62c1",
-  "f3ada88e",
   "f54e6156",
   "d4631b81",
   "c3f70301",
   "f42ef76d",
+  "30b5f373",
+  "b646e340",
+  "c15f62c1",
+  "f3ada88e",
   "58ed2977",
   "7d18f066",
-  "30b5f373",
-  "b646e340"
+  "385e0ae5"
  ],
  "scheduler_utc": "23:15",
  "today": "2026-12-27"

@@ -1,5 +1,5 @@
 {
- "snapshot_utc": "2026-12-27 11:13",
+ "snapshot_utc": "2026-12-27 11:40",
  "daily_limit": 5,
  "today": "2026-12-27",
  "used_today": 0,
@@ -146,6 +146,20 @@
  "left_overall": 25,
  "tonight": [
   {
+   "run_id": "3f41d699",
+   "tag": "FAfo",
+   "oof": 0.837672,
+   "src": "queue",
+   "description": "FAfo: B13 legs + 15 fixed-order generative models, nested L2"
+  },
+  {
+   "run_id": "26442dee",
+   "tag": "FAgn",
+   "oof": 0.837684,
+   "src": "queue",
+   "description": "FAgn: B13 legs + 31 public generative models, nested L2 logi"
+  },
+  {
    "run_id": "25615374",
    "tag": "FBnat",
    "oof": 0.837719,
@@ -165,20 +179,6 @@
    "oof": 0.83772,
    "src": "queue",
    "description": "FBnam: FB1p minus the whole amanatar bank, nested L2 logit s"
-  },
-  {
-   "run_id": "385e0ae5",
-   "tag": "FBnan",
-   "oof": 0.837805,
-   "src": "queue",
-   "description": "FBnan: FB1p minus amanatar's non-tree members, nested L2 log"
-  },
-  {
-   "run_id": "99860941",
-   "tag": "FBnro",
-   "oof": 0.837799,
-   "src": "queue",
-   "description": "FBnro: FB1p minus the generative members outside FBnfo, nest"
   }
  ],
  "banked_beyond": [],

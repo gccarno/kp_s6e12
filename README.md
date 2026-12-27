@@ -1437,3 +1437,26 @@ How the reads work:
 | all 15 (FAfo) | 0.837672 | +0.000413 |
 
 So one good member gives about half of FB1p's gain. That suggests a model of this type trained by us could lift the ours-only Final A, which is the only untried lever left. FBnfo says it would add little to FB1p.
+
+### 2026-12-27 (b): our own fixed-order generative transformer (user OK), pre-registered
+
+**Why.** One public fixed-order model added to B13 gave +0.000286 OOF, half of FB1p's gain. Final A must stay ours-only, so we train our own (`src/fogen.py`, chain `scripts/vm_dec27_fogen.sh`).
+
+**What.** A row becomes 40 tokens. A small causal transformer (192 wide, 4 layers, 20 epochs) learns P(row | attrition), and a row is scored by Bayes' rule. One network learns 4 fixed field orders: csv, reversed, strongest field first, one random permutation. TF1 already scores by Bayes' rule, but with GPT-2 text tokens and shuffled orders. The idea is public (jindata; Tsiakoulias, Maslennikova and sametsssx for fixed orders); the code is ours, written from their descriptions, and no public predictions are used.
+
+**Leak check.** Trained on our 5 frozen folds. The vocabulary and field ranges use train+test values without labels; the "strongest first" order uses training-fold labels only. The held-out fold is scored once, after the last epoch.
+
+| run | what | prediction |
+|---|---|---|
+| FO1f0, FO2f0 | fold 0: reference, and the label embedding at every step | ≥ 0.834 (health). FO2 replaces the recipe only if ≥ 0.0003 better on fold 0 |
+| FO1 | 5 folds merged | solo 0.8360..0.8370 |
+| FO1L | L2 logistic on FO1's 40 per-token LLRs + 4 order scores, nested, C 0.01 | +0.0001..+0.0004 vs FO1 |
+| **B26** | B13 + FO1 | +0.0001..+0.0003 vs B13 |
+| **B27** | B13 + FO1 + FO1L | +0.0001..+0.00035 vs B13 |
+| FBfo | FB1p + FO1 + FO1L | 0..+0.00004 vs FB1p |
+
+**Gate.** B26 becomes the *proposed* Final A if it beats B13 by > 2 paired SE and ≥ 0.000044; B27 only if it also beats B26 by the same margin. The user decides. Stop rules: fold 0 below 0.834, or over 2.5 h per fold.
+
+**Queue.** Tonight: FAfo FAgn first, then the new runs as they finish. FBc3 FBc30 FBtf FBor FBnan leave the queue when the new five enter.
+
+**Audit correction (fo10).** The five `sametsssx_fo10_*` members in tier A were trained on 10 folds, not our 5; the super-bank's "exact" label hid that. Their 10 folds sit inside ours apart from 2 of 699,689 rows, so no row was predicted by a model that saw its label or crossed our fold boundary. FB1p stands. Their models did train on 90% of the rows against our 80%, so part of their solo score (0.836984) comes from more data, and ours should land a little lower.
