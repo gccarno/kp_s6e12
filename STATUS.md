@@ -44,4 +44,4 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 
 **Phase 3 verdict so far:** 8 families have failed Gate 2 by about −0.0001: FT, NODE, TabR, two GAMs, and TabPFN twice. The pool already carries the nearly additive structure plus the income lookup. Remaining gains are in Final-A hardening (seed bags, stack vs rank-mean) and Phase 4 (public pool). CP3 is Dec 19 and can come earlier.
 
-**Next check-ins (UTC):** VM cron every 2 h · CP5 today · Dec 29 select finals · Dec 29 23:15Z next five.
+**Next check-ins (UTC):** VM cron every 2 h · Dec 29 select finals · Dec 29 23:15Z next five.
