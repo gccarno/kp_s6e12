@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-28 00:18 UTC · FINALS DECIDED: A = FB1p (public blend), B = B26 (ours only) · select both on Kaggle Dec 29 · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-28 23:38 UTC · FINALS DECIDED: A = FB1p (public blend), B = B26 (ours only) · select both on Kaggle Dec 29 · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -32,7 +32,7 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 - **Meta and families (Dec 24):** the residual meta-stack FM3 fails (−0.000038; third null, closed); disagreement features FB1m tie (+0.000016). Removing a public family from FB1p costs: generative −0.000178, trees −0.000077, GLMs −0.000069, nets −0.000006. Trees carry negative net stack weight yet help, so weights aren't contributions.
 - **Inside the families:** fixed-order generative models −0.000079 and 46 plain-named trees −0.000076 when removed. **All of that tree effect is one bank's 11 trees** (amanatar: −0.000090; the other 35 tie at +0.000017); token/TE trees, GLM-boost and a 2nd TabM seed all tie. The strongest solo techniques are redundant.
 
-**Public Dec 24–25:** FB runs 0.83874–0.83884, inside noise. **Dec 26:** 0.83880–0.83884, inside noise. **Dec 27:** FAfo 0.83868, FAgn 0.83866, B26 0.83851, B27 0.83851, FO1 0.83836; the blends move the same way as on OOF. **Dec 28–31: 20/20 queued**, starting with FBfo FO1L FBnat FBnot FBnam.
+**Public Dec 24–25:** FB runs 0.83874–0.83884, inside noise. **Dec 26:** 0.83880–0.83884, inside noise. **Dec 27:** FAfo 0.83868, FAgn 0.83866, B26 0.83851, B27 0.83851, FO1 0.83836; the blends move the same way as on OOF. **Dec 28:** FBfo 0.83881, FBnat 0.83883, FBnot 0.83881, FBnam 0.83884, FO1L 0.83840: all inside noise. **Dec 29–31: 15/15 queued**; Dec 29 is FBnro FBln FBlx FAam FAot.
 - **Last 20, main reads:** 15 fixed-order generative models added to B13 give 75% of FB1p's gain (+0.000413). A 73-leg lean pool is within 0.00004 of the 186-leg one. C from 0.003 to 0.03 changes nothing. FBw2 (+10 wave-2 members) +0.000020: tie. **Finals unchanged.**
 **Our own generative model is done** (README 2026-12-27 b). FO1 scores 0.836819 alone, level with our best single model. Added to B13 (B26) it gains +0.000128 and passes the gate. It adds nothing to FB1p (FBfo +0.000009), so the public blend is unchanged.
 **Known risk in FB1p:** FB1p gets 0.00009 OOF from amanatar's trees, while FB1a (without that bank) scored higher on public (2.5 SD, partly selection). New: those trees add only +0.000034 to B13 and carry negative net weight, so they act as corrections, which leans against a simple leak. Not settled, and public can't settle it. You chose FB1p; B26 uses no public files, so it covers this risk.
@@ -40,8 +40,8 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
 **GPU week Dec 26–Jan 1:** ~2.1 / 30 h used.
-**Public rank:** **721 / 3107 (top 23%)** · best **0.83886 (FB1a)** · #100 0.84515 · #1 0.84755. 148 teams sit at 0.844+ using a public method that reconstructs the public labels from ~900 scored files; its author reports losing 0.002–0.006 on private in simulation. Not used here.
+**Public rank:** **768 / 3201 (top 24%)** · best **0.83886 (FB1a)** · #100 0.84577 · #1 0.84773. 148 teams sit at 0.844+ using a public method that reconstructs the public labels from ~900 scored files; its author reports losing 0.002–0.006 on private in simulation. Not used here.
 
 **Phase 3 verdict so far:** 8 families have failed Gate 2 by about −0.0001: FT, NODE, TabR, two GAMs, and TabPFN twice. The pool already carries the nearly additive structure plus the income lookup. Remaining gains are in Final-A hardening (seed bags, stack vs rank-mean) and Phase 4 (public pool). CP3 is Dec 19 and can come earlier.
 
-**Next check-ins (UTC):** VM cron every 2 h · CP5 today · Dec 28 23:15Z next five · Dec 29 select finals.
+**Next check-ins (UTC):** VM cron every 2 h · CP5 today · Dec 29 select finals · Dec 29 23:15Z next five.

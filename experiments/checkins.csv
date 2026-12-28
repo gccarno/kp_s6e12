@@ -173,3 +173,15 @@ ts,gpu,kernels,vm_chains,slots_free,would_fill,tonight,alerts
 2026-12-27 23:37Z,idle,fo1b:COMPLETE fo1a:COMPLETE nbc-submit:COMPLETE fo2f0:COMPLETE fo1f0:COMPLETE,,0,0,,GPU idle; CPU idle
 2026-12-28 00:00Z,idle,fo1b:COMPLETE fo1a:COMPLETE nbc-submit:COMPLETE fo2f0:COMPLETE fo1f0:COMPLETE,,5,5,FBfo FO1L FBnat FBnot FBnam,GPU idle; CPU idle
 2026-12-28 00:18Z,idle,fo1b:COMPLETE fo1a:COMPLETE nbc-submit:COMPLETE fo2f0:COMPLETE fo1f0:COMPLETE,nbc5m2,5,5,FBfo FO1L FBnat FBnot FBnam,GPU idle
+2026-12-28 02:00Z,idle,fo1b:COMPLETE fo1a:COMPLETE nbc-submit:COMPLETE fo2f0:COMPLETE fo1f0:COMPLETE,,5,5,FBfo FO1L FBnat FBnot FBnam,GPU idle; CPU idle
+2026-12-28 04:00Z,idle,fo1b:COMPLETE fo1a:COMPLETE nbc-submit:COMPLETE fo2f0:COMPLETE fo1f0:COMPLETE,,5,5,FBfo FO1L FBnat FBnot FBnam,GPU idle; CPU idle
+2026-12-28 06:00Z,idle,fo1b:COMPLETE fo1a:COMPLETE nbc-submit:COMPLETE fo2f0:COMPLETE fo1f0:COMPLETE,,5,5,FBfo FO1L FBnat FBnot FBnam,GPU idle; CPU idle
+2026-12-28 08:00Z,idle,fo1b:COMPLETE fo1a:COMPLETE nbc-submit:COMPLETE fo2f0:COMPLETE fo1f0:COMPLETE,,5,5,FBfo FO1L FBnat FBnot FBnam,GPU idle; CPU idle
+2026-12-28 10:00Z,idle,fo1b:COMPLETE fo1a:COMPLETE nbc-submit:COMPLETE fo2f0:COMPLETE fo1f0:COMPLETE,,5,5,FBfo FO1L FBnat FBnot FBnam,GPU idle; CPU idle
+2026-12-28 12:00Z,idle,fo1b:COMPLETE fo1a:COMPLETE nbc-submit:COMPLETE fo2f0:COMPLETE fo1f0:COMPLETE,,5,5,FBfo FO1L FBnat FBnot FBnam,GPU idle; CPU idle
+2026-12-28 14:00Z,idle,fo1b:COMPLETE fo1a:COMPLETE nbc-submit:COMPLETE,,5,5,FBfo FO1L FBnat FBnot FBnam,GPU idle; CPU idle
+2026-12-28 16:00Z,idle,fo1b:COMPLETE fo1a:COMPLETE,,5,5,FBfo FO1L FBnat FBnot FBnam,GPU idle; CPU idle
+2026-12-28 18:00Z,idle,,,5,5,FBfo FO1L FBnat FBnot FBnam,GPU idle; CPU idle
+2026-12-28 20:00Z,idle,,,5,5,FBfo FO1L FBnat FBnot FBnam,GPU idle; CPU idle
+2026-12-28 22:00Z,idle,,,5,5,FBfo FO1L FBnat FBnot FBnam,GPU idle; CPU idle
+2026-12-28 23:37Z,idle,,,0,0,,GPU idle; CPU idle

@@ -1516,3 +1516,17 @@ FO1 alone equals B13 on public although it is 0.00044 behind on OOF. That is a s
 **Why FB1p and not the highest public score.** The user asked for a "top scoring public blend". FB1a has our best public score (0.83886), but its lead over FB1p is 0.00006, about one paired SD, and it is 0.00009 worse on OOF. So public does not decide it (§5).
 
 **What the hedge covers.** If something in the public files doesn't carry over to private (the open amanatar question), B26 uses none of them. Both share our 15 B13 legs and the income lookup, so it does not protect against a problem in our own pipeline.
+
+### 2026-12-28: Dec 28 public read
+
+| run | twin | OOF vs twin | public | public vs twin |
+|---|---|---|---|---|
+| FBfo (+ FO1, FO1L) | FB1p | +0.000009 | 0.83881 | +0.00001 |
+| FBnot (− 35 other plain trees) | FB1p | +0.000017 | 0.83881 | +0.00001 |
+| FBnat (− amanatar's 11 trees) | FB1p | −0.000090 | 0.83883 | +0.00003 |
+| FBnam (− all of amanatar) | FB1p | −0.000089 | 0.83884 | +0.00004 |
+| FO1L | FO1 | +0.000016 | 0.83840 | +0.00004 |
+
+Every difference is within one near-copy paired SD (~0.000065). **Finals unchanged: A = FB1p, B = B26.**
+
+**amanatar.** Removing it costs 0.00009 on OOF but nothing on public, now in three pools (FB1a, FBnat, FBnam). OOF and public disagree by about 2 SD in each. These are not three independent signals: the pools are near-copies scored on the same public rows, so it is one observation, already known from FB1a. It stays unsettled, public does not decide it, and B26 (no public files) covers the risk.

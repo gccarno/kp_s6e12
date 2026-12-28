@@ -16,7 +16,7 @@ Dec 26 23:15Z,submissions,DONE,"FBnfo 0.83882, FBnte 0.83884, FBnrt 0.83883, FBn
 Dec 27,gpu,DONE,"Our fixed-order generative transformer: FO1 0.836819 solo; B26 (B13 + FO1) +0.000128 vs B13, 6.7 SE, all 5 folds: gate passed, proposed Final A. FBfo ties FB1p"
 Dec 27 23:15Z,submissions,DONE,"FAfo 0.83868, FAgn 0.83866, B26 0.83851, B27 0.83851, FO1 0.83836: same direction as OOF; B26 +0.00016 vs B13"
 Dec 27,phase,DONE,"CP5 (user OK): Final A = FB1p (public-pool blend), Final B = B26 (ours only). Labels swapped from here on; predicted private in README"
-Dec 28 23:15Z,submissions,PLANNED,5/5 queued: FBfo FO1L FBnat FBnot FBnam
+Dec 28 23:15Z,submissions,DONE,"FBfo 0.83881, FBnat 0.83883, FBnot 0.83881, FBnam 0.83884, FO1L 0.83840: all inside public noise; finals unchanged"
 Dec 29 23:15Z,submissions,PLANNED,5/5 queued: FBnro FBln FBlx FAam FAot
 Dec 30 23:15Z,submissions,PLANNED,5/5 queued: FBw2 FAro FAgl FAgb FBh1
 Dec 31 23:15Z,submissions,PLANNED,5/5 queued: FBh2 FBhm FAnn FBav FBcl

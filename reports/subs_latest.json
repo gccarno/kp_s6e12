@@ -1,9 +1,9 @@
 {
- "snapshot_utc": "2026-12-28 00:18",
+ "snapshot_utc": "2026-12-28 23:37",
  "daily_limit": 5,
  "today": "2026-12-28",
- "used_today": 0,
- "left_today": 5,
+ "used_today": 5,
+ "left_today": 0,
  "days": [
   {
    "date": "2026-12-01",
@@ -142,50 +142,50 @@
   },
   {
    "date": "2026-12-28",
-   "used": 0,
-   "left": 5
+   "used": 5,
+   "left": 0
   }
  ],
- "total_used": 135,
+ "total_used": 140,
  "total_unused": 0,
- "left_overall": 20,
- "tonight": [
+ "left_overall": 15,
+ "tonight": [],
+ "banked_beyond": [
   {
-   "run_id": "59cad890",
-   "tag": "FBfo",
-   "oof": 0.837818,
+   "run_id": "99860941",
+   "tag": "FBnro",
+   "oof": 0.837799,
    "src": "queue",
-   "description": "FBfo: FB1p + our FO1 and FO1L, nested L2 logit stack C 0.01"
+   "description": "FBnro: FB1p minus the generative members outside FBnfo, nest"
   },
   {
-   "run_id": "f2c89b84",
-   "tag": "FO1L",
-   "oof": 0.836835,
+   "run_id": "ceb06fcf",
+   "tag": "FBln",
+   "oof": 0.83777,
    "src": "queue",
-   "description": "FO1L: L2 logistic on FO1's 40 per-token LLRs + 4 order score"
+   "description": "FBln: lean pool: ours + generative + GLM + amanatar trees, n"
   },
   {
-   "run_id": "25615374",
-   "tag": "FBnat",
-   "oof": 0.837719,
+   "run_id": "89f0a408",
+   "tag": "FBlx",
+   "oof": 0.837689,
    "src": "queue",
-   "description": "FBnat: FB1p minus amanatar's trees, nested L2 logit stack C"
+   "description": "FBlx: lean pool without amanatar's trees, nested L2 logit st"
   },
   {
-   "run_id": "da35cc2e",
-   "tag": "FBnot",
-   "oof": 0.837826,
+   "run_id": "49e7274c",
+   "tag": "FAam",
+   "oof": 0.837293,
    "src": "queue",
-   "description": "FBnot: FB1p minus the other plain-named public trees, nested"
+   "description": "FAam: B13 legs + amanatar's 11 trees, nested L2 logit stack"
   },
   {
-   "run_id": "c92f9aab",
-   "tag": "FBnam",
-   "oof": 0.83772,
+   "run_id": "16c2afff",
+   "tag": "FAot",
+   "oof": 0.837357,
    "src": "queue",
-   "description": "FBnam: FB1p minus the whole amanatar bank, nested L2 logit s"
+   "description": "FAot: B13 legs + the other 35 plain-named trees, nested L2 l"
   }
  ],
- "banked_beyond": [],
  "tonight_source": "oci-free scheduler"
 }
