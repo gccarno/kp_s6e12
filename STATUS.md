@@ -1,12 +1,13 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-27 23:37 UTC · PHASE 4: public pool + Final B (CP3 approved; Final A = B13 frozen) · CP5 Dec 27 · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-28 00:18 UTC · FINALS DECIDED: A = FB1p (public blend), B = B26 (ours only) · select both on Kaggle Dec 29 · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
 |---|---|---|---|
-| **B26** B13 + FO1 | **0.837386** | **0.83851** | **proposed Final A**: +0.000128 vs B13 (6.7 SE, all 5 folds). Needs your OK |
-| **B13** B11 + TM1 | **0.837259** | **0.83835** | current Final A (the default) |
+| **FB1p** B13 legs + public pool (186) | **0.837809** | **0.83880** | **Final A** (you approved Dec 27) |
+| **B26** B13 + FO1 | **0.837386** | **0.83851** | **Final B**, ours only, the safety pick: +0.000128 vs B13 (6.7 SE, all 5 folds) |
+| **B13** B11 + TM1 | **0.837259** | **0.83835** | the ours-only pick until Dec 27, replaced by B26 |
 | **B6** stack TE1+TF1+RM5, C 0.01 | 0.837183 | 0.83829 | Final-A pool (CP2 default) |
 | R6 / R13 rank-means of B6 / B13 legs | 0.837148 / 0.837071 | 0.83828 / 0.83829 | stack beats rank-mean by 0.00004 (3 legs) / 0.00019 (15 legs) |
 | **RM5** RealMLP | 0.836811 | 0.83816 | best single |
@@ -19,7 +20,9 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 | B18 B13 without TF1 | 0.837186 | Dec 18 | −0.000072 (5.5 SD): TF1 is load-bearing |
 | B19 one leg per family (8) | 0.837217 | Dec 18 | −0.000042 (5 SD): the RealMLP variants earn their place |
 
-**Phase 4: Final B (README 2026-12-20 c/d/e, 2026-12-21, 2026-12-22).**
+*(In the notes below, dated before Dec 27, "Final A" was the ours-only pick and "Final B" the public blend. The labels are now swapped.)*
+
+**Phase 4: the public blend (README 2026-12-20 c/d/e, 2026-12-21, 2026-12-22).**
 - **FB1** (B13's 15 legs + 191 fold-verified public models): OOF **0.837815** (+0.000556 vs B13), public **0.83880**, our best by 0.00045. The large OOF gaps reproduce on public at almost the same size: FB1d −0.00031 OOF vs −0.00028 public, FB5 = B13 on both. So no leak.
 - **Concentration answered.** Dropping the whole super-bank costs 56% of the gain. Dropping any one of its authors costs at most 15%, and the five author groups together cost 30%. The bank's value is redundant breadth, not one person's models.
 - **Robustness.** Rank-logit inputs (FB7) are −0.000068 worse, so the plain logit stays. **FB1p** (FB1 minus two banks that add nothing) ties FB1 with 20 fewer legs, which makes it the default Final B. FB8 (FB1 + 44 more of ours) fails (−0.000011).
@@ -31,9 +34,9 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 
 **Public Dec 24–25:** FB runs 0.83874–0.83884, inside noise. **Dec 26:** 0.83880–0.83884, inside noise. **Dec 27:** FAfo 0.83868, FAgn 0.83866, B26 0.83851, B27 0.83851, FO1 0.83836; the blends move the same way as on OOF. **Dec 28–31: 20/20 queued**, starting with FBfo FO1L FBnat FBnot FBnam.
 - **Last 20, main reads:** 15 fixed-order generative models added to B13 give 75% of FB1p's gain (+0.000413). A 73-leg lean pool is within 0.00004 of the 186-leg one. C from 0.003 to 0.03 changes nothing. FBw2 (+10 wave-2 members) +0.000020: tie. **Finals unchanged.**
-**Our own generative model is done** (README 2026-12-27 b). FO1 scores 0.836819 alone, level with our best single model. Added to B13 (B26) it gains +0.000128 and passes the gate. It adds nothing to FB1p (FBfo +0.000009), so Final B is unchanged.
-**Open for CP5:** FB1p gets 0.00009 OOF from amanatar's trees, while FB1a (without that bank) scored higher on public (2.5 SD, partly selection). New: those trees add only +0.000034 to B13 and carry negative net weight, so they act as corrections, which leans against a simple leak. Not settled, and public can't settle it. Default stays FB1p; the alternative is FBnam (0.837720).
-**Next:** **CP5 today: your decision on Final A, B26 or B13** (no reply = B13). Final B = FB1p. Both finals selected on Kaggle Dec 29.
+**Our own generative model is done** (README 2026-12-27 b). FO1 scores 0.836819 alone, level with our best single model. Added to B13 (B26) it gains +0.000128 and passes the gate. It adds nothing to FB1p (FBfo +0.000009), so the public blend is unchanged.
+**Known risk in FB1p:** FB1p gets 0.00009 OOF from amanatar's trees, while FB1a (without that bank) scored higher on public (2.5 SD, partly selection). New: those trees add only +0.000034 to B13 and carry negative net weight, so they act as corrections, which leans against a simple leak. Not settled, and public can't settle it. You chose FB1p; B26 uses no public files, so it covers this risk.
+**Next:** **Dec 29: select FB1p and B26 on Kaggle** and check it says 2 of 2. Unselected means Kaggle picks by public score.
 
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
 **GPU week Dec 26–Jan 1:** ~2.1 / 30 h used.

@@ -171,3 +171,5 @@ ts,gpu,kernels,vm_chains,slots_free,would_fill,tonight,alerts
 2026-12-27 20:00Z,idle,fo1b:COMPLETE fo1a:COMPLETE nbc-submit:COMPLETE fo2f0:COMPLETE fo1f0:COMPLETE,,5,5,FAfo FAgn B27 B26 FO1,GPU idle; CPU idle
 2026-12-27 22:00Z,idle,fo1b:COMPLETE fo1a:COMPLETE nbc-submit:COMPLETE fo2f0:COMPLETE fo1f0:COMPLETE,,5,5,FAfo FAgn B27 B26 FO1,GPU idle; CPU idle
 2026-12-27 23:37Z,idle,fo1b:COMPLETE fo1a:COMPLETE nbc-submit:COMPLETE fo2f0:COMPLETE fo1f0:COMPLETE,,0,0,,GPU idle; CPU idle
+2026-12-28 00:00Z,idle,fo1b:COMPLETE fo1a:COMPLETE nbc-submit:COMPLETE fo2f0:COMPLETE fo1f0:COMPLETE,,5,5,FBfo FO1L FBnat FBnot FBnam,GPU idle; CPU idle
+2026-12-28 00:18Z,idle,fo1b:COMPLETE fo1a:COMPLETE nbc-submit:COMPLETE fo2f0:COMPLETE fo1f0:COMPLETE,nbc5m2,5,5,FBfo FO1L FBnat FBnot FBnam,GPU idle

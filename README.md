@@ -82,7 +82,7 @@ Carried from earlier contests:
 
 8. **Code reaches Kaggle as a private dataset** (`gcarno/s6e12-code`, via `scripts/push_code.py`).
 9. **Artifact policy:** public notebooks are read for ideas from day 1. Public OOF/test pairs enter **Final B
-   only**, fold-aligned and with a manifest, from Phase 4 (Dec 19). Final A is ours-only.
+   only**, fold-aligned and with a manifest, from Phase 4 (Dec 19). Final A is ours-only. (Labels swapped at CP5, Dec 27: A = FB1p, the public blend; B = B26, ours-only.)
 10. **AUC is invariant to monotone transforms**: calibration, temperature and clipping are not knobs.
 11. **Compute is free-tier only**: Kaggle kernels (CPU; ~30 T4-hours/week of GPU, used from week 1), oci-free
     (2 ARM cores, 12 GB) for chains, blends and the scheduler, and the laptop for analysis only. Waits run on
@@ -1506,3 +1506,13 @@ The four blends move the same way on public as on OOF. For B26 vs B13 the paired
 FO1 alone equals B13 on public although it is 0.00044 behind on OOF. That is a solo model against a 15-leg blend, where the generic paired SD is 0.00022, so it is 2 SD of noise. It changes nothing.
 
 **Finals.** Final A = B13 (default; B26 proposed, the user has not answered yet). Final B = FB1p.
+
+### CP5 decision (2026-12-28 00:18 UTC, user): the finals
+
+**Final A = FB1p** (public-pool blend, run dc6e8d75, OOF 0.837809, public 0.83880). **Final B = B26** (ours only, run 407d7d53, OOF 0.837386, public 0.83851), the safety margin. B26 replaces B13.
+
+**The labels swap here.** In every earlier entry and in §5, "Final A" means the ours-only pick and "Final B" the public-pool pick. From now on it is the reverse, in the user's wording. Kaggle treats the two picks the same: the better private score counts.
+
+**Why FB1p and not the highest public score.** The user asked for a "top scoring public blend". FB1a has our best public score (0.83886), but its lead over FB1p is 0.00006, about one paired SD, and it is 0.00009 worse on OOF. So public does not decide it (§5).
+
+**What the hedge covers.** If something in the public files doesn't carry over to private (the open amanatar question), B26 uses none of them. Both share our 15 B13 legs and the income lookup, so it does not protect against a problem in our own pipeline.

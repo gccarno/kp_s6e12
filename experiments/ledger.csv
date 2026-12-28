@@ -140,7 +140,7 @@ FB1s,4,public_pool,FB1,diagnostic,INFO,0.837809: -0.000006 vs FB1 (pred just out
 FB1o,4,public_pool,FB1,diagnostic,INFO,"0.837769: -0.000046 vs FB1 (2.6 SE). 5 groups sum -0.000095 << FB1d -0.000311: super-bank value is redundant breadth, no single author"
 FB7,4,public_pool,FB1,diagnostic,FAIL,0.837747: -0.000068 vs FB1 (2.8 SE; pred +-0.00003: miss). Plain logit stack stays
 FB8,4,public_pool,FB1,diagnostic,FAIL,0.837805: -0.000011 vs FB1 (SE 0.000014). Our 44 other singles add nothing on top of FB1 (pred 0..+0.00005). FB1p stays default Final B
-FB1p,4,public_pool,FB1,diagnostic,TIE,0.837809: -0.000007 vs FB1 (pred hit). Ties with 20 fewer legs: default Final B at CP4 unless FB8 clears
+FB1p,4,public_pool,FB1,diagnostic,FINAL A,0.837809: -0.000007 vs FB1 (pred hit). Ties with 20 fewer legs: default Final B at CP4 unless FB8 clears. FINAL A (public-pool blend; user OK Dec 27). Public 0.83880
 FB6,4,public_pool,FB1,final_b,TIE,0.837839: +0.000023 vs FB1 (2.6 SE but under the 0.000044 floor; pred +0.00005..+0.0002 missed low). Wave 2 added only 8 tier-A members (199 vs 191): most were dups of super-bank members. FB1p stays default Final B
 FB9,4,public_pool,FB6,diagnostic,FAIL,"0.837921: +0.000082 vs FB6 (+0.000106 vs FB1). Inside the +-0.0001 prediction but above the 0.000044 alignment gate: read as fold leakage from unverified tier B, not signal. Never a final"
 FM3,4,meta,FB1p,diagnostic,FAIL,0.837771: -0.000038 vs FB1p (2.9 SE; pred -0.00003..+0.00003: just below). LightGBM stopped at 3-28 rounds per fold: the residual of a 186-leg stack holds nothing trees can find. Meta axis closed for good. Public 0.83882
@@ -186,6 +186,6 @@ FO1a,4,generative,,component,DONE,"Folds 1-2: 0.837194, 0.835720. Merged into FO
 FO1b,4,generative,,component,DONE,"Folds 3-4: 0.837549, 0.836662. Merged into FO1"
 FO1,4,generative,TF1,family,BANKED,"0.836819 solo (pred 0.8360..0.8370: hit). Level with RM5 0.836811, our best single; +0.000166 vs TF1. Public 0.83836"
 FO1L,4,generative,FO1,family,TIE,0.836835: +0.000016 vs FO1 (pred +0.0001..+0.0004: miss). The per-token regression adds nothing to the plain score
-B26,4,generative,B13,stack,PASS (gate),"0.837386: +0.000128 vs B13 (6.7 SE, all 5 folds up; pred +0.0001..+0.0003: hit). PROPOSED Final A, waiting for the user. Public 0.83851"
+B26,4,generative,B13,stack,FINAL B,"0.837386: +0.000128 vs B13 (6.7 SE, all 5 folds up; pred +0.0001..+0.0003: hit). FINAL B (ours-only safety pick; user OK Dec 27). Public 0.83851"
 B27,4,generative,B13,stack,TIE,0.837381: +0.000122 vs B13 (6.4 SE; hit) but -0.000005 vs B26: B26 is simpler and stays the candidate. Public 0.83851
 FBfo,4,generative,FB1p,diagnostic,TIE,0.837818: +0.000009 vs FB1p (pred 0..+0.00004: hit). Under the 0.000044 floor: Final B unchanged

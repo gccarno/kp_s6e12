@@ -15,9 +15,9 @@ Dec 26,public_pool,DONE,Last 20 built: 15 fixed-order generative models give 75%
 Dec 26 23:15Z,submissions,DONE,"FBnfo 0.83882, FBnte 0.83884, FBnrt 0.83883, FBngb 0.83880, FBb25 0.83880: all inside noise of FB1p 0.83880"
 Dec 27,gpu,DONE,"Our fixed-order generative transformer: FO1 0.836819 solo; B26 (B13 + FO1) +0.000128 vs B13, 6.7 SE, all 5 folds: gate passed, proposed Final A. FBfo ties FB1p"
 Dec 27 23:15Z,submissions,DONE,"FAfo 0.83868, FAgn 0.83866, B26 0.83851, B27 0.83851, FO1 0.83836: same direction as OOF; B26 +0.00016 vs B13"
-Dec 27,phase,CHECKPOINT,"CP5: Final A = B26 proposed (needs your OK; default B13), Final B = FB1p; predicted private in README"
+Dec 27,phase,DONE,"CP5 (user OK): Final A = FB1p (public-pool blend), Final B = B26 (ours only). Labels swapped from here on; predicted private in README"
 Dec 28 23:15Z,submissions,PLANNED,5/5 queued: FBfo FO1L FBnat FBnot FBnam
 Dec 29 23:15Z,submissions,PLANNED,5/5 queued: FBnro FBln FBlx FAam FAot
 Dec 30 23:15Z,submissions,PLANNED,5/5 queued: FBw2 FAro FAgl FAgb FBh1
 Dec 31 23:15Z,submissions,PLANNED,5/5 queued: FBh2 FBhm FAnn FBav FBcl
-Dec 29,phase,CHECKPOINT,Select both finals on Kaggle (needs you)
+Dec 29,phase,CHECKPOINT,Select both finals on Kaggle: FB1p (run dc6e8d75) and B26 (run 407d7d53)
