@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-28 23:38 UTC · FINALS DECIDED: A = FB1p (public blend), B = B26 (ours only) · select both on Kaggle Dec 29 · deadline Dec 31 23:59 UTC · 5 submissions/day**
+**2026-12-29 00:15 UTC · FINALS SELECTED ON KAGGLE (2/2): A = FB1p (public blend), B = B26 (ours only) · deadline Dec 31 23:59 UTC · 5 submissions/day**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -36,7 +36,7 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 - **Last 20, main reads:** 15 fixed-order generative models added to B13 give 75% of FB1p's gain (+0.000413). A 73-leg lean pool is within 0.00004 of the 186-leg one. C from 0.003 to 0.03 changes nothing. FBw2 (+10 wave-2 members) +0.000020: tie. **Finals unchanged.**
 **Our own generative model is done** (README 2026-12-27 b). FO1 scores 0.836819 alone, level with our best single model. Added to B13 (B26) it gains +0.000128 and passes the gate. It adds nothing to FB1p (FBfo +0.000009), so the public blend is unchanged.
 **Known risk in FB1p:** FB1p gets 0.00009 OOF from amanatar's trees, while FB1a (without that bank) scored higher on public (2.5 SD, partly selection). New: those trees add only +0.000034 to B13 and carry negative net weight, so they act as corrections, which leans against a simple leak. Not settled, and public can't settle it. You chose FB1p; B26 uses no public files, so it covers this risk.
-**Next:** **Dec 29: select FB1p and B26 on Kaggle** and check it says 2 of 2. Unselected means Kaggle picks by public score.
+**Next:** nothing needs you. Finals are selected; the last 15 submissions go out Dec 29–31 as diagnostics.
 
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
 **GPU week Dec 26–Jan 1:** ~2.1 / 30 h used.
@@ -44,4 +44,4 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 
 **Phase 3 verdict so far:** 8 families have failed Gate 2 by about −0.0001: FT, NODE, TabR, two GAMs, and TabPFN twice. The pool already carries the nearly additive structure plus the income lookup. Remaining gains are in Final-A hardening (seed bags, stack vs rank-mean) and Phase 4 (public pool). CP3 is Dec 19 and can come earlier.
 
-**Next check-ins (UTC):** VM cron every 2 h · Dec 29 select finals · Dec 29 23:15Z next five.
+**Next check-ins (UTC):** VM cron every 2 h · Dec 29 23:15Z next five.

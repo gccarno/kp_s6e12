@@ -1530,3 +1530,7 @@ FO1 alone equals B13 on public although it is 0.00044 behind on OOF. That is a s
 Every difference is within one near-copy paired SD (~0.000065). **Finals unchanged: A = FB1p, B = B26.**
 
 **amanatar.** Removing it costs 0.00009 on OOF but nothing on public, now in three pools (FB1a, FBnat, FBnam). OOF and public disagree by about 2 SD in each. These are not three independent signals: the pools are near-copies scored on the same public rows, so it is one observation, already known from FB1a. It stays unsettled, public does not decide it, and B26 (no public files) covers the risk.
+
+### Finals selected on Kaggle (2026-12-29 00:15 UTC, user OK)
+
+FB1p (dc6e8d75, public 0.83880) and B26 (407d7d53, public 0.83851) are ticked; the Submissions page shows 2/2 after a reload. The 15 remaining submissions are diagnostics and cannot change the finals.

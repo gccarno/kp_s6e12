@@ -20,4 +20,4 @@ Dec 28 23:15Z,submissions,DONE,"FBfo 0.83881, FBnat 0.83883, FBnot 0.83881, FBna
 Dec 29 23:15Z,submissions,PLANNED,5/5 queued: FBnro FBln FBlx FAam FAot
 Dec 30 23:15Z,submissions,PLANNED,5/5 queued: FBw2 FAro FAgl FAgb FBh1
 Dec 31 23:15Z,submissions,PLANNED,5/5 queued: FBh2 FBhm FAnn FBav FBcl
-Dec 29,phase,CHECKPOINT,Select both finals on Kaggle: FB1p (run dc6e8d75) and B26 (run 407d7d53)
+Dec 29,phase,DONE,"Finals selected on Kaggle, 2/2 verified after reload: FB1p (dc6e8d75) and B26 (407d7d53)"

@@ -1,9 +1,9 @@
 {
- "snapshot_utc": "2026-12-28 23:37",
+ "snapshot_utc": "2026-12-29 00:15",
  "daily_limit": 5,
- "today": "2026-12-28",
- "used_today": 5,
- "left_today": 0,
+ "today": "2026-12-29",
+ "used_today": 0,
+ "left_today": 5,
  "days": [
   {
    "date": "2026-12-01",
@@ -144,13 +144,17 @@
    "date": "2026-12-28",
    "used": 5,
    "left": 0
+  },
+  {
+   "date": "2026-12-29",
+   "used": 0,
+   "left": 5
   }
  ],
  "total_used": 140,
  "total_unused": 0,
  "left_overall": 15,
- "tonight": [],
- "banked_beyond": [
+ "tonight": [
   {
    "run_id": "99860941",
    "tag": "FBnro",
@@ -187,5 +191,6 @@
    "description": "FAot: B13 legs + the other 35 plain-named trees, nested L2 l"
   }
  ],
+ "banked_beyond": [],
  "tonight_source": "oci-free scheduler"
 }
