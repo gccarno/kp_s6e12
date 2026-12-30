@@ -1550,3 +1550,19 @@ No comparison contradicts its OOF read. FAot is the only gap above the near-copy
 **amanatar.** In these two pools public leans the same way as OOF (removing the trees costs 0.00004, adding them gains 0.00004). In the three FB1p-like pools it leaned the other way. Every one of these gaps is about one paired SD or less except FB1a's, and all share the same public rows, so the mixed signs look like noise. It weakens the case for a problem in FB1p but does not close it.
 
 **Finals unchanged** and selected: A = FB1p, B = B26.
+
+### 2026-12-30: Dec 30 public read
+
+SD = the OOF paired SE scaled to ~60k public rows (x3.4, assuming a 20% public split).
+
+| run | twin | OOF vs twin | public | public vs twin | public minus OOF gap |
+|---|---|---|---|---|---|
+| FBw2 (+ 10 wave-2 members) | FB1p | +0.000020 | 0.83882 | +0.00002 | 0 SD |
+| FBh1 (random half of the public pool) | FB1p | −0.000105 | 0.83878 | −0.00002 | +1.1 SD |
+| FAro (B13 + 16 other generative) | B13 | +0.000291 | 0.83864 | +0.00029 | 0 SD |
+| FAgl (B13 + 16 GLM/GAM) | B13 | +0.000124 | 0.83872 | +0.00037 | +2.8 SD |
+| FAgb (B13 + 20 GLM-started boosters) | B13 | +0.000205 | 0.83874 | +0.00039 | +1.8 SD |
+
+Every sign matches OOF. The two GLM families gain more on public than OOF predicts. One 2.8 SD gap among dozens of public reads is not remarkable, and the two runs share B13 and the public rows. FB1p already contains both families, so nothing follows for the finals.
+
+**Finals unchanged** and selected: A = FB1p, B = B26. Five submissions left (Dec 31).

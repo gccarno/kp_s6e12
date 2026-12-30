@@ -200,3 +200,15 @@ ts,gpu,kernels,vm_chains,slots_free,would_fill,tonight,alerts
 2026-12-29 22:00Z,idle,nbc-submit:COMPLETE,,5,5,FBnro FBln FBlx FAam FAot,GPU idle; CPU idle
 2026-12-30 00:00Z,idle,nbc-submit:COMPLETE,,5,5,FBw2 FAro FAgl FAgb FBh1,GPU idle; CPU idle
 2026-12-30 00:44Z,idle,nbc-submit:COMPLETE,,5,5,FBw2 FAro FAgl FAgb FBh1,GPU idle; CPU idle
+2026-12-30 02:00Z,idle,,,5,5,FBw2 FAro FAgl FAgb FBh1,GPU idle; CPU idle
+2026-12-30 04:00Z,idle,,,5,5,FBw2 FAro FAgl FAgb FBh1,GPU idle; CPU idle
+2026-12-30 06:00Z,idle,,,5,5,FBw2 FAro FAgl FAgb FBh1,GPU idle; CPU idle
+2026-12-30 08:00Z,idle,,,5,5,FBw2 FAro FAgl FAgb FBh1,GPU idle; CPU idle
+2026-12-30 10:00Z,idle,,,5,5,FBw2 FAro FAgl FAgb FBh1,GPU idle; CPU idle
+2026-12-30 12:00Z,idle,,,5,5,FBw2 FAro FAgl FAgb FBh1,GPU idle; CPU idle
+2026-12-30 14:00Z,idle,nbc-submit:COMPLETE,,5,5,FBw2 FAro FAgl FAgb FBh1,GPU idle; CPU idle
+2026-12-30 16:00Z,idle,nbc-submit:COMPLETE,,5,5,FBw2 FAro FAgl FAgb FBh1,GPU idle; CPU idle
+2026-12-30 18:00Z,idle,nbc-submit:COMPLETE,,5,5,FBw2 FAro FAgl FAgb FBh1,GPU idle; CPU idle
+2026-12-30 20:00Z,idle,nbc-submit:COMPLETE,,5,5,FBw2 FAro FAgl FAgb FBh1,GPU idle; CPU idle
+2026-12-30 22:00Z,idle,nbc-submit:COMPLETE,,5,5,FBw2 FAro FAgl FAgb FBh1,GPU idle; CPU idle
+2026-12-30 23:37Z,idle,nbc-submit:COMPLETE,,0,0,,GPU idle; CPU idle

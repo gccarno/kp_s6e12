@@ -1,9 +1,9 @@
 {
- "snapshot_utc": "2026-12-30 00:45",
+ "snapshot_utc": "2026-12-30 23:37",
  "daily_limit": 5,
  "today": "2026-12-30",
- "used_today": 0,
- "left_today": 5,
+ "used_today": 5,
+ "left_today": 0,
  "days": [
   {
    "date": "2026-12-01",
@@ -152,50 +152,50 @@
   },
   {
    "date": "2026-12-30",
-   "used": 0,
-   "left": 5
+   "used": 5,
+   "left": 0
   }
  ],
- "total_used": 145,
+ "total_used": 150,
  "total_unused": 0,
- "left_overall": 10,
- "tonight": [
+ "left_overall": 5,
+ "tonight": [],
+ "banked_beyond": [
   {
-   "run_id": "5a965ddc",
-   "tag": "FBw2",
-   "oof": 0.837829,
+   "run_id": "d4631b81",
+   "tag": "FBh2",
+   "oof": 0.837753,
    "src": "queue",
-   "description": "FBw2: FB1p + 10 wave-2 verified members, nested L2 logit sta"
+   "description": "FBh2: ours + random half 2 of the public legs, nested L2 log"
   },
   {
-   "run_id": "1cc62d12",
-   "tag": "FAro",
-   "oof": 0.83755,
+   "run_id": "c3f70301",
+   "tag": "FBhm",
+   "oof": 0.837799,
    "src": "queue",
-   "description": "FAro: B13 legs + the 16 other generative models, nested L2 l"
+   "description": "FBhm: rank-mean of the two half-pool stacks"
   },
   {
-   "run_id": "e6d88e1c",
-   "tag": "FAgl",
-   "oof": 0.837383,
+   "run_id": "f42ef76d",
+   "tag": "FAnn",
+   "oof": 0.837438,
    "src": "queue",
-   "description": "FAgl: B13 legs + 16 public GLM/GAM models, nested L2 logit s"
+   "description": "FAnn: B13 legs + 24 public nets, nested L2 logit stack C 0.0"
   },
   {
-   "run_id": "ada6b8fa",
-   "tag": "FAgb",
-   "oof": 0.837464,
+   "run_id": "30b5f373",
+   "tag": "FBav",
+   "oof": 0.837696,
    "src": "queue",
-   "description": "FAgb: B13 legs + 20 GLM-started boosters, nested L2 logit st"
+   "description": "FBav: rank-mean of the two finals (B13, FB1p)"
   },
   {
-   "run_id": "f54e6156",
-   "tag": "FBh1",
-   "oof": 0.837703,
+   "run_id": "b646e340",
+   "tag": "FBcl",
+   "oof": 0.837655,
    "src": "queue",
-   "description": "FBh1: ours + random half 1 of the public legs, nested L2 log"
+   "description": "FBcl: Caruana selection on the lean pool"
   }
  ],
- "banked_beyond": [],
  "tonight_source": "oci-free scheduler"
 }
