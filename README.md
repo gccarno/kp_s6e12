@@ -1534,3 +1534,19 @@ Every difference is within one near-copy paired SD (~0.000065). **Finals unchang
 ### Finals selected on Kaggle (2026-12-29 00:15 UTC, user OK)
 
 FB1p (dc6e8d75, public 0.83880) and B26 (407d7d53, public 0.83851) are ticked; the Submissions page shows 2/2 after a reload. The 15 remaining submissions are diagnostics and cannot change the finals.
+
+### 2026-12-29: Dec 29 public read
+
+| run | twin | OOF vs twin | public | public vs twin |
+|---|---|---|---|---|
+| FBnro | FB1p | −0.000010 | 0.83880 | 0.00000 |
+| FBln (73 legs) | FB1p | −0.000039 | 0.83878 | −0.00002 |
+| FBlx (FBln − amanatar's trees) | FBln | −0.000081 | 0.83874 | −0.00004 |
+| FAam (B13 + amanatar's trees) | B13 | +0.000034 | 0.83839 | +0.00004 |
+| FAot (B13 + 35 other trees) | B13 | +0.000098 | 0.83850 | +0.00015 |
+
+No comparison contradicts its OOF read. FAot is the only gap above the near-copy paired SD (~0.000065), at about 2 SD.
+
+**amanatar.** In these two pools public leans the same way as OOF (removing the trees costs 0.00004, adding them gains 0.00004). In the three FB1p-like pools it leaned the other way. Every one of these gaps is about one paired SD or less except FB1a's, and all share the same public rows, so the mixed signs look like noise. It weakens the case for a problem in FB1p but does not close it.
+
+**Finals unchanged** and selected: A = FB1p, B = B26.

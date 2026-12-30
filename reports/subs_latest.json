@@ -1,7 +1,7 @@
 {
- "snapshot_utc": "2026-12-29 00:15",
+ "snapshot_utc": "2026-12-30 00:45",
  "daily_limit": 5,
- "today": "2026-12-29",
+ "today": "2026-12-30",
  "used_today": 0,
  "left_today": 5,
  "days": [
@@ -147,48 +147,53 @@
   },
   {
    "date": "2026-12-29",
+   "used": 5,
+   "left": 0
+  },
+  {
+   "date": "2026-12-30",
    "used": 0,
    "left": 5
   }
  ],
- "total_used": 140,
+ "total_used": 145,
  "total_unused": 0,
- "left_overall": 15,
+ "left_overall": 10,
  "tonight": [
   {
-   "run_id": "99860941",
-   "tag": "FBnro",
-   "oof": 0.837799,
+   "run_id": "5a965ddc",
+   "tag": "FBw2",
+   "oof": 0.837829,
    "src": "queue",
-   "description": "FBnro: FB1p minus the generative members outside FBnfo, nest"
+   "description": "FBw2: FB1p + 10 wave-2 verified members, nested L2 logit sta"
   },
   {
-   "run_id": "ceb06fcf",
-   "tag": "FBln",
-   "oof": 0.83777,
+   "run_id": "1cc62d12",
+   "tag": "FAro",
+   "oof": 0.83755,
    "src": "queue",
-   "description": "FBln: lean pool: ours + generative + GLM + amanatar trees, n"
+   "description": "FAro: B13 legs + the 16 other generative models, nested L2 l"
   },
   {
-   "run_id": "89f0a408",
-   "tag": "FBlx",
-   "oof": 0.837689,
+   "run_id": "e6d88e1c",
+   "tag": "FAgl",
+   "oof": 0.837383,
    "src": "queue",
-   "description": "FBlx: lean pool without amanatar's trees, nested L2 logit st"
+   "description": "FAgl: B13 legs + 16 public GLM/GAM models, nested L2 logit s"
   },
   {
-   "run_id": "49e7274c",
-   "tag": "FAam",
-   "oof": 0.837293,
+   "run_id": "ada6b8fa",
+   "tag": "FAgb",
+   "oof": 0.837464,
    "src": "queue",
-   "description": "FAam: B13 legs + amanatar's 11 trees, nested L2 logit stack"
+   "description": "FAgb: B13 legs + 20 GLM-started boosters, nested L2 logit st"
   },
   {
-   "run_id": "16c2afff",
-   "tag": "FAot",
-   "oof": 0.837357,
+   "run_id": "f54e6156",
+   "tag": "FBh1",
+   "oof": 0.837703,
    "src": "queue",
-   "description": "FAot: B13 legs + the other 35 plain-named trees, nested L2 l"
+   "description": "FBh1: ours + random half 1 of the public legs, nested L2 log"
   }
  ],
  "banked_beyond": [],

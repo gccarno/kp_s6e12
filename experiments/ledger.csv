@@ -159,11 +159,11 @@ FBnat,4,public_pool,FB1p,diagnostic,INFO,0.837719: -0.000090 vs FB1p (5.6 SE; pr
 FBnot,4,public_pool,FB1p,diagnostic,INFO,0.837826: +0.000017 vs FB1p (1.7 SE; pred -0.00002..+0.00001: just above; TIE). The other 35 plain-named trees add nothing. Public 0.83881
 FBnam,4,public_pool,FB1p,diagnostic,INFO,0.837720: -0.000089 vs FB1p (5.2 SE; pred -0.00007..-0.00013: hit). Same as dropping only its trees. Public 0.83884
 FBnan,4,public_pool,FB1p,diagnostic,INFO,0.837805: -0.000004 vs FB1p (0.4 SE; pred -0.00001..-0.00004: miss; TIE). amanatar's non-tree members add nothing
-FBnro,4,public_pool,FB1p,diagnostic,INFO,"0.837799: -0.000010 vs FB1p (1 SE; pred -0.00003..-0.0001: miss; TIE). The value sits in the 15 fixed-order models, partly backed up by these 16"
-FBln,4,public_pool,FB1p,diagnostic,INFO,0.837770: -0.000039 vs FB1p (1.7 SE; pred -0.00002..-0.00008: hit). 73 legs do almost the work of 186
-FBlx,4,public_pool,FBln,diagnostic,INFO,0.837689: -0.000081 vs FBln (5.1 SE; pred -0.00005..-0.00013: hit). Amanatar's trees matter in the lean pool too
-FAam,4,public_pool,B13,diagnostic,INFO,0.837293: +0.000034 vs B13 (2.6 SE; pred +0.00005..+0.0002: miss (low)). They add little to B13 alone
-FAot,4,public_pool,B13,diagnostic,INFO,0.837357: +0.000098 vs B13 (4.3 SE; pred +0.00003..+0.00015: hit). The control beats amanatar here
+FBnro,4,public_pool,FB1p,diagnostic,INFO,"0.837799: -0.000010 vs FB1p (1 SE; pred -0.00003..-0.0001: miss; TIE). The value sits in the 15 fixed-order models, partly backed up by these 16. Public 0.83880"
+FBln,4,public_pool,FB1p,diagnostic,INFO,0.837770: -0.000039 vs FB1p (1.7 SE; pred -0.00002..-0.00008: hit). 73 legs do almost the work of 186. Public 0.83878
+FBlx,4,public_pool,FBln,diagnostic,INFO,0.837689: -0.000081 vs FBln (5.1 SE; pred -0.00005..-0.00013: hit). Amanatar's trees matter in the lean pool too. Public 0.83874
+FAam,4,public_pool,B13,diagnostic,INFO,0.837293: +0.000034 vs B13 (2.6 SE; pred +0.00005..+0.0002: miss (low)). They add little to B13 alone. Public 0.83839
+FAot,4,public_pool,B13,diagnostic,INFO,0.837357: +0.000098 vs B13 (4.3 SE; pred +0.00003..+0.00015: hit). The control beats amanatar here. Public 0.83850
 FBw2,4,public_pool,FB1p,diagnostic,INFO,"0.837829: +0.000020 vs FB1p (2.2 SE; pred 0..+0.00004: hit). TIE: under the 0.000044 floor, so no upgrade"
 FAgn,4,public_pool,B13,diagnostic,INFO,0.837684: +0.000425 vs B13 (10.6 SE; pred +0.0002..+0.0004: miss (high)). 77% of FB1p's gain from one family. Public 0.83866
 FAfo,4,public_pool,B13,diagnostic,INFO,0.837672: +0.000413 vs B13 (10.6 SE; pred +0.00015..+0.0003: miss (high)). 75% of FB1p's gain from 15 models. Public 0.83868

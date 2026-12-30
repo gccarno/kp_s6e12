@@ -1,108 +1,17 @@
 {
  "daily_limit": 5,
- "generated_utc": "2026-12-29 00:15",
+ "generated_utc": "2026-12-30 00:20",
  "lanes": [
   {
-   "date": "2026-12-27",
-   "offset": -2,
-   "slots": [
-    {
-     "axis": "public_pool",
-     "created": "2026-12-26 14:14",
-     "description": "FAfo: B13 legs + 15 fixed-order generative models, nested L2 logit stack C 0.01",
-     "learner": "blend",
-     "one_liner": "0.837672: +0.000413 vs B13 (10.6 SE; pred +0.00015..+0.0003: miss (high)). 75% of FB1p's gain from 15 models. Public 0.83868",
-     "oof": 0.837672,
-     "phase": "4",
-     "public": 0.83868,
-     "role": "diagnostic",
-     "run_id": "3f41d699",
-     "state": "scored",
-     "submitted": "2026-12-27 23:15",
-     "tag": "FAfo",
-     "twin": "B13",
-     "verdict": "INFO"
-    },
-    {
-     "axis": "public_pool",
-     "created": "2026-12-26 14:12",
-     "description": "FAgn: B13 legs + 31 public generative models, nested L2 logit stack C 0.01",
-     "learner": "blend",
-     "one_liner": "0.837684: +0.000425 vs B13 (10.6 SE; pred +0.0002..+0.0004: miss (high)). 77% of FB1p's gain from one family. Public 0.83866",
-     "oof": 0.837684,
-     "phase": "4",
-     "public": 0.83866,
-     "role": "diagnostic",
-     "run_id": "26442dee",
-     "state": "scored",
-     "submitted": "2026-12-27 23:15",
-     "tag": "FAgn",
-     "twin": "B13",
-     "verdict": "INFO"
-    },
-    {
-     "axis": "generative",
-     "created": "2026-12-27 17:45",
-     "description": "B27: B13 + our FO1 and FO1L, nested L2 logit stack C 0.01",
-     "learner": "blend",
-     "one_liner": "0.837381: +0.000122 vs B13 (6.4 SE; hit) but -0.000005 vs B26: B26 is simpler and stays the candidate. Public 0.83851",
-     "oof": 0.837381,
-     "phase": "4",
-     "public": 0.83851,
-     "role": "stack",
-     "run_id": "5b8f9410",
-     "state": "scored",
-     "submitted": "2026-12-27 23:15",
-     "tag": "B27",
-     "twin": "B13",
-     "verdict": "TIE"
-    },
-    {
-     "axis": "generative",
-     "created": "2026-12-27 17:43",
-     "description": "B26: B13 + our FO1, nested L2 logit stack C 0.01",
-     "learner": "blend",
-     "one_liner": "0.837386: +0.000128 vs B13 (6.7 SE, all 5 folds up; pred +0.0001..+0.0003: hit). FINAL B (ours-only safety pick; user OK Dec 27). Public 0.83851",
-     "oof": 0.837386,
-     "phase": "4",
-     "public": 0.83851,
-     "role": "stack",
-     "run_id": "407d7d53",
-     "state": "scored",
-     "submitted": "2026-12-27 23:15",
-     "tag": "B26",
-     "twin": "B13",
-     "verdict": "FINAL B"
-    },
-    {
-     "axis": "generative",
-     "created": "2026-12-27 17:42",
-     "description": "FO1: our fixed-order generative field-token transformer (4 orders), 5 folds",
-     "learner": "fogen",
-     "one_liner": "0.836819 solo (pred 0.8360..0.8370: hit). Level with RM5 0.836811, our best single; +0.000166 vs TF1. Public 0.83836",
-     "oof": 0.836819,
-     "phase": "4",
-     "public": 0.83836,
-     "role": "family",
-     "run_id": "500a8234",
-     "state": "scored",
-     "submitted": "2026-12-27 23:15",
-     "tag": "FO1",
-     "twin": "TF1",
-     "verdict": "BANKED"
-    }
-   ]
-  },
-  {
    "date": "2026-12-28",
-   "offset": -1,
+   "offset": -2,
    "slots": [
     {
      "axis": "generative",
      "created": "2026-12-27 17:53",
      "description": "FBfo: FB1p + our FO1 and FO1L, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "0.837818: +0.000009 vs FB1p (pred 0..+0.00004: hit). Under the 0.000044 floor: Final B unchanged",
+     "one_liner": "0.837818: +0.000009 vs FB1p (pred 0..+0.00004: hit). Under the 0.000044 floor: Final B unchanged. Public 0.83881",
      "oof": 0.837818,
      "phase": "4",
      "public": 0.83881,
@@ -119,7 +28,7 @@
      "created": "2026-12-27 17:43",
      "description": "FO1L: L2 logistic on FO1's 40 per-token LLRs + 4 order scores, nested, C 0.01",
      "learner": "blend",
-     "one_liner": "0.836835: +0.000016 vs FO1 (pred +0.0001..+0.0004: miss). The per-token regression adds nothing to the plain score",
+     "one_liner": "0.836835: +0.000016 vs FO1 (pred +0.0001..+0.0004: miss). The per-token regression adds nothing to the plain score. Public 0.83840",
      "oof": 0.836835,
      "phase": "4",
      "public": 0.8384,
@@ -136,7 +45,7 @@
      "created": "2026-12-26 12:29",
      "description": "FBnat: FB1p minus amanatar's trees, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "0.837719: -0.000090 vs FB1p (5.6 SE; pred -0.00004..-0.00009: hit). amanatar's 11 trees carry the whole plain-tree effect",
+     "one_liner": "0.837719: -0.000090 vs FB1p (5.6 SE; pred -0.00004..-0.00009: hit). amanatar's 11 trees carry the whole plain-tree effect. Public 0.83883",
      "oof": 0.837719,
      "phase": "4",
      "public": 0.83883,
@@ -153,7 +62,7 @@
      "created": "2026-12-26 12:36",
      "description": "FBnot: FB1p minus the other plain-named public trees, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "0.837826: +0.000017 vs FB1p (1.7 SE; pred -0.00002..+0.00001: just above; TIE). The other 35 plain-named trees add nothing",
+     "one_liner": "0.837826: +0.000017 vs FB1p (1.7 SE; pred -0.00002..+0.00001: just above; TIE). The other 35 plain-named trees add nothing. Public 0.83881",
      "oof": 0.837826,
      "phase": "4",
      "public": 0.83881,
@@ -170,7 +79,7 @@
      "created": "2026-12-26 12:43",
      "description": "FBnam: FB1p minus the whole amanatar bank, nested L2 logit stack C 0.01",
      "learner": "blend",
-     "one_liner": "0.837720: -0.000089 vs FB1p (5.2 SE; pred -0.00007..-0.00013: hit). Same as dropping only its trees",
+     "one_liner": "0.837720: -0.000089 vs FB1p (5.2 SE; pred -0.00007..-0.00013: hit). Same as dropping only its trees. Public 0.83884",
      "oof": 0.83772,
      "phase": "4",
      "public": 0.83884,
@@ -186,7 +95,7 @@
   },
   {
    "date": "2026-12-29",
-   "offset": 0,
+   "offset": -1,
    "slots": [
     {
      "axis": "public_pool",
@@ -196,10 +105,11 @@
      "one_liner": "0.837799: -0.000010 vs FB1p (1 SE; pred -0.00003..-0.0001: miss; TIE). The value sits in the 15 fixed-order models, partly backed up by these 16",
      "oof": 0.837799,
      "phase": "4",
+     "public": 0.8388,
      "role": "diagnostic",
      "run_id": "99860941",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-29 23:15",
      "tag": "FBnro",
      "twin": "FB1p",
      "verdict": "INFO"
@@ -212,10 +122,11 @@
      "one_liner": "0.837770: -0.000039 vs FB1p (1.7 SE; pred -0.00002..-0.00008: hit). 73 legs do almost the work of 186",
      "oof": 0.83777,
      "phase": "4",
+     "public": 0.83878,
      "role": "diagnostic",
      "run_id": "ceb06fcf",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-29 23:15",
      "tag": "FBln",
      "twin": "FB1p",
      "verdict": "INFO"
@@ -228,10 +139,11 @@
      "one_liner": "0.837689: -0.000081 vs FBln (5.1 SE; pred -0.00005..-0.00013: hit). Amanatar's trees matter in the lean pool too",
      "oof": 0.837689,
      "phase": "4",
+     "public": 0.83874,
      "role": "diagnostic",
      "run_id": "89f0a408",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-29 23:15",
      "tag": "FBlx",
      "twin": "FBln",
      "verdict": "INFO"
@@ -244,10 +156,11 @@
      "one_liner": "0.837293: +0.000034 vs B13 (2.6 SE; pred +0.00005..+0.0002: miss (low)). They add little to B13 alone",
      "oof": 0.837293,
      "phase": "4",
+     "public": 0.83839,
      "role": "diagnostic",
      "run_id": "49e7274c",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-29 23:15",
      "tag": "FAam",
      "twin": "B13",
      "verdict": "INFO"
@@ -260,10 +173,11 @@
      "one_liner": "0.837357: +0.000098 vs B13 (4.3 SE; pred +0.00003..+0.00015: hit). The control beats amanatar here",
      "oof": 0.837357,
      "phase": "4",
+     "public": 0.8385,
      "role": "diagnostic",
      "run_id": "16c2afff",
-     "src": "queue",
-     "state": "tonight",
+     "state": "scored",
+     "submitted": "2026-12-29 23:15",
      "tag": "FAot",
      "twin": "B13",
      "verdict": "INFO"
@@ -272,7 +186,7 @@
   },
   {
    "date": "2026-12-30",
-   "offset": 1,
+   "offset": 0,
    "slots": [
     {
      "axis": "public_pool",
@@ -285,7 +199,7 @@
      "role": "diagnostic",
      "run_id": "5a965ddc",
      "src": "queue",
-     "state": "planned",
+     "state": "tonight",
      "tag": "FBw2",
      "twin": "FB1p",
      "verdict": "INFO"
@@ -301,7 +215,7 @@
      "role": "diagnostic",
      "run_id": "1cc62d12",
      "src": "queue",
-     "state": "planned",
+     "state": "tonight",
      "tag": "FAro",
      "twin": "B13",
      "verdict": "INFO"
@@ -317,7 +231,7 @@
      "role": "diagnostic",
      "run_id": "e6d88e1c",
      "src": "queue",
-     "state": "planned",
+     "state": "tonight",
      "tag": "FAgl",
      "twin": "B13",
      "verdict": "INFO"
@@ -333,7 +247,7 @@
      "role": "diagnostic",
      "run_id": "ada6b8fa",
      "src": "queue",
-     "state": "planned",
+     "state": "tonight",
      "tag": "FAgb",
      "twin": "B13",
      "verdict": "INFO"
@@ -349,7 +263,7 @@
      "role": "diagnostic",
      "run_id": "f54e6156",
      "src": "queue",
-     "state": "planned",
+     "state": "tonight",
      "tag": "FBh1",
      "twin": "FB1p",
      "verdict": "INFO"
@@ -358,7 +272,7 @@
   },
   {
    "date": "2026-12-31",
-   "offset": 2,
+   "offset": 1,
    "slots": [
     {
      "axis": "public_pool",
@@ -441,14 +355,30 @@
      "verdict": "INFO"
     }
    ]
+  },
+  {
+   "date": "2027-01-01",
+   "offset": 2,
+   "slots": [
+    {
+     "state": "open"
+    },
+    {
+     "state": "open"
+    },
+    {
+     "state": "open"
+    },
+    {
+     "state": "open"
+    },
+    {
+     "state": "open"
+    }
+   ]
   }
  ],
  "queue": [
-  "99860941",
-  "ceb06fcf",
-  "89f0a408",
-  "49e7274c",
-  "16c2afff",
   "5a965ddc",
   "1cc62d12",
   "e6d88e1c",
@@ -461,5 +391,5 @@
   "b646e340"
  ],
  "scheduler_utc": "23:15",
- "today": "2026-12-29"
+ "today": "2026-12-30"
 }
