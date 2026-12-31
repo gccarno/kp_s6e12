@@ -173,13 +173,13 @@ FAgb,4,public_pool,B13,diagnostic,INFO,"0.837464: +0.000205 vs B13 (6.8 SE; pred
 FBc3,4,public_pool,FB1p,diagnostic,INFO,0.837817: +0.000009 vs FB1p (1.0 SE; pred -0.00004..+0.00001: hit). C hardly matters
 FBc30,4,public_pool,FB1p,diagnostic,INFO,0.837810: +0.000002 vs FB1p (0.3 SE; pred -0.00001..+0.00003: hit). C hardly matters
 FBh1,4,public_pool,FB1p,diagnostic,INFO,0.837703: -0.000105 vs FB1p (4.6 SE; pred -0.00004..-0.00015: hit). Public 0.83878
-FBh2,4,public_pool,FB1p,diagnostic,INFO,0.837753: -0.000056 vs FB1p (2.5 SE; pred -0.00004..-0.00015: hit). The two random halves differ by 0.00005
-FBhm,4,public_pool,FB1p,diagnostic,INFO,0.837799: -0.000010 vs FB1p (0.7 SE; pred -0.00002..-0.00008: miss (better)). Averaging two half-pools recovers the full stack
-FAnn,4,public_pool,B13,diagnostic,INFO,"0.837438: +0.000179 vs B13 (6.4 SE; pred +0.00003..+0.00012: miss (high)). Nets help B13, but add nothing to the full pool"
+FBh2,4,public_pool,FB1p,diagnostic,INFO,0.837753: -0.000056 vs FB1p (2.5 SE; pred -0.00004..-0.00015: hit). The two random halves differ by 0.00005. Public 0.83879
+FBhm,4,public_pool,FB1p,diagnostic,INFO,0.837799: -0.000010 vs FB1p (0.7 SE; pred -0.00002..-0.00008: miss (better)). Averaging two half-pools recovers the full stack. Public 0.83882
+FAnn,4,public_pool,B13,diagnostic,INFO,"0.837438: +0.000179 vs B13 (6.4 SE; pred +0.00003..+0.00012: miss (high)). Nets help B13, but add nothing to the full pool. Public 0.83870"
 FBtf,4,public_pool,FB1p,diagnostic,INFO,"0.837806: -0.000003 vs FB1p (0.4 SE; pred -0.00001..-0.00005: miss, tie). Our TF1 is covered by the public generative models"
 FBor,4,public_pool,FB1p,diagnostic,INFO,0.837808: -0.000001 vs FB1p (0.2 SE; pred -0.00003..+0.00001: hit). Our nets are covered by the public ones
-FBav,4,public_pool,FB1p,diagnostic,INFO,0.837696: -0.000113 vs FB1p (4.7 SE; pred -0.00005..-0.00015: hit). Mixing the finals just lands between them
-FBcl,4,public_pool,FBln,diagnostic,INFO,"0.837655: -0.000115 vs FBln (5.2 SE; pred -0.00002..-0.0001: miss (low)). Picks only positive weights, so it loses the corrections"
+FBav,4,public_pool,FB1p,diagnostic,INFO,0.837696: -0.000113 vs FB1p (4.7 SE; pred -0.00005..-0.00015: hit). Mixing the finals just lands between them. Public 0.83871
+FBcl,4,public_pool,FBln,diagnostic,INFO,"0.837655: -0.000115 vs FBln (5.2 SE; pred -0.00002..-0.0001: miss (low)). Picks only positive weights, so it loses the corrections. Public 0.83872"
 FO1f0,4,generative,,component,DONE,Fold 0 0.836998: passes the 0.834 health gate; 21 min per fold. Recipe kept
 FO2f0,4,generative,FO1f0,diagnostic,DONE,Fold 0 0.836977: -0.000021 vs FO1f0 (needed +0.0003). Label at every step does not help
 FO1a,4,generative,,component,DONE,"Folds 1-2: 0.837194, 0.835720. Merged into FO1"

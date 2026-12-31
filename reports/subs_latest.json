@@ -1,7 +1,7 @@
 {
- "snapshot_utc": "2026-12-30 23:37",
+ "snapshot_utc": "2026-12-31 23:32",
  "daily_limit": 5,
- "today": "2026-12-30",
+ "today": "2026-12-31",
  "used_today": 5,
  "left_today": 0,
  "days": [
@@ -154,48 +154,17 @@
    "date": "2026-12-30",
    "used": 5,
    "left": 0
+  },
+  {
+   "date": "2026-12-31",
+   "used": 5,
+   "left": 0
   }
  ],
- "total_used": 150,
+ "total_used": 155,
  "total_unused": 0,
- "left_overall": 5,
+ "left_overall": 0,
  "tonight": [],
- "banked_beyond": [
-  {
-   "run_id": "d4631b81",
-   "tag": "FBh2",
-   "oof": 0.837753,
-   "src": "queue",
-   "description": "FBh2: ours + random half 2 of the public legs, nested L2 log"
-  },
-  {
-   "run_id": "c3f70301",
-   "tag": "FBhm",
-   "oof": 0.837799,
-   "src": "queue",
-   "description": "FBhm: rank-mean of the two half-pool stacks"
-  },
-  {
-   "run_id": "f42ef76d",
-   "tag": "FAnn",
-   "oof": 0.837438,
-   "src": "queue",
-   "description": "FAnn: B13 legs + 24 public nets, nested L2 logit stack C 0.0"
-  },
-  {
-   "run_id": "30b5f373",
-   "tag": "FBav",
-   "oof": 0.837696,
-   "src": "queue",
-   "description": "FBav: rank-mean of the two finals (B13, FB1p)"
-  },
-  {
-   "run_id": "b646e340",
-   "tag": "FBcl",
-   "oof": 0.837655,
-   "src": "queue",
-   "description": "FBcl: Caruana selection on the lean pool"
-  }
- ],
+ "banked_beyond": [],
  "tonight_source": "oci-free scheduler"
 }

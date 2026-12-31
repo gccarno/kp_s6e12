@@ -19,5 +19,6 @@ Dec 27,phase,DONE,"CP5 (user OK): Final A = FB1p (public-pool blend), Final B = 
 Dec 28 23:15Z,submissions,DONE,"FBfo 0.83881, FBnat 0.83883, FBnot 0.83881, FBnam 0.83884, FO1L 0.83840: all inside public noise; finals unchanged"
 Dec 29 23:15Z,submissions,DONE,"FBnro 0.83880, FBln 0.83878, FBlx 0.83874, FAam 0.83839, FAot 0.83850: same direction as OOF or level; finals unchanged"
 Dec 30 23:15Z,submissions,DONE,"FBw2 0.83882, FAro 0.83864, FAgl 0.83872, FAgb 0.83874, FBh1 0.83878: every sign matches OOF; FAgl gains more on public than OOF predicts (2.8 SD); finals unchanged"
-Dec 31 23:15Z,submissions,PLANNED,5/5 queued: FBh2 FBhm FAnn FBav FBcl
+Dec 31 23:15Z,submissions,DONE,"FBh2 0.83879, FBhm 0.83882, FAnn 0.83870, FBav 0.83871, FBcl 0.83872: no surprises. All 155 slots used, none idle"
 Dec 29,phase,DONE,"Finals selected on Kaggle, 2/2 verified after reload: FB1p (dc6e8d75) and B26 (407d7d53)"
+Jan 1 00:00Z,phase,PLANNED,"Private scores: compare all runs with the README predictions, settle the amanatar question, final rank; then the post-mortem"

@@ -1566,3 +1566,17 @@ SD = the OOF paired SE scaled to ~60k public rows (x3.4, assuming a 20% public s
 Every sign matches OOF. The two GLM families gain more on public than OOF predicts. One 2.8 SD gap among dozens of public reads is not remarkable, and the two runs share B13 and the public rows. FB1p already contains both families, so nothing follows for the finals.
 
 **Finals unchanged** and selected: A = FB1p, B = B26. Five submissions left (Dec 31).
+
+### 2026-12-31: last public read; submissions closed
+
+SD as on Dec 30 (OOF paired SE x3.4).
+
+| run | twin | OOF vs twin | public | public vs twin | public minus OOF gap |
+|---|---|---|---|---|---|
+| FBh2 (other random half) | FB1p | −0.000056 | 0.83879 | −0.00001 | +0.6 SD |
+| FBhm (mean of the two halves) | FB1p | −0.000010 | 0.83882 | +0.00002 | +0.6 SD |
+| FBav (average of the finals) | FB1p | −0.000113 | 0.83871 | −0.00009 | +0.3 SD |
+| FBcl (greedy selection) | FBln | −0.000115 | 0.83872 | −0.00006 | +0.7 SD |
+| FAnn (B13 + 24 public nets) | B13 | +0.000179 | 0.83870 | +0.00035 | +1.8 SD |
+
+FBav averages FB1p with **B13** (built Dec 26, when B13 was the ours-only pick), not with B26. All 155 submissions of the contest were used, none idle. **Finals selected: A = FB1p, B = B26.** Next: private scores against the predictions of Dec 27.
