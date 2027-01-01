@@ -1628,3 +1628,8 @@ Written up in `WRITEUP.md`; the playbook (§3, §7, §15 and the summary page) i
 - **amanatar, a likely cause.** The 6th-place team reports public models boosted from out-of-fold margins, which leak the held-out label with a minus sign. Negative weight plus an OOF gain that vanishes fits that. Not confirmed.
 
 Other teams' numbers are from their Kaggle write-ups (listed in `WRITEUP.md`) and are not checked by us.
+
+### 2027-01-01 (c): closed out
+
+- **VM cron.** The four `kp_s6e12` lines on oci-free are removed (user OK); the Novartis line stays. The old table is backed up on the VM as `~/crontab.bak.20270101T152549Z`. No contest job was still running.
+- **Repo public** (user OK). Before the switch, a pattern scan of the full git history found no keys or tokens, and no data, OOF or submission files were ever committed.

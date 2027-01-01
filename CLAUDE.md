@@ -114,5 +114,5 @@ The flow is: config override → `src/pipeline.py` → artifacts plus a `RUN_MET
 ## VM (oci-free)
 
 - The repo is at `/data/kp_s6e12`. Every VM entry point runs `scripts/vm_sync.sh` first, which fails loudly on a bad pull.
-- The nightly scheduler cron runs at 23:15 UTC; see the `kaggle-submission-scheduler` skill.
+- Contest closed: the cron lines were removed 2027-01-01. The nightly scheduler ran at 23:15 UTC; see the `kaggle-submission-scheduler` skill.
 - The VM has 2 cores, so run fits sequentially in one tmux script.
