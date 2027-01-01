@@ -1,23 +1,23 @@
 axis,status,findings,summary
-baseline,open,,Raw LightGBM reference (A0) that every probe descends from.
+baseline,closed,,Raw LightGBM reference (A0) that every probe descends from.
 parity,closed,A0k A0v,Laptop = Kaggle kernel = oci-free: OOF and test probabilities equal to 2.2e-16.
-calibration,open,,"Seed floor, paired public SD and OOF->LB fit: the instrument (README section 4)."
+calibration,closed,,"Seed floor, paired public SD and OOF->LB fit: the instrument (README section 4)."
 leak,closed,,No row copies of the original; original-label AUC on value hits ~0.50; nudging A0 toward it lowers OOF (Dec 2).
-lookup,open,,"Phase 2 1a: on L3TEI, income and all income pairs at noise (z<=0.6); commute z 7.8 but TEN removes it for 0 AUC. Exhausted at the representation level. monthly_income is a key. TE gain ~+0.00035 in every family: lgb +0.00036, xgb +0.00036, CatBoost CTR +0.00035 (CB1) / our TE +0.00029 (CBTE), GLM +0.00035. Income alone = income+overtime (L3TEI tie). Profile +0.00017, lgb native categorical -0.0027, digits null. All-column TE on trees null (L3TA +0.000012); GLM on 27 TE logits 0.834825 (GTA), Gate 2 fail."
-lm,open,,TF1 (GPT-2) carries B2; TD1 (distilgpt2) solo 0.836278 but Gate 2 null next to TF1. A second LM backbone adds nothing; next LM only with new inputs. TF4f0 (4 epochs) +0.000232 on fold 0 < 0.0003 gate: capacity axis closed.
+lookup,closed,,"Phase 2 1a: on L3TEI, income and all income pairs at noise (z<=0.6); commute z 7.8 but TEN removes it for 0 AUC. Exhausted at the representation level. monthly_income is a key. TE gain ~+0.00035 in every family: lgb +0.00036, xgb +0.00036, CatBoost CTR +0.00035 (CB1) / our TE +0.00029 (CBTE), GLM +0.00035. Income alone = income+overtime (L3TEI tie). Profile +0.00017, lgb native categorical -0.0027, digits null. All-column TE on trees null (L3TA +0.000012); GLM on 27 TE logits 0.834825 (GTA), Gate 2 fail."
+lm,closed,,TF1 (GPT-2) carries B2; TD1 (distilgpt2) solo 0.836278 but Gate 2 null next to TF1. A second LM backbone adds nothing; next LM only with new inputs. TF4f0 (4 epochs) +0.000232 on fold 0 < 0.0003 gate: capacity axis closed.
 teacher,closed,,T0 -0.00024 at 63 leaves; L3T0 -0.000066 at 3 leaves. The original-only teacher hurts at both capacities.
-capacity,open,,"num_leaves curve: L3 +0.0010, L7 +0.0008 over A0 (63), L255 -0.0009; lr/GLM-offset add nothing on L7."
-blend,open,,"Stacks, C 0.01: B2 (TE1+TF1) 0.837006, public 0.83807 (best). B3 (L3TE) null, B4 (+CB1) 0.837034 null. Every new leg (TD1, TP1, CB0/1, CBTE, G1TE, L3TEI) fails Gate 2 vs {TE1, TF1}: the stack is saturated with what these inputs carry."
+capacity,closed,,"num_leaves curve: L3 +0.0010, L7 +0.0008 over A0 (63), L255 -0.0009; lr/GLM-offset add nothing on L7."
+blend,closed,,"Stacks, C 0.01: B2 (TE1+TF1) 0.837006, public 0.83807 (best). B3 (L3TE) null, B4 (+CB1) 0.837034 null. Every new leg (TD1, TP1, CB0/1, CBTE, G1TE, L3TEI) fails Gate 2 vs {TE1, TF1}: the stack is saturated with what these inputs carry."
 tfm,closed,,"TP1 TabPFN 3.5 raw cols: solo 0.834878, Gate 2 fail (ADD -0.00021). 8.5 GPU-h for a null; TabPFN on TE/profile inputs is the only open variant. TP2 (TabPFN on TE1's view) 0.835014, Gate 2 ADD -0.000136: fail. Closed: in-context learners do not add to this pool."
-catboost,open,,"CB0 0.835767 (+0.0007 vs A0, the best untuned single tree model); CB1/CBTE carry the lookup. Gate 2 null next to TE1+TF1."
-realmlp,open,,"RM ladder: RM1 0.836417 -> RM2 (+floor categoricals) 0.836681 (Gate 1) -> RM3 (public TE list) 0.836730 -> RM5 (+int flags) 0.836811 / RM6 (n_ens 16) 0.836828. RM2-RM6 pass Gate 2 (ADD up to +0.000165). B6 = TE1+TF1+RM5 0.837183. Seed noise one pair: 0.000001. Batch (c): n_ens 16 on RM5 null (RM7), 4 epochs -0.000107 (RM5e4), seed SD ~0.00002 (RM5s1). The recipe is saturated at RM5."
+catboost,closed,,"CB0 0.835767 (+0.0007 vs A0, the best untuned single tree model); CB1/CBTE carry the lookup. Gate 2 null next to TE1+TF1."
+realmlp,closed,,"RM ladder: RM1 0.836417 -> RM2 (+floor categoricals) 0.836681 (Gate 1) -> RM3 (public TE list) 0.836730 -> RM5 (+int flags) 0.836811 / RM6 (n_ens 16) 0.836828. RM2-RM6 pass Gate 2 (ADD up to +0.000165). B6 = TE1+TF1+RM5 0.837183. Seed noise one pair: 0.000001. Batch (c): n_ens 16 on RM5 null (RM7), 4 epochs -0.000107 (RM5e4), seed SD ~0.00002 (RM5s1). The recipe is saturated at RM5."
 origin_extra,closed,,"L3OX +0.000038 (null); Gate 2 ADD -0.000042. 5,000 rows add nothing next to 700k."
-fingerprint,open,,"On trees (L3TEI twins) all null or worse: int flags +0.000013, score gaps -0.000115, rel income -0.000023, career diffs +0.000004, floor cats -0.000167. On RealMLP int flags +0.000081 (below gate). Detectable (z 6.7) but not worth on trees."
+fingerprint,closed,,"On trees (L3TEI twins) all null or worse: int flags +0.000013, score gaps -0.000115, rel income -0.000023, career diffs +0.000004, floor cats -0.000167. On RealMLP int flags +0.000081 (below gate). Detectable (z 6.7) but not worth on trees."
 tabm,closed,,"TM1 (TabM-D on RM5's view) 0.836610, Gate 2 ADD +0.000025 (1.9 SD): fail. A second MLP on the same view is too close to RealMLP."
 ftt,closed,,FT1 (FT-Transformer on RM5's view) 0.835186; Gate 2 ADD -0.000155: fail. Public 0.83761.
 tabr,closed,,"TR1c (RealTabR, memory_efficient) 0.835832; Gate 2 ADD -0.000099: fail. (TR1 died on skorch, TR1b on T4 memory.)"
 node,closed,,"NO1 (NODE on RM5's view, VM CPU) 0.834966; Gate 2 ADD -0.000182: fail. Public 0.83660."
 meta,closed,,"M1 (resid+raw LightGBM on the B6 pool) 0.837182 = B6; M2 (same on 15 legs) 0.837253 = B13. Both early-stopped within a minute: past the L2 logit stack, the raw columns carry nothing learnable. S6E11's lesson holds."
 gam,closed,,"GA0 (LightGBM GAM) 0.835235, GA1 (EBM GA2M) 0.836299 on raw columns: EBM beats 3-leaf LightGBM by +0.00024 with no TE, so the signal is nearly additive plus a few pairs. Both fail Gate 2 (ADD -0.000153 / -0.000065): the pool already has it."
-public_pool,open,,"Phase 4 (CP3 approved Dec 20): public OOF/test pairs, fold-aligned and audited (public_lib.py), enter one final only: FB1p (called Final A since Dec 27). The other final, B26, stays ours-only."
+public_pool,closed,,"Phase 4 (CP3 approved Dec 20): public OOF/test pairs, fold-aligned and audited (public_lib.py), enter one final only: FB1p (called Final A since Dec 27). The other final, B26, stays ours-only."
 generative,closed,FO1 0.836819 solo; B26 = B13 + FO1 passes the gate,"Our own fixed-order generative transformer. B13 + FO1 (B26) +0.000128 (6.7 SE, all 5 folds). Under half of the +0.000286 one public model gave. Per-token regression (FO1L) and label at every step (FO2) add nothing; nothing to add to FB1p."

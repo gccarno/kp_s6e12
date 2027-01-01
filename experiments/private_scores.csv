@@ -1,0 +1,156 @@
+ref,date,run_id,status,public,private,description
+60788794,2026-12-31 23:15:18.423000,b646e340,SubmissionStatus.COMPLETE,0.83872,0.83872,[b646e340] FBcl: Caruana selection on the lean pool
+60788792,2026-12-31 23:15:15.623000,30b5f373,SubmissionStatus.COMPLETE,0.83871,0.83873,"[30b5f373] FBav: rank-mean of the two finals (B13, FB1p)"
+60788791,2026-12-31 23:15:12.720000,f42ef76d,SubmissionStatus.COMPLETE,0.83870,0.83862,"[f42ef76d] FAnn: B13 legs + 24 public nets, nested L2 logit stack C 0.01"
+60788788,2026-12-31 23:15:09.797000,c3f70301,SubmissionStatus.COMPLETE,0.83882,0.83886,[c3f70301] FBhm: rank-mean of the two half-pool stacks
+60788786,2026-12-31 23:15:06.887000,d4631b81,SubmissionStatus.COMPLETE,0.83879,0.83882,"[d4631b81] FBh2: ours + random half 2 of the public legs, nested L2 logit stack C 0.01"
+60738757,2026-12-30 23:15:17.580000,f54e6156,SubmissionStatus.COMPLETE,0.83878,0.83883,"[f54e6156] FBh1: ours + random half 1 of the public legs, nested L2 logit stack C 0.01"
+60738755,2026-12-30 23:15:14.693000,ada6b8fa,SubmissionStatus.COMPLETE,0.83874,0.83858,"[ada6b8fa] FAgb: B13 legs + 20 GLM-started boosters, nested L2 logit stack C 0.01"
+60738752,2026-12-30 23:15:11.737000,e6d88e1c,SubmissionStatus.COMPLETE,0.83872,0.83853,"[e6d88e1c] FAgl: B13 legs + 16 public GLM/GAM models, nested L2 logit stack C 0.01"
+60738751,2026-12-30 23:15:08.793000,1cc62d12,SubmissionStatus.COMPLETE,0.83864,0.83870,"[1cc62d12] FAro: B13 legs + the 16 other generative models, nested L2 logit stack C 0.01"
+60738749,2026-12-30 23:15:05.867000,5a965ddc,SubmissionStatus.COMPLETE,0.83882,0.83886,"[5a965ddc] FBw2: FB1p + 10 wave-2 verified members, nested L2 logit stack C 0.01"
+60685935,2026-12-29 23:15:18.810000,16c2afff,SubmissionStatus.COMPLETE,0.83850,0.83853,"[16c2afff] FAot: B13 legs + the other 35 plain-named trees, nested L2 logit stack C 0.01"
+60685932,2026-12-29 23:15:15.853000,49e7274c,SubmissionStatus.COMPLETE,0.83839,0.83844,"[49e7274c] FAam: B13 legs + amanatar's 11 trees, nested L2 logit stack C 0.01"
+60685931,2026-12-29 23:15:12.890000,89f0a408,SubmissionStatus.COMPLETE,0.83874,0.83882,"[89f0a408] FBlx: lean pool without amanatar's trees, nested L2 logit stack C 0.01"
+60685928,2026-12-29 23:15:10.040000,ceb06fcf,SubmissionStatus.COMPLETE,0.83878,0.83886,"[ceb06fcf] FBln: lean pool: ours + generative + GLM + amanatar trees, nested L2 logit stack C 0.01"
+60685927,2026-12-29 23:15:07.060000,99860941,SubmissionStatus.COMPLETE,0.83880,0.83883,"[99860941] FBnro: FB1p minus the generative members outside FBnfo, nested L2 logit stack C 0.01"
+60633185,2026-12-28 23:15:17.953000,c92f9aab,SubmissionStatus.COMPLETE,0.83884,0.83885,"[c92f9aab] FBnam: FB1p minus the whole amanatar bank, nested L2 logit stack C 0.01"
+60633182,2026-12-28 23:15:15.040000,da35cc2e,SubmissionStatus.COMPLETE,0.83881,0.83886,"[da35cc2e] FBnot: FB1p minus the other plain-named public trees, nested L2 logit stack C 0.01"
+60633181,2026-12-28 23:15:12.170000,25615374,SubmissionStatus.COMPLETE,0.83883,0.83886,"[25615374] FBnat: FB1p minus amanatar's trees, nested L2 logit stack C 0.01"
+60633177,2026-12-28 23:15:09.217000,f2c89b84,SubmissionStatus.COMPLETE,0.83840,0.83819,"[f2c89b84] FO1L: L2 logistic on FO1's 40 per-token LLRs + 4 order scores, nested, C 0.01"
+60633174,2026-12-28 23:15:06.337000,59cad890,SubmissionStatus.COMPLETE,0.83881,0.83884,"[59cad890] FBfo: FB1p + our FO1 and FO1L, nested L2 logit stack C 0.01"
+60581208,2026-12-27 23:15:18.387000,500a8234,SubmissionStatus.COMPLETE,0.83836,0.83812,"[500a8234] FO1: our fixed-order generative field-token transformer (4 orders), 5 folds"
+60581205,2026-12-27 23:15:15.327000,407d7d53,SubmissionStatus.COMPLETE,0.83851,0.83847,"[407d7d53] B26: B13 + our FO1, nested L2 logit stack C 0.01"
+60581204,2026-12-27 23:15:12.367000,5b8f9410,SubmissionStatus.COMPLETE,0.83851,0.83848,"[5b8f9410] B27: B13 + our FO1 and FO1L, nested L2 logit stack C 0.01"
+60581203,2026-12-27 23:15:09.457000,26442dee,SubmissionStatus.COMPLETE,0.83866,0.83880,"[26442dee] FAgn: B13 legs + 31 public generative models, nested L2 logit stack C 0.01"
+60581198,2026-12-27 23:15:06.510000,3f41d699,SubmissionStatus.COMPLETE,0.83868,0.83877,"[3f41d699] FAfo: B13 legs + 15 fixed-order generative models, nested L2 logit stack C 0.01"
+60521373,2026-12-26 23:15:18.200000,570731de,SubmissionStatus.COMPLETE,0.83880,0.83886,"[570731de] FBb25: FB1p + TM1s1 as its own leg, nested L2 logit stack C 0.01"
+60521370,2026-12-26 23:15:15.357000,63b64ff9,SubmissionStatus.COMPLETE,0.83880,0.83886,"[63b64ff9] FBngb: FB1p minus GLM-started boosters, nested L2 logit stack C 0.01"
+60521369,2026-12-26 23:15:12.450000,ccd92943,SubmissionStatus.COMPLETE,0.83883,0.83885,"[ccd92943] FBnrt: FB1p minus public trees whose names show no token/TE/pair features, nested L2 logit stack C 0.01"
+60521368,2026-12-26 23:15:09.433000,02a5bd9c,SubmissionStatus.COMPLETE,0.83884,0.83886,"[02a5bd9c] FBnte: FB1p minus public token/TE/pair trees, nested L2 logit stack C 0.01"
+60521365,2026-12-26 23:15:06.277000,515e3e9f,SubmissionStatus.COMPLETE,0.83882,0.83880,"[515e3e9f] FBnfo: FB1p minus fixed-order/sequence generative members, nested L2 logit stack C 0.01"
+60464827,2026-12-25 23:15:18.473000,a2b6f503,SubmissionStatus.COMPLETE,0.83882,0.83885,"[a2b6f503] FBgl: ours + public generative + GLM-additive only, nested L2 logit stack C 0.01"
+60464826,2026-12-25 23:15:15.367000,a0fa0372,SubmissionStatus.COMPLETE,0.83881,0.83887,"[a0fa0372] FBnn: FB1p minus public neural nets (RealMLP, TabM, MLPs), nested L2 logit stack C 0.01"
+60464823,2026-12-25 23:15:12.407000,b8fb0aaa,SubmissionStatus.COMPLETE,0.83874,0.83887,"[b8fb0aaa] FBnl: FB1p minus public GLM / GAM / GLM-boost models, nested L2 logit stack C 0.01"
+60464820,2026-12-25 23:15:09.670000,9b5c09a9,SubmissionStatus.COMPLETE,0.83879,0.83869,"[9b5c09a9] FBng: FB1p minus public generative/sequence token models, nested L2 logit stack C 0.01"
+60464818,2026-12-25 23:15:06.543000,82ae3e4c,SubmissionStatus.COMPLETE,0.83884,0.83885,"[82ae3e4c] FBnt: FB1p minus public tree models, nested L2 logit stack C 0.01"
+60413150,2026-12-24 23:15:18.437000,44735ffa,SubmissionStatus.COMPLETE,0.83811,0.83793,"[44735ffa] RM5e4s1: RM5e4 (RealMLP, 4 epochs) at model_seed 1, Kaggle T4"
+60413148,2026-12-24 23:15:15.453000,14c1749a,SubmissionStatus.COMPLETE,0.83880,0.83886,"[14c1749a] FB1m: FB1p's stack + row meta features (member logit sd, sd x mean), nested L2 logit stack C 0.01"
+60413147,2026-12-24 23:15:12.577000,0e808b20,SubmissionStatus.COMPLETE,0.83882,0.83886,"[0e808b20] FM3: M2's method on FB1p's 186 legs (L2 stack + LightGBM residual on logits and raw columns, nested)"
+60413146,2026-12-24 23:15:09.707000,664fe187,SubmissionStatus.COMPLETE,0.83812,0.83794,[664fe187] RM5e4b: rank-mean of RM5e4 + RM5e4s1 (RealMLP 4-epoch 2-seed bag)
+60413145,2026-12-24 23:15:06.913000,e2751e4a,SubmissionStatus.COMPLETE,0.83829,0.83832,"[e2751e4a] B24: B13 with both seed bags (TMb for TM1, RM5e4b for RM5e4); nested L2 logit stack C 0.01"
+60357533,2026-12-23 23:15:18.043000,1aee98af,SubmissionStatus.COMPLETE,0.83875,0.83882,"[1aee98af] FB9: FB6 + tier B of public waves 1+2, nested L2 logit stack C 0.01"
+60357532,2026-12-23 23:15:15.213000,6fee8a40,SubmissionStatus.COMPLETE,0.83879,0.83885,"[6fee8a40] FB6: B13's 15 legs + tier A of public waves 1+2, nested L2 logit stack C 0.01"
+60357530,2026-12-23 23:15:12.350000,ed43ef9d,SubmissionStatus.COMPLETE,0.83882,0.83886,"[ed43ef9d] FB8: FB1 + 44 more full-data singles of ours, nested L2 logit stack C 0.01"
+60357527,2026-12-23 23:15:09.383000,dc6e8d75,SubmissionStatus.COMPLETE,0.83880,0.83884,"[dc6e8d75] FB1p: FB1 minus areebbb + noir1112 banks, nested L2 logit stack C 0.01"
+60357524,2026-12-23 23:15:06.500000,a2835541,SubmissionStatus.COMPLETE,0.83878,0.83874,"[a2835541] FB7: FB1 with rank-logit inputs, nested L2 logit stack C 0.01"
+60298484,2026-12-22 23:15:18.537000,ca4319b0,SubmissionStatus.COMPLETE,0.83879,0.83883,"[ca4319b0] FB1o: FB1 minus the other 67 super-bank members, nested L2 logit stack C 0.01"
+60298481,2026-12-22 23:15:15.627000,baecae62,SubmissionStatus.COMPLETE,0.83878,0.83882,"[baecae62] FB1s: FB1 minus super-bank sametsssx members, nested L2 logit stack C 0.01"
+60298477,2026-12-22 23:15:12.483000,3157c86f,SubmissionStatus.COMPLETE,0.83874,0.83881,"[3157c86f] FB1q: FB1 minus super-bank qiuqiuh members, nested L2 logit stack C 0.01"
+60298473,2026-12-22 23:15:09.490000,19b28244,SubmissionStatus.COMPLETE,0.83879,0.83879,"[19b28244] FB1t: FB1 minus super-bank dimitriostsiakoulias members, nested L2 logit stack C 0.01"
+60298471,2026-12-22 23:15:06.493000,016bcc09,SubmissionStatus.COMPLETE,0.83878,0.83885,"[016bcc09] FB1g: FB1 minus super-bank georgymamarin members, nested L2 logit stack C 0.01"
+60240722,2026-12-21 23:15:16.780000,bd880b5b,SubmissionStatus.COMPLETE,0.83879,0.83885,"[bd880b5b] FB1n: FB1 minus noir1112 bank, nested L2 logit stack C 0.01"
+60240721,2026-12-21 23:15:13.893000,62a1f84e,SubmissionStatus.COMPLETE,0.83886,0.83886,"[62a1f84e] FB1a: FB1 minus amanatar bank, nested L2 logit stack C 0.01"
+60240717,2026-12-21 23:15:10.970000,9f1ceca7,SubmissionStatus.COMPLETE,0.83884,0.83885,"[9f1ceca7] FB1r: FB1 minus areebbb bank, nested L2 logit stack C 0.01"
+60240716,2026-12-21 23:15:08.057000,f4db8edc,SubmissionStatus.COMPLETE,0.83836,0.83838,"[f4db8edc] FB5: B13 15 legs + FPA (rank-mean of tier A), nested L2 logit stack C 0.01"
+60240714,2026-12-21 23:15:05.380000,ad52d950,SubmissionStatus.COMPLETE,0.83852,0.83854,"[ad52d950] FB1d: FB1 minus dariushafshar super-bank, nested L2 logit stack C 0.01"
+60187348,2026-12-20 23:15:16.853000,1e6e3262,SubmissionStatus.COMPLETE,0.83833,0.83837,[1e6e3262] B25: B13 plus TM1s1 as a separate 16th leg (stack weighs the TabM seeds itself); nested L2 logit stack C 0.01
+60187347,2026-12-20 23:15:13.990000,6e7bd92a,SubmissionStatus.COMPLETE,0.83755,0.83749,[6e7bd92a] GA1b: rank-mean of GA1 + GA1s1 (EBM GA2M 2-seed bag)
+60187344,2026-12-20 23:15:11.047000,0ba927aa,SubmissionStatus.COMPLETE,0.83874,0.83882,"[0ba927aa] FB3: FB1 + unverified-alignment public members (tier B), nested L2 logit stack C 0.01"
+60187342,2026-12-20 23:15:08.153000,b88c8733,SubmissionStatus.COMPLETE,0.83876,0.83878,"[b88c8733] FB2: fold-verified public members only (tier A), nested L2 logit stack C 0.01"
+60187340,2026-12-20 23:15:05.317000,b2f6490e,SubmissionStatus.COMPLETE,0.83880,0.83884,"[b2f6490e] FB1: B13's 15 legs + fold-verified public members (tier A), nested L2 logit stack C 0.01"
+60135239,2026-12-19 23:15:16.187000,c9b8fcb1,SubmissionStatus.COMPLETE,0.83832,0.83834,"[c9b8fcb1] B23: B13 with RM5e4b (2-seed bag) in place of RM5e4; nested L2 logit, C 0.01"
+60135237,2026-12-19 23:15:13.097000,2a28ca83,SubmissionStatus.COMPLETE,0.83776,0.83770,"[2a28ca83] TF1s1: TF1 (target-first compact GPT-2) at model_seed 1, 5 folds merged"
+60135235,2026-12-19 23:15:10.180000,701daf7b,SubmissionStatus.COMPLETE,0.83780,0.83783,[701daf7b] TF1b: rank-mean of TF1 + TF1s1 (GPT-2 LM 2-seed bag)
+60135233,2026-12-19 23:15:07.253000,0b34835b,SubmissionStatus.COMPLETE,0.83834,0.83832,"[0b34835b] B21: B13 with TF1b and RM5e4b in place of TF1 and RM5e4; nested L2 logit, C 0.01"
+60135231,2026-12-19 23:15:04.097000,8674def3,SubmissionStatus.COMPLETE,0.83839,0.83835,"[8674def3] B20: B13 with TF1b (2-seed bag) in place of TF1; nested L2 logit, C 0.01"
+60081899,2026-12-18 23:15:16.480000,f6dccf44,SubmissionStatus.COMPLETE,0.83758,0.83751,"[f6dccf44] GA1s1: GA1 (EBM GA2M) at model_seed 1, oci-free CPU"
+60081898,2026-12-18 23:15:13.553000,1f7affcf,SubmissionStatus.COMPLETE,0.83808,0.83804,"[1f7affcf] TM1s1: TM1 (TabM tabm-mini k=32, RM5's lookup view) with model_seed 1, Kaggle T4"
+60081896,2026-12-18 23:15:10.567000,bcd40a4c,SubmissionStatus.COMPLETE,0.83832,0.83834,"[bcd40a4c] B17: B13 with TMb (TabM 2-seed rank-mean) in place of TM1; nested L2 logit stack, C 0.01"
+60081894,2026-12-18 23:15:07.483000,0a89cd2c,SubmissionStatus.COMPLETE,0.83834,0.83831,"[0a89cd2c] B18: B13's stack without TF1 (14 legs, ablation), nested L2 logit, C 0.01"
+60081892,2026-12-18 23:15:04.477000,7c673e68,SubmissionStatus.COMPLETE,0.83831,0.83833,"[7c673e68] B19: one leg per family (TE1 TF1 RM5 TD1 CB1 L3TEI GTA TM1), nested L2 logit, C 0.01"
+60031038,2026-12-17 23:15:16.770000,eee2f9b0,SubmissionStatus.COMPLETE,0.83765,0.83755,"[eee2f9b0] L3TEIs1: L3TEI at model_seed 1 (LightGBM seed noise on public), oci-free CPU"
+60031037,2026-12-17 23:15:13.853000,d115c770,SubmissionStatus.COMPLETE,0.83829,0.83814,[d115c770] R13: unfitted rank-mean of B13's 15 legs
+60031035,2026-12-17 23:15:10.833000,3a26830c,SubmissionStatus.COMPLETE,0.83828,0.83822,[3a26830c] R6: unfitted rank-mean of B6's legs (TE1 TF1 RM5)
+60031033,2026-12-17 23:15:07.870000,13e58789,SubmissionStatus.COMPLETE,0.83812,0.83805,[13e58789] TMb: rank-mean of TM1 + TM1s1 (TabM 2-seed bag)
+60031031,2026-12-17 23:15:04.637000,27ce5114,SubmissionStatus.COMPLETE,0.83657,0.83634,"[27ce5114] TP2: TabPFN 3.5 (full fold context) on TE1's view: raw columns + target encodings of monthly_income and overtime_hours_per_week, Kaggle T4"
+59984302,2026-12-16 23:15:16,4d1d0fdf,SubmissionStatus.COMPLETE,0.83756,0.83754,"[4d1d0fdf] L3OX: L3TEI + the 5,000 original rows in every training fold"
+59984301,2026-12-16 23:15:12.930000,d9d36372,SubmissionStatus.COMPLETE,0.83683,0.83645,"[d9d36372] GA0: LightGBM with one feature per tree (additive_only), a boosted GAM, on the 27 raw columns"
+59984300,2026-12-16 23:15:09.887000,4e4ec6c6,SubmissionStatus.COMPLETE,0.83753,0.83746,"[4e4ec6c6] GA1: EBM (interpret GA2M: per-feature curves + 10 detected pairs, 8 bags, max_bins 1024) on the 27 raw columns, oci-free CPU"
+59984299,2026-12-16 23:15:06.613000,13f4beb7,SubmissionStatus.COMPLETE,0.83753,0.83734,"[13f4beb7] TR1c: RealTabR (pytabkit RealTabR_D, retrieval of 96 nearest training rows) on RM5's input view, Kaggle T4 (TR1 rerun: skorch + memory_efficient)"
+59984298,2026-12-16 23:15:03.680000,36eef6e7,SubmissionStatus.COMPLETE,0.83835,0.83837,"[36eef6e7] B16: nested L2 logit stack of B13's 15 legs + TR1c GA0 GA1 (Phase 3 c: retrieval and GAM legs), C 0.01"
+59939245,2026-12-15 23:15:20.420000,b2777beb,SubmissionStatus.COMPLETE,0.83608,0.83632,"[b2777beb] RM0: RealMLP-TD (pytabkit, public recipe) on the raw columns, Kaggle T4"
+59939241,2026-12-15 23:15:17.410000,626ff801,SubmissionStatus.COMPLETE,0.83754,0.83745,[626ff801] L3T0: L3TEI + teacher logit (lgb on the original only)
+59939238,2026-12-15 23:15:14.487000,2e64d2c7,SubmissionStatus.COMPLETE,0.83765,0.83755,"[2e64d2c7] RM1s: RM1 at model_seed 1 (RealMLP seed noise), Kaggle T4"
+59939237,2026-12-15 23:15:11.623000,0da4739c,SubmissionStatus.COMPLETE,0.83766,0.83761,"[0da4739c] L3NI: L3TEI + fe_int_flags (11 is-whole-number flags + n_int, the row count)"
+59939234,2026-12-15 23:15:08.577000,cbb6f44e,SubmissionStatus.COMPLETE,0.83835,0.83837,"[cbb6f44e] B13: nested L2 logit stack of B11's 14 legs + TM1 (TabM), C 0.01"
+59890856,2026-12-14 23:15:16.153000,6b5400df,SubmissionStatus.COMPLETE,0.83829,0.83824,[6b5400df] M1: L2 stack of TE1 TF1 RM5 (C 0.01) + LightGBM on its residual from the logits and raw columns (nested)
+59890854,2026-12-14 23:15:13.117000,96ff652f,SubmissionStatus.COMPLETE,0.83835,0.83836,"[96ff652f] M2: M1's method on B13's 15 legs (L2 stack + LightGBM residual on logits and raw columns, nested)"
+59890853,2026-12-14 23:15:10.127000,edde476e,SubmissionStatus.COMPLETE,0.83761,0.83707,"[edde476e] FT1: FT-Transformer (pytabkit FTT_D: d_token 192, 3 layers, 8 heads) on RM5's input view, Kaggle T4"
+59890851,2026-12-14 23:15:07.107000,95da097f,SubmissionStatus.COMPLETE,0.83660,0.83657,"[95da097f] NO1: NODE (2 dense layers x 256 oblivious trees, depth 6, entmax feature choice) on RM5's input view, oci-free CPU"
+59890849,2026-12-14 23:15:04.130000,5f9e8d1e,SubmissionStatus.COMPLETE,0.83835,0.83837,"[5f9e8d1e] B15: nested L2 logit stack of B13's 15 legs + FT1 NO1 (every own leg with a smooth-family or failed-gate claim), C 0.01"
+59832309,2026-12-13 23:15:15.340000,43f2ed23,SubmissionStatus.COMPLETE,0.83734,0.83735,"[43f2ed23] L3SG: L3TEI + fe_score_gaps (10 pairwise differences of the five 1-decimal scores, in tenths)"
+59832306,2026-12-13 23:15:12.563000,4d8225b0,SubmissionStatus.COMPLETE,0.83758,0.83755,"[4d8225b0] L3RI: L3TEI + fe_rel_income (income rank within job level, level x experience band, job role; income / level median)"
+59832304,2026-12-13 23:15:09.737000,656a6c52,SubmissionStatus.COMPLETE,0.83756,0.83759,"[656a6c52] L3CD: L3TEI + fe_career_diffs (age - experience, experience - tenure, tenure - promotion, entry clock)"
+59832301,2026-12-13 23:15:06.813000,f4acf93a,SubmissionStatus.COMPLETE,0.83752,0.83752,[f4acf93a] L3FL: L3TEI + floor(v) of the 11 one-decimal columns as lgb categoricals
+59832299,2026-12-13 23:15:03.810000,e3c92749,SubmissionStatus.COMPLETE,0.83813,0.83803,"[e3c92749] TM1: TabM-D (tabm-mini, k 32, PWL embeddings) on RM5's input view, Kaggle T4"
+59776276,2026-12-12 23:15:16.297000,75ced2e7,SubmissionStatus.COMPLETE,0.83832,0.83826,"[75ced2e7] B9: nested L2 logit stack TE1 + TF1 + all 7 RealMLP runs (RM2 RM3 RM5 RM6 RM7 RM5e4 RM5s1), C 0.01"
+59776272,2026-12-12 23:15:13.253000,0e130c33,SubmissionStatus.COMPLETE,0.83832,0.83828,[0e130c33] B10: nested Caruana hill-climb over B9's 9 legs (method twin of B9)
+59776269,2026-12-12 23:15:10.310000,804357e1,SubmissionStatus.COMPLETE,0.83832,0.83833,"[804357e1] B11: nested L2 logit stack of B9's legs + every Gate-2 failure (TD1 CB0 CB1 L3TEI GTA), C 0.01"
+59776265,2026-12-12 23:15:07.453000,a8d4950c,SubmissionStatus.COMPLETE,0.83787,0.83775,"[a8d4950c] RMNT: RM5 with te_cols [] (no target encoding: raw + floor categoricals + int flags), Kaggle T4"
+59776264,2026-12-12 23:15:04.480000,97b36df6,SubmissionStatus.COMPLETE,0.83802,0.83781,"[97b36df6] RM5e2: RM5 with n_epochs 2 (was 3), Kaggle T4"
+59721353,2026-12-11 23:15:16.767000,b9bc7325,SubmissionStatus.COMPLETE,0.83815,0.83795,"[b9bc7325] RM7: RM5 with n_ens 16 (was 8), Kaggle T4"
+59721351,2026-12-11 23:15:13.773000,819104da,SubmissionStatus.COMPLETE,0.83811,0.83793,"[819104da] RM5e4: RM5 with n_epochs 4 (was 3), Kaggle T4"
+59721350,2026-12-11 23:15:10.740000,bc0dc4de,SubmissionStatus.COMPLETE,0.83789,0.83764,[bc0dc4de] L3TA: L3TEI with te_cols = all 27 raw columns (RM1's TE view on trees)
+59721349,2026-12-11 23:15:07.557000,d1e1fcb9,SubmissionStatus.COMPLETE,0.83833,0.83828,"[d1e1fcb9] B7: nested L2 logit stack of TE1 + TF1 + RM5 + RM5e4 (Gate 2 vs the B6 pool), C 0.01"
+59721346,2026-12-11 23:15:04.553000,d82f5c3d,SubmissionStatus.COMPLETE,0.83778,0.83765,[d82f5c3d] L3TP: L3FL with the public RealMLP te_cols (floor categoricals target-encoded)
+59674196,2026-12-10 23:15:15.837000,698e4df3,SubmissionStatus.COMPLETE,0.83654,0.83584,[698e4df3] GTA: G1TE with te_cols = all 27 raw columns (an additive model on every column's per-value logit)
+59674195,2026-12-10 23:15:12.907000,6604f362,SubmissionStatus.COMPLETE,0.83815,0.83795,"[6604f362] RM5s1: RM5 at model_seed 1, Kaggle T4"
+59674194,2026-12-10 23:15:09.817000,04c947ef,SubmissionStatus.COMPLETE,0.83827,0.83821,"[04c947ef] B8: nested L2 logit stack of TF1 + RM5, C 0.01 (B6 minus TE1, whose leave-one-out is -0.000001)"
+59674193,2026-12-10 23:15:06.790000,e8d41c26,SubmissionStatus.COMPLETE,0.83810,0.83792,"[e8d41c26] RM3: RM2 with the public notebook's te_cols (floor categoricals TE'd, raw TE dropped for 4 tenure/hike columns), Kaggle T4"
+59674192,2026-12-10 23:15:03.810000,904536aa,SubmissionStatus.COMPLETE,0.83812,0.83793,"[904536aa] RM6: RM3 with n_ens 16 (was 8), Kaggle T4"
+59623401,2026-12-09 23:15:16.133000,59d1fa26,SubmissionStatus.COMPLETE,0.83769,0.83757,"[59d1fa26] RM1: RealMLP-TD (pytabkit, public recipe) + per-fold TE of all 27 columns, Kaggle T4"
+59623399,2026-12-09 23:15:13.107000,7fd9d5cc,SubmissionStatus.COMPLETE,0.83760,0.83758,[7fd9d5cc] L3TEI: L3 + per-fold TE of monthly_income only
+59623397,2026-12-09 23:15:10.170000,5dcd5d4a,SubmissionStatus.COMPLETE,0.83807,0.83788,"[5dcd5d4a] RM2: RM1 + floor(v) of the 20 numerics as categoricals (public RealMLP's _cat_ columns), Kaggle T4"
+59623395,2026-12-09 23:15:07.237000,760a1a9b,SubmissionStatus.COMPLETE,0.83816,0.83795,"[760a1a9b] RM5: RM3 + fe_int_flags (11 is-whole-number flags + n_int), Kaggle T4"
+59623393,2026-12-09 23:15:04.303000,76a9d5e9,SubmissionStatus.COMPLETE,0.83829,0.83824,"[76a9d5e9] B6: nested L2 logit stack of TE1 + TF1 + RM5 (best Gate-2 RM leg), C 0.01"
+59570142,2026-12-08 23:15:16.763000,78e7e85a,SubmissionStatus.COMPLETE,0.83713,0.83718,[78e7e85a] CB0: CatBoost defaults on the raw columns
+59570140,2026-12-08 23:15:13.767000,01128a29,SubmissionStatus.COMPLETE,0.83542,0.83528,[01128a29] MTE: M0 + per-fold TE of monthly_income
+59570136,2026-12-08 23:15:10.643000,eca3df72,SubmissionStatus.COMPLETE,0.83469,0.83502,"[eca3df72] M0: MLP (PLR embeddings, 3x256) on the raw columns, Kaggle T4"
+59570132,2026-12-08 23:15:07.573000,5b867950,SubmissionStatus.COMPLETE,0.83316,0.83254,[5b867950] G1TE: GLM + per-fold TE of monthly_income as logit(rate)
+59570129,2026-12-08 23:15:04.440000,0ba5a115,SubmissionStatus.COMPLETE,0.83746,0.83755,[0ba5a115] CBTE: CB0 + our per-fold smoothed TE of monthly_income
+59513846,2026-12-07 23:15:15.933000,f818b21b,SubmissionStatus.COMPLETE,0.83807,0.83810,"[f818b21b] B4: nested L2 logit stack of TE1 + TF1 + CB1, C 0.01 (pinned, README 5.2)"
+59513845,2026-12-07 23:15:13.030000,bd32e1c7,SubmissionStatus.COMPLETE,0.83747,0.83749,[bd32e1c7] CB1: CB0 + monthly_income also as a CatBoost categorical (ordered CTR)
+59513844,2026-12-07 23:15:10.003000,7d141b27,SubmissionStatus.COMPLETE,0.83751,0.83746,"[7d141b27] TD1: target-first compact distilgpt2 LM, 5 folds merged"
+59513843,2026-12-07 23:15:07.130000,e70063bb,SubmissionStatus.COMPLETE,0.83605,0.83587,"[e70063bb] TP1: TabPFN 3.5 on the raw columns, full fold context"
+59513841,2026-12-07 23:15:04.227000,2df93d84,SubmissionStatus.COMPLETE,0.83802,0.83808,"[2df93d84] B3: nested L2 logit stack of L3TE + TF1, C 0.01 (pinned, README 5.2)"
+59462385,2026-12-06 23:15:16.380000,c4153dfd,SubmissionStatus.COMPLETE,0.83727,0.83706,[c4153dfd] DG1: L7 + digit features of monthly_income
+59462383,2026-12-06 23:15:13.477000,19241d98,SubmissionStatus.COMPLETE,0.83503,0.83479,[19241d98] NC1: L7 + monthly_income as native categorical
+59462381,2026-12-06 23:15:10.537000,d7683177,SubmissionStatus.COMPLETE,0.83638,0.83644,"[d7683177] T0: A0 + teacher (lgb on the original rows, logit as feature)"
+59462379,2026-12-06 23:15:07.647000,4681bbbb,SubmissionStatus.COMPLETE,0.83741,0.83731,[4681bbbb] PK1: L7 + unsupervised profile keyed on monthly_income
+59462377,2026-12-06 23:15:04.493000,da7ab82e,SubmissionStatus.COMPLETE,0.83732,0.83714,[da7ab82e] TEN: L7 + per-fold TE of age and commute_minutes (negative control)
+59412057,2026-12-05 23:15:16.640000,5f1baaeb,SubmissionStatus.COMPLETE,0.83733,0.83712,[5f1baaeb] X1TE: X1 (xgb) + per-fold TE of monthly_income and overtime_hours_per_week
+59412055,2026-12-05 23:15:13.630000,836f51c3,SubmissionStatus.COMPLETE,0.83761,0.83750,[836f51c3] TEI: L7 + per-fold TE of monthly_income only
+59412054,2026-12-05 23:15:10.577000,d99940a8,SubmissionStatus.COMPLETE,0.83760,0.83761,[d99940a8] L3TE: L3 + per-fold TE of monthly_income and overtime_hours_per_week
+59412053,2026-12-05 23:15:07.527000,8817f14d,SubmissionStatus.COMPLETE,0.83807,0.83808,"[8817f14d] B2: nested L2 logit stack of TE1 + TF1, C 0.01 (pinned, README 5.2)"
+59412050,2026-12-05 23:15:04.530000,b0fc6d40,SubmissionStatus.COMPLETE,0.83760,0.83773,"[b0fc6d40] TF1: target-first compact GPT-2 LM, 5 folds merged"
+59365451,2026-12-04 23:15:17.077000,f35196e8,SubmissionStatus.COMPLETE,0.83788,0.83788,"[f35196e8] B1st: nested L2 logit stack of L7 + TF1, C 0.01 (pinned, README 5.2)"
+59365449,2026-12-04 23:15:14.220000,de6fe125,SubmissionStatus.COMPLETE,0.83763,0.83751,[de6fe125] TE1: L7 + per-fold target encoding of monthly_income and overtime_hours_per_week
+59365446,2026-12-04 23:15:11.063000,0e564ded,SubmissionStatus.COMPLETE,0.83708,0.83708,[0e564ded] GB1: L7 with lgb_init_glm (trees boost from a GLM offset)
+59365445,2026-12-04 23:15:07.823000,955a0d76,SubmissionStatus.COMPLETE,0.83725,0.83706,[955a0d76] L7LR: L7 with learning_rate=0.02
+59365443,2026-12-04 23:15:04.823000,bb705003,SubmissionStatus.COMPLETE,0.83719,0.83710,[bb705003] L3: A0 with num_leaves=3
+59321305,2026-12-03 23:15:15.877000,a8bf77b3,SubmissionStatus.COMPLETE,0.83671,0.83664,[a8bf77b3] MC500: A0 with min_child_samples=500
+59321304,2026-12-03 23:15:12.973000,b7c22f22,SubmissionStatus.COMPLETE,0.83683,0.83675,[b7c22f22] LR02: A0 with learning_rate=0.02
+59321303,2026-12-03 23:15:10.013000,b9a88690,SubmissionStatus.COMPLETE,0.83616,0.83613,[b9a88690] L255: A0 with num_leaves=255
+59321300,2026-12-03 23:15:07.057000,4db68aeb,SubmissionStatus.COMPLETE,0.83732,0.83708,[4db68aeb] L7: A0 with num_leaves=7
+59321297,2026-12-03 23:15:04.180000,cb5064ee,SubmissionStatus.COMPLETE,0.83509,0.83525,[cb5064ee] D3: A0 minus the 6 categoricals (mildly degraded)
+59274279,2026-12-02 23:15:16.570000,dc186f67,SubmissionStatus.COMPLETE,0.83661,0.83666,[dc186f67] X1: XGBoost on raw features (family point)
+59274278,2026-12-02 23:15:13.617000,7f2a1d88,SubmissionStatus.COMPLETE,0.80907,0.80616,[7f2a1d88] D1: A0 minus engagement_score and burnout_score (degraded)
+59274277,2026-12-02 23:15:10.617000,3b9ba315,SubmissionStatus.COMPLETE,0.75983,0.75627,[3b9ba315] D2: A0 minus the 4 survey scores (heavily degraded)
+59274273,2026-12-02 23:15:07.600000,cf998b66,SubmissionStatus.COMPLETE,0.83268,0.83206,[cf998b66] G1: logistic regression on raw features (non-GBDT family point)
+59274272,2026-12-02 23:15:04.470000,b3bcfc42,SubmissionStatus.COMPLETE,0.83680,0.83655,[b3bcfc42] A0s5: A0 with model_seed=5
+59226223,2026-12-01 23:15:12.810000,27b42e50,SubmissionStatus.COMPLETE,0.83677,0.83658,[27b42e50] A0s4: A0 with model_seed=4
+59226220,2026-12-01 23:15:09.717000,9a2d7c49,SubmissionStatus.COMPLETE,0.83667,0.83649,[9a2d7c49] A0s3: A0 with model_seed=3
+59226217,2026-12-01 23:15:06.770000,bb0926f3,SubmissionStatus.COMPLETE,0.83678,0.83658,[bb0926f3] A0s2: A0 with model_seed=2
+59226215,2026-12-01 23:15:03.777000,e69c9e4e,SubmissionStatus.COMPLETE,0.83662,0.83655,[e69c9e4e] A0s1: A0 with model_seed=1
+59210566,2026-12-01 14:28:26.973000,e8df0116,SubmissionStatus.COMPLETE,0.83657,0.83652,"[e8df0116] A0: raw LightGBM baseline (27 raw features, frozen 5-fold CV)"

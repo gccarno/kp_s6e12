@@ -38,7 +38,7 @@ GATE1 = 0.00025          # frozen at Checkpoint 1 (Dec 7): max(sigma/slope 0.000
 PUBLIC_SD = 0.000219     # paired public dAUC SD, A0 vs A0s1 (Dec 2)
 SEED_FLOOR = 0.000044     # SD of OOF over 6 A0 seeds (Dec 1)
 # Contest close: filled in after the private reveal (tag, rank, teams, public_rank, winner).
-FINAL = None
+FINAL = {"tag": "FB1p", "rank": 327, "teams": 3525, "public_rank": 912, "winner": 0.83952}
 
 
 def load():
@@ -109,6 +109,8 @@ def build(runs, led, axes, tech, cfgs):
     # Before any probe has been promoted, the baseline is the reference "champion".
     champ = next((x for x in rows if x["verdict"] == "CHAMPION"),
                  next(x for x in rows if x["verdict"] == "BASELINE"))
+    if FINAL:                       # contest closed: the final that counted
+        champ = next(x for x in rows if x["tag"] == FINAL["tag"])
     legs = {}
     man = ROOT / r.loc[champ["tag"], "preds_dir"] / "manifest.json"
     if man.exists():
@@ -214,6 +216,9 @@ def build(runs, led, axes, tech, cfgs):
     final = None
     if FINAL and ps.exists() and FINAL["tag"] in r.index:
         final = {**FINAL, "private": num(r.loc[FINAL["tag"], "private_lb_score"])}
+    if final:                       # contest closed: drop the live panels
+        gpu = subs = lanes = None
+        schedule, checkins = [], []
     return {
         "generated": now.strftime("%Y-%m-%d %H:%M UTC"), "stale": stale,
         "days_left": max(0, (DEADLINE - now).days),

@@ -21,4 +21,5 @@ Dec 29 23:15Z,submissions,DONE,"FBnro 0.83880, FBln 0.83878, FBlx 0.83874, FAam 
 Dec 30 23:15Z,submissions,DONE,"FBw2 0.83882, FAro 0.83864, FAgl 0.83872, FAgb 0.83874, FBh1 0.83878: every sign matches OOF; FAgl gains more on public than OOF predicts (2.8 SD); finals unchanged"
 Dec 31 23:15Z,submissions,DONE,"FBh2 0.83879, FBhm 0.83882, FAnn 0.83870, FBav 0.83871, FBcl 0.83872: no surprises. All 155 slots used, none idle"
 Dec 29,phase,DONE,"Finals selected on Kaggle, 2/2 verified after reload: FB1p (dc6e8d75) and B26 (407d7d53)"
-Jan 1 00:00Z,phase,PLANNED,"Private scores: compare all runs with the README predictions, settle the amanatar question, final rank; then the post-mortem"
+Jan 1 00:00Z,phase,DONE,"Private: FB1p 0.83884 counted, rank 327/3525 (top 9.3%, preliminary), up 585 from public 912; B26 0.83847"
+Jan 1,phase,PLANNED,Post-mortem WRITEUP.md + playbook; remove this contest's VM cron lines (needs your OK)

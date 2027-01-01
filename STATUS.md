@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2026-12-31 23:33 UTC · ALL 155 SUBMISSIONS USED · finals selected on Kaggle (2/2): A = FB1p (public blend), B = B26 (ours only) · closes Dec 31 23:59 UTC**
+**2027-01-01 00:30 UTC · CONTEST OVER · private rank 327 / 3525 (top 9.3%, preliminary), up from public 912 · FB1p counted at 0.83884 · B26 0.83847**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -35,8 +35,9 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 **Public Dec 24–25:** FB runs 0.83874–0.83884, inside noise. **Dec 26:** 0.83880–0.83884, inside noise. **Dec 27:** FAfo 0.83868, FAgn 0.83866, B26 0.83851, B27 0.83851, FO1 0.83836; the blends move the same way as on OOF. **Dec 28:** FBfo 0.83881, FBnat 0.83883, FBnot 0.83881, FBnam 0.83884, FO1L 0.83840: all inside noise. **Dec 29:** FBnro 0.83880, FBln 0.83878, FBlx 0.83874, FAam 0.83839, FAot 0.83850: nothing contradicts OOF, and amanatar's trees now lean positive on public in two pools. **Dec 30:** FBw2 0.83882, FAro 0.83864, FAgl 0.83872, FAgb 0.83874, FBh1 0.83878: every sign matches OOF. **Dec 31:** FBh2 0.83879, FBhm 0.83882, FAnn 0.83870, FBav 0.83871, FBcl 0.83872: no surprises.
 - **Last 20, main reads:** 15 fixed-order generative models added to B13 give 75% of FB1p's gain (+0.000413). A 73-leg lean pool is within 0.00004 of the 186-leg one. C from 0.003 to 0.03 changes nothing. FBw2 (+10 wave-2 members) +0.000020: tie. **Finals unchanged.**
 **Our own generative model is done** (README 2026-12-27 b). FO1 scores 0.836819 alone, level with our best single model. Added to B13 (B26) it gains +0.000128 and passes the gate. It adds nothing to FB1p (FBfo +0.000009), so the public blend is unchanged.
-**Known risk in FB1p:** FB1p gets 0.00009 OOF from amanatar's trees, while FB1a (without that bank) scored higher on public (2.5 SD, partly selection). New: those trees add only +0.000034 to B13 and carry negative net weight, so they act as corrections, which leans against a simple leak. Not settled, and public can't settle it. You chose FB1p; B26 uses no public files, so it covers this risk.
-**Next:** private scores soon after the close, compared with our predictions (FB1p 0.83903, B26 0.83860); then the post-mortem.
+**Risk in FB1p (settled Jan 1: harmless, its OOF gain did not carry over):** FB1p gets 0.00009 OOF from amanatar's trees, while FB1a (without that bank) scored higher on public (2.5 SD, partly selection). New: those trees add only +0.000034 to B13 and carry negative net weight, so they act as corrections, which leans against a simple leak. Not settled, and public can't settle it. You chose FB1p; B26 uses no public files, so it covers this risk.
+**Private (Jan 1, README 2027-01-01):** FB1p 0.83884 (predicted 0.83903), B26 0.83847 (0.83860), B13 0.83837 (0.83848). Our best file in hindsight was only 0.00003 better. OOF predicted private gaps better than public did. First place 0.83952.
+**Next:** post-mortem (WRITEUP.md, playbook) and removing the VM cron lines, both waiting for your OK.
 
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
 **GPU week Dec 26–Jan 1:** ~2.1 / 30 h used.
@@ -44,4 +45,4 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 
 **Phase 3 verdict so far:** 8 families have failed Gate 2 by about −0.0001: FT, NODE, TabR, two GAMs, and TabPFN twice. The pool already carries the nearly additive structure plus the income lookup. Remaining gains are in Final-A hardening (seed bags, stack vs rank-mean) and Phase 4 (public pool). CP3 is Dec 19 and can come earlier.
 
-**Next check-ins (UTC):** VM cron every 2 h · Jan 1 private scores.
+**Next check-ins (UTC):** none; contest closed.

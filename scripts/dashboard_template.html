@@ -352,6 +352,7 @@ const fl = D.rows.filter(r => r.verdict === "RUNNING" || r.verdict === "PLANNED"
 $("#flight").innerHTML = fl.length ? fl.map(r =>
   `<div><span class="mono"><b>${esc(r.tag)}</b></span>${pill(r.verdict)}<span>${esc(r.note)}${r.twin ? ` <span class="sub">(twin ${esc(r.twin)})</span>` : ""}</span></div>`).join("")
   : `<span class="sub">Nothing running.</span>`;
+if (D.final) $("#sched").closest("section").hidden = true;
 const ck = D.checkins || [], last = ck[ck.length - 1];
 {
   const age = last ? (Date.parse(D.generated.replace(" UTC", "Z").replace(" ", "T")) - Date.parse(last.ts.replace("Z", ":00Z").replace(" ", "T"))) / 3.6e6 : null;

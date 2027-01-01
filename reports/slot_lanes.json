@@ -1,101 +1,10 @@
 {
  "daily_limit": 5,
- "generated_utc": "2026-12-31 23:20",
+ "generated_utc": "2027-01-01 00:20",
  "lanes": [
   {
-   "date": "2026-12-29",
-   "offset": -2,
-   "slots": [
-    {
-     "axis": "public_pool",
-     "created": "2026-12-26 12:58",
-     "description": "FBnro: FB1p minus the generative members outside FBnfo, nested L2 logit stack C 0.01",
-     "learner": "blend",
-     "one_liner": "0.837799: -0.000010 vs FB1p (1 SE; pred -0.00003..-0.0001: miss; TIE). The value sits in the 15 fixed-order models, partly backed up by these 16. Public 0.83880",
-     "oof": 0.837799,
-     "phase": "4",
-     "public": 0.8388,
-     "role": "diagnostic",
-     "run_id": "99860941",
-     "state": "scored",
-     "submitted": "2026-12-29 23:15",
-     "tag": "FBnro",
-     "twin": "FB1p",
-     "verdict": "INFO"
-    },
-    {
-     "axis": "public_pool",
-     "created": "2026-12-26 13:52",
-     "description": "FBln: lean pool: ours + generative + GLM + amanatar trees, nested L2 logit stack C 0.01",
-     "learner": "blend",
-     "one_liner": "0.837770: -0.000039 vs FB1p (1.7 SE; pred -0.00002..-0.00008: hit). 73 legs do almost the work of 186. Public 0.83878",
-     "oof": 0.83777,
-     "phase": "4",
-     "public": 0.83878,
-     "role": "diagnostic",
-     "run_id": "ceb06fcf",
-     "state": "scored",
-     "submitted": "2026-12-29 23:15",
-     "tag": "FBln",
-     "twin": "FB1p",
-     "verdict": "INFO"
-    },
-    {
-     "axis": "public_pool",
-     "created": "2026-12-26 13:55",
-     "description": "FBlx: lean pool without amanatar's trees, nested L2 logit stack C 0.01",
-     "learner": "blend",
-     "one_liner": "0.837689: -0.000081 vs FBln (5.1 SE; pred -0.00005..-0.00013: hit). Amanatar's trees matter in the lean pool too. Public 0.83874",
-     "oof": 0.837689,
-     "phase": "4",
-     "public": 0.83874,
-     "role": "diagnostic",
-     "run_id": "89f0a408",
-     "state": "scored",
-     "submitted": "2026-12-29 23:15",
-     "tag": "FBlx",
-     "twin": "FBln",
-     "verdict": "INFO"
-    },
-    {
-     "axis": "public_pool",
-     "created": "2026-12-26 13:58",
-     "description": "FAam: B13 legs + amanatar's 11 trees, nested L2 logit stack C 0.01",
-     "learner": "blend",
-     "one_liner": "0.837293: +0.000034 vs B13 (2.6 SE; pred +0.00005..+0.0002: miss (low)). They add little to B13 alone. Public 0.83839",
-     "oof": 0.837293,
-     "phase": "4",
-     "public": 0.83839,
-     "role": "diagnostic",
-     "run_id": "49e7274c",
-     "state": "scored",
-     "submitted": "2026-12-29 23:15",
-     "tag": "FAam",
-     "twin": "B13",
-     "verdict": "INFO"
-    },
-    {
-     "axis": "public_pool",
-     "created": "2026-12-26 14:00",
-     "description": "FAot: B13 legs + the other 35 plain-named trees, nested L2 logit stack C 0.01",
-     "learner": "blend",
-     "one_liner": "0.837357: +0.000098 vs B13 (4.3 SE; pred +0.00003..+0.00015: hit). The control beats amanatar here. Public 0.83850",
-     "oof": 0.837357,
-     "phase": "4",
-     "public": 0.8385,
-     "role": "diagnostic",
-     "run_id": "16c2afff",
-     "state": "scored",
-     "submitted": "2026-12-29 23:15",
-     "tag": "FAot",
-     "twin": "B13",
-     "verdict": "INFO"
-    }
-   ]
-  },
-  {
    "date": "2026-12-30",
-   "offset": -1,
+   "offset": -2,
    "slots": [
     {
      "axis": "public_pool",
@@ -186,7 +95,7 @@
   },
   {
    "date": "2026-12-31",
-   "offset": 0,
+   "offset": -1,
    "slots": [
     {
      "axis": "public_pool",
@@ -277,7 +186,7 @@
   },
   {
    "date": "2027-01-01",
-   "offset": 1,
+   "offset": 0,
    "slots": [
     {
      "state": "open"
@@ -298,6 +207,27 @@
   },
   {
    "date": "2027-01-02",
+   "offset": 1,
+   "slots": [
+    {
+     "state": "open"
+    },
+    {
+     "state": "open"
+    },
+    {
+     "state": "open"
+    },
+    {
+     "state": "open"
+    },
+    {
+     "state": "open"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-03",
    "offset": 2,
    "slots": [
     {
@@ -320,5 +250,5 @@
  ],
  "queue": [],
  "scheduler_utc": "23:15",
- "today": "2026-12-31"
+ "today": "2027-01-01"
 }

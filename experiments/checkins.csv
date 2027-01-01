@@ -225,3 +225,5 @@ ts,gpu,kernels,vm_chains,slots_free,would_fill,tonight,alerts
 2026-12-31 20:00Z,idle,,,5,5,FBh2 FBhm FAnn FBav FBcl,GPU idle; CPU idle
 2026-12-31 22:00Z,idle,,,5,5,FBh2 FBhm FAnn FBav FBcl,GPU idle; CPU idle
 2026-12-31 23:32Z,idle,,,0,0,,GPU idle; CPU idle
+2027-01-01 00:00Z,idle,,,5,0,,GPU idle; CPU idle; 5 unfilled
+2027-01-01 00:30Z,idle,,,5,0,,GPU idle; CPU idle; 5 unfilled

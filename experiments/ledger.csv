@@ -89,7 +89,7 @@ B12,3,blend,B6,blend,NOT BUILT,"Conditional on TM1 passing Gate 2; TM1 failed, s
 FT1,3,ftt,RM5,family,GATE2 FAIL,"0.835186 solo (below RM5 0.836811). Gate 2 ADD -0.000155 (SD 0.000021), SWAP -0.000235: fail. Public 0.83761. Attention on RM5's view errs like RM5, only worse"
 TR1,3,tabr,RM5,family,FAILED,"Kaggle kernel died at import: pytabkit's RealTabR needs skorch, which the tabr pip spec lacked. Relaunched as TR1b"
 NO1,3,node,RM5,family,GATE2 FAIL,"0.834966 solo (folds 0.835071 +/- 0.000332, 8 epochs x ~640 s on the VM). Gate 2 ADD -0.000182, SWAP -0.000284: fail. Public 0.83660"
-B13,3,blend,B11,blend,TIE,"0.837259: +0.000012 vs B11 (pred +0 to +0.00003: hit). TabM adds a hair jointly; far under the 0.00025 gate. Public 0.83835 (best public, tied with B15 and M2)"
+B13,3,blend,B11,blend,TIE,"0.837259: +0.000012 vs B11 (pred +0 to +0.00003: hit). TabM adds a hair jointly; far under the 0.00025 gate. Public 0.83835 (best public, tied with B15 and M2). PRIVATE 0.83837"
 M1,3,meta,B6,blend,,0.837182: = B6 (0.837183). LightGBM on the stack's residual stopped almost at once (0.8 min): nothing learnable in the raw columns past the linear stack. Public 0.83829 (= B6)
 M2,3,meta,B13,blend,,0.837253: = B13 (-0.000006). Same: the residual meta-stacker finds nothing on 15 legs either. Meta axis closed (S6E11 lesson holds). Public 0.83835 (= B13)
 B14,3,blend,B6,blend,NOT BUILT,"No Phase 3 (b) leg passed Gate 2, so B14 (B6 + passing legs) was not built"
@@ -128,7 +128,7 @@ FB1,4,public_pool,B13,final_b,PASS (Final B cand.),"0.837815: +0.000556 vs B13 (
 FB2,4,public_pool,FB1,diagnostic,INFO,0.837796: +0.000537 vs B13. Public tier A only; FB1 - FB2 = +0.000019 = what our 15 legs add on top of 191 public members
 FB3,4,public_pool,FB1,diagnostic,INFO,"0.837841: +0.000025 vs FB1 (SE 0.000027), +0.000582 vs B13. Inside the predicted +-0.0001: fold alignment doesn't measurably matter, no leak signal. FB1 stays the candidate (smaller, fold-verified pool; OOF can't separate); public 0.83874"
 FB1d,4,public_pool,FB1,diagnostic,INFO,"0.837504: -0.000311 vs FB1 (8 SE), +0.000245 vs B13. Super-bank carries 56% of FB1's gain (pred -0.0002..-0.0004: hit); gain concentrated in one source; public 0.83852"
-FB1a,4,public_pool,FB1,diagnostic,INFO,0.837715: -0.000101 vs FB1 (5.6 SE). amanatar load-bearing (pred +-0.00005: miss); public 0.83886
+FB1a,4,public_pool,FB1,diagnostic,INFO,0.837715: -0.000101 vs FB1 (5.6 SE). amanatar load-bearing (pred +-0.00005: miss); public 0.83886. Private 0.83886 (+0.00002 vs FB1): the OOF gain from amanatar did not carry over
 FB1r,4,public_pool,FB1,diagnostic,INFO,0.837819: +0.000004 vs FB1. areebbb adds nothing (pred small loss: miss); public 0.83884
 FB1n,4,public_pool,FB1,diagnostic,INFO,0.837817: +0.000001 vs FB1. noir1112 adds nothing (pred: hit); public-noise control
 FPA,4,public_pool,FB2,component,LEG,0.837077: rank-mean of 191 tier-A members; stronger than any single of ours
@@ -140,14 +140,14 @@ FB1s,4,public_pool,FB1,diagnostic,INFO,0.837809: -0.000006 vs FB1 (pred just out
 FB1o,4,public_pool,FB1,diagnostic,INFO,"0.837769: -0.000046 vs FB1 (2.6 SE). 5 groups sum -0.000095 << FB1d -0.000311: super-bank value is redundant breadth, no single author"
 FB7,4,public_pool,FB1,diagnostic,FAIL,0.837747: -0.000068 vs FB1 (2.8 SE; pred +-0.00003: miss). Plain logit stack stays
 FB8,4,public_pool,FB1,diagnostic,FAIL,0.837805: -0.000011 vs FB1 (SE 0.000014). Our 44 other singles add nothing on top of FB1 (pred 0..+0.00005). FB1p stays default Final B
-FB1p,4,public_pool,FB1,diagnostic,FINAL A,0.837809: -0.000007 vs FB1 (pred hit). Ties with 20 fewer legs: default Final B at CP4 unless FB8 clears. FINAL A (public-pool blend; user OK Dec 27). Public 0.83880
+FB1p,4,public_pool,FB1,diagnostic,FINAL A,"0.837809: -0.000007 vs FB1 (pred hit). Ties with 20 fewer legs: default Final B at CP4 unless FB8 clears. FINAL A (public-pool blend; user OK Dec 27). Public 0.83880. PRIVATE 0.83884: the final that counted, rank 327/3525 (top 9.3%), up from public 912"
 FB6,4,public_pool,FB1,final_b,TIE,0.837839: +0.000023 vs FB1 (2.6 SE but under the 0.000044 floor; pred +0.00005..+0.0002 missed low). Wave 2 added only 8 tier-A members (199 vs 191): most were dups of super-bank members. FB1p stays default Final B
-FB9,4,public_pool,FB6,diagnostic,FAIL,"0.837921: +0.000082 vs FB6 (+0.000106 vs FB1). Inside the +-0.0001 prediction but above the 0.000044 alignment gate: read as fold leakage from unverified tier B, not signal. Never a final"
+FB9,4,public_pool,FB6,diagnostic,FAIL,"0.837921: +0.000082 vs FB6 (+0.000106 vs FB1). Inside the +-0.0001 prediction but above the 0.000044 alignment gate: read as fold leakage from unverified tier B, not signal. Never a final. Private 0.83882 (-0.00003 vs FB6): the OOF gain was indeed false"
 FM3,4,meta,FB1p,diagnostic,FAIL,0.837771: -0.000038 vs FB1p (2.9 SE; pred -0.00003..+0.00003: just below). LightGBM stopped at 3-28 rounds per fold: the residual of a 186-leg stack holds nothing trees can find. Meta axis closed for good. Public 0.83882
 FB1m,4,meta,FB1p,diagnostic,TIE,"0.837825: +0.000016 vs FB1p (2.7 SE but under the 0.000044 floor; pred 0..+0.00003: hit). Disagreement features get tiny weights (sd -0.0007, sd x mean -0.089). Not a Final B change. Public 0.83880"
 FBnt,4,public_pool,FB1p,diagnostic,INFO,"0.837732: -0.000077 vs FB1p (3.9 SE; pred tie: MISS). Trees net -0.62 weight yet are worth +0.00008: offsetting signs are corrections, not dead weight. Public 0.83884"
 FBng,4,public_pool,FB1p,diagnostic,INFO,0.837631: -0.000178 vs FB1p (6.4 SE; pred -0.00005..-0.00015: slightly beyond). Generative token models are the most valuable public family. Public 0.83879
-FBnl,4,public_pool,FB1p,diagnostic,INFO,0.837739: -0.000069 vs FB1p (4 SE; pred -0.00003..-0.0001: hit). GLM/GAM/GLM-boost earn their place. Public 0.83874
+FBnl,4,public_pool,FB1p,diagnostic,INFO,0.837739: -0.000069 vs FB1p (4 SE; pred -0.00003..-0.0001: hit). GLM/GAM/GLM-boost earn their place. Public 0.83874. Private 0.83887: our best private in hindsight (+0.00003 vs FB1p)
 FBnn,4,public_pool,FB1p,diagnostic,TIE,"0.837802: -0.000006 vs FB1p (pred -0.00001..-0.00005: hit, tie). Our 9 RealMLP/TabM legs already cover public nets. Public 0.83881"
 FBgl,4,public_pool,FB1p,diagnostic,INFO,0.837715: -0.000093 vs FB1p (pred hit). 88 legs keep 83% of FB1p's gain over B13: gen + GLM + ours carry most of it. Public 0.83882
 FBnfo,4,public_pool,FB1p,diagnostic,INFO,0.837730: -0.000079 vs FB1p (4.2 SE; pred -0.00002..-0.00008: hit). 15 fixed-order generative models = 44% of the whole gen family's -0.000178. Public 0.83882
@@ -155,20 +155,20 @@ FBnte,4,public_pool,FB1p,diagnostic,TIE,0.837815: +0.000006 vs FB1p (pred -0.000
 FBnrt,4,public_pool,FB1p,diagnostic,INFO,"0.837732: -0.000076 vs FB1p (4.2 SE; pred -0.00002..+0.00001: MISS). Resolved Dec 26: all of it is amanatar's 11 trees (FBnat -0.000090; the other 35 tie, FBnot). Public 0.83883"
 FBngb,4,public_pool,FB1p,diagnostic,TIE,"0.837805: -0.000004 vs FB1p (pred -0.00001..-0.00005: miss, tie). GLM-boost, the strongest public GBDT recipe solo, is redundant beside plain GLMs + trees. Public 0.83880"
 FBb25,4,public_pool,FB1p,diagnostic,TIE,0.837812: +0.000004 vs FB1p (pred tie: hit). The second TabM seed adds nothing on the Final B pool. Public 0.83880
-FBnat,4,public_pool,FB1p,diagnostic,INFO,0.837719: -0.000090 vs FB1p (5.6 SE; pred -0.00004..-0.00009: hit). amanatar's 11 trees carry the whole plain-tree effect. Public 0.83883
+FBnat,4,public_pool,FB1p,diagnostic,INFO,0.837719: -0.000090 vs FB1p (5.6 SE; pred -0.00004..-0.00009: hit). amanatar's 11 trees carry the whole plain-tree effect. Public 0.83883. Private 0.83886 (+0.00002 vs FB1p)
 FBnot,4,public_pool,FB1p,diagnostic,INFO,0.837826: +0.000017 vs FB1p (1.7 SE; pred -0.00002..+0.00001: just above; TIE). The other 35 plain-named trees add nothing. Public 0.83881
-FBnam,4,public_pool,FB1p,diagnostic,INFO,0.837720: -0.000089 vs FB1p (5.2 SE; pred -0.00007..-0.00013: hit). Same as dropping only its trees. Public 0.83884
+FBnam,4,public_pool,FB1p,diagnostic,INFO,0.837720: -0.000089 vs FB1p (5.2 SE; pred -0.00007..-0.00013: hit). Same as dropping only its trees. Public 0.83884. Private 0.83885 (+0.00001 vs FB1p)
 FBnan,4,public_pool,FB1p,diagnostic,INFO,0.837805: -0.000004 vs FB1p (0.4 SE; pred -0.00001..-0.00004: miss; TIE). amanatar's non-tree members add nothing
 FBnro,4,public_pool,FB1p,diagnostic,INFO,"0.837799: -0.000010 vs FB1p (1 SE; pred -0.00003..-0.0001: miss; TIE). The value sits in the 15 fixed-order models, partly backed up by these 16. Public 0.83880"
 FBln,4,public_pool,FB1p,diagnostic,INFO,0.837770: -0.000039 vs FB1p (1.7 SE; pred -0.00002..-0.00008: hit). 73 legs do almost the work of 186. Public 0.83878
-FBlx,4,public_pool,FBln,diagnostic,INFO,0.837689: -0.000081 vs FBln (5.1 SE; pred -0.00005..-0.00013: hit). Amanatar's trees matter in the lean pool too. Public 0.83874
-FAam,4,public_pool,B13,diagnostic,INFO,0.837293: +0.000034 vs B13 (2.6 SE; pred +0.00005..+0.0002: miss (low)). They add little to B13 alone. Public 0.83839
+FBlx,4,public_pool,FBln,diagnostic,INFO,0.837689: -0.000081 vs FBln (5.1 SE; pred -0.00005..-0.00013: hit). Amanatar's trees matter in the lean pool too. Public 0.83874. Private 0.83882 (-0.00004 vs FBln)
+FAam,4,public_pool,B13,diagnostic,INFO,0.837293: +0.000034 vs B13 (2.6 SE; pred +0.00005..+0.0002: miss (low)). They add little to B13 alone. Public 0.83839. Private 0.83844 (+0.00007 vs B13)
 FAot,4,public_pool,B13,diagnostic,INFO,0.837357: +0.000098 vs B13 (4.3 SE; pred +0.00003..+0.00015: hit). The control beats amanatar here. Public 0.83850
 FBw2,4,public_pool,FB1p,diagnostic,INFO,"0.837829: +0.000020 vs FB1p (2.2 SE; pred 0..+0.00004: hit). TIE: under the 0.000044 floor, so no upgrade. Public 0.83882"
 FAgn,4,public_pool,B13,diagnostic,INFO,0.837684: +0.000425 vs B13 (10.6 SE; pred +0.0002..+0.0004: miss (high)). 77% of FB1p's gain from one family. Public 0.83866
 FAfo,4,public_pool,B13,diagnostic,INFO,0.837672: +0.000413 vs B13 (10.6 SE; pred +0.00015..+0.0003: miss (high)). 75% of FB1p's gain from 15 models. Public 0.83868
 FAro,4,public_pool,B13,diagnostic,INFO,"0.837550: +0.000291 vs B13 (8.8 SE; pred +0.0001..+0.0003: hit). Strong alone, nearly redundant beside the fixed-order 15. Public 0.83864"
-FAgl,4,public_pool,B13,diagnostic,INFO,0.837383: +0.000124 vs B13 (4.8 SE; pred +0.0001..+0.00025: hit). Public 0.83872
+FAgl,4,public_pool,B13,diagnostic,INFO,0.837383: +0.000124 vs B13 (4.8 SE; pred +0.0001..+0.00025: hit). Public 0.83872. Private 0.83853 (+0.00016 vs B13): the public excess was noise
 FAgb,4,public_pool,B13,diagnostic,INFO,"0.837464: +0.000205 vs B13 (6.8 SE; pred +0.0001..+0.00025: hit). Second-best family alone, worth nothing in the full pool. Public 0.83874"
 FBc3,4,public_pool,FB1p,diagnostic,INFO,0.837817: +0.000009 vs FB1p (1.0 SE; pred -0.00004..+0.00001: hit). C hardly matters
 FBc30,4,public_pool,FB1p,diagnostic,INFO,0.837810: +0.000002 vs FB1p (0.3 SE; pred -0.00001..+0.00003: hit). C hardly matters
@@ -186,6 +186,6 @@ FO1a,4,generative,,component,DONE,"Folds 1-2: 0.837194, 0.835720. Merged into FO
 FO1b,4,generative,,component,DONE,"Folds 3-4: 0.837549, 0.836662. Merged into FO1"
 FO1,4,generative,TF1,family,BANKED,"0.836819 solo (pred 0.8360..0.8370: hit). Level with RM5 0.836811, our best single; +0.000166 vs TF1. Public 0.83836"
 FO1L,4,generative,FO1,family,TIE,0.836835: +0.000016 vs FO1 (pred +0.0001..+0.0004: miss). The per-token regression adds nothing to the plain score. Public 0.83840
-B26,4,generative,B13,stack,FINAL B,"0.837386: +0.000128 vs B13 (6.7 SE, all 5 folds up; pred +0.0001..+0.0003: hit). FINAL B (ours-only safety pick; user OK Dec 27). Public 0.83851"
+B26,4,generative,B13,stack,FINAL B,"0.837386: +0.000128 vs B13 (6.7 SE, all 5 folds up; pred +0.0001..+0.0003: hit). FINAL B (ours-only safety pick; user OK Dec 27). Public 0.83851. PRIVATE 0.83847 (+0.00010 vs B13; OOF said +0.000128): best of our own"
 B27,4,generative,B13,stack,TIE,0.837381: +0.000122 vs B13 (6.4 SE; hit) but -0.000005 vs B26: B26 is simpler and stays the candidate. Public 0.83851
 FBfo,4,generative,FB1p,diagnostic,TIE,0.837818: +0.000009 vs FB1p (pred 0..+0.00004: hit). Under the 0.000044 floor: Final B unchanged. Public 0.83881

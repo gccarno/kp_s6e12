@@ -1580,3 +1580,40 @@ SD as on Dec 30 (OOF paired SE x3.4).
 | FAnn (B13 + 24 public nets) | B13 | +0.000179 | 0.83870 | +0.00035 | +1.8 SD |
 
 FBav averages FB1p with **B13** (built Dec 26, when B13 was the ours-only pick), not with B26. All 155 submissions of the contest were used, none idle. **Finals selected: A = FB1p, B = B26.** Next: private scores against the predictions of Dec 27.
+
+### 2027-01-01: private scores
+
+**Rank 327 of 3,525 (top 9.3%)**, up 585 from public rank 912. Kaggle calls the board preliminary until verified. FB1p counted, at 0.83884. First place scored 0.83952.
+
+| run | OOF | public | predicted | **private** | error | with the S6E10 offset |
+|---|---|---|---|---|---|---|
+| FB1p (Final A) | 0.837809 | 0.83880 | 0.83903 | **0.83884** | −0.00019 | 0.83827 |
+| B26 (Final B) | 0.837386 | 0.83851 | 0.83860 | **0.83847** | −0.00013 | 0.83785 |
+| B13 | 0.837259 | 0.83835 | 0.83848 | **0.83837** | −0.00011 | 0.83772 |
+
+The order was right and every prediction was a little high: the median private minus OOF is +0.00112 over 155 runs, against the +0.00122 used.
+
+**Did we pick the right files?** In hindsight the best of our 155 was FBnl (and FBnn) at 0.83887, 0.00003 above FB1p. 22 runs beat FB1p, all by that much or less. B26 was second among our ours-only runs, 0.00001 behind B27. Picking by public score would have given FB1a, 0.83886. The choice cost at most 0.00003.
+
+**OOF gaps against private gaps.**
+
+| comparison | OOF | public | private |
+|---|---|---|---|
+| FB1p vs B13 | +0.00055 | +0.00045 | +0.00047 |
+| FB1p vs B26 | +0.00042 | +0.00029 | +0.00037 |
+| B26 vs B13 | +0.00013 | +0.00016 | +0.00010 |
+| FAfo vs B13 | +0.00041 | +0.00033 | +0.00040 |
+| FAgl vs B13 | +0.00012 | +0.00037 | +0.00016 |
+| FAnn vs B13 | +0.00018 | +0.00035 | +0.00025 |
+| FBcl vs FBln | −0.00012 | −0.00006 | −0.00014 |
+| FB9 vs FB6 | +0.00008 | −0.00004 | −0.00003 |
+
+- For real differences OOF was the better guide. Over our own runs above 0.8365 OOF (54 runs), rank correlation with private is 0.967 for OOF and 0.923 for public. FAgl's large public gain (Dec 30) was noise, as read.
+- Inside the FB group (43 near-copies, private range about 0.0002) neither ranks well: 0.35 for OOF, 0.62 for public. Public did better there, but the whole group is worth 0.00003 around FB1p.
+- FB9's OOF gain was false, as the alignment gate said on Dec 22.
+
+**amanatar: settled enough.** In the big pool its OOF gain did not carry over: dropping it cost 0.00009 on OOF and gained 0.00001 to 0.00002 on private (FB1a, FBnat, FBnam), about 4 paired SD apart (SD ~0.000027 at ~240k rows). In smaller pools it did help: FBlx −0.00004, FAam +0.00007. So the files are not harmful, but their OOF overstated them in the big pool. Two causes fit, and we can't separate them: a mild fold leak, or test files that are averages over folds and so lose the corrections that per-fold OOF shows. Cost to us: about 0.00002.
+
+**Label-reconstruction teams** (public 0.844 or higher, 315 teams at the close). 72 finished above us and 242 below (one not read). The median is about private rank 1,500 at 0.838, and a quarter fell below 0.833. But 18 of them are in the top 50, and public #1 finished 5th. So the method did not sink everyone: teams that kept a strong honest file as a final were fine. The board does not show which file counted.
+
+**Who beat us.** Of the 596 teams between public ranks 316 and 911, 224 finished above us. We lost about 0.0007 to first place and 0.0002 to rank 50, so the gap is in the model pool, not in the choice of finals.
