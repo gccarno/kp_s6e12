@@ -1617,3 +1617,14 @@ The order was right and every prediction was a little high: the median private m
 **Label-reconstruction teams** (public 0.844 or higher, 315 teams at the close). 72 finished above us and 242 below (one not read). The median is about private rank 1,500 at 0.838, and a quarter fell below 0.833. But 18 of them are in the top 50, and public #1 finished 5th. So the method did not sink everyone: teams that kept a strong honest file as a final were fine. The board does not show which file counted.
 
 **Who beat us.** Of the 596 teams between public ranks 316 and 911, 224 finished above us. We lost about 0.0007 to first place and 0.0002 to rank 50, so the gap is in the model pool, not in the choice of finals.
+
+### 2027-01-01 (b): post-mortem
+
+Written up in `WRITEUP.md`; the playbook (§3, §7, §15 and the summary page) is updated. The board is still preliminary.
+
+- **Where other files would have placed:** B26 about 1,027th, B13 about 1,104th, our best file (0.83887) about 253rd. So the public pool was worth about 700 places and perfect selection about 75.
+- **Main miss.** TF1 trained for 3 epochs. TF4f0 (4 epochs, one fold, Dec 8) gained +0.000232 against a 0.0003 gate and the axis was closed. Other teams report 16–24 epochs of a similar recipe at 0.8374–0.8375 alone, above B13 (0.837259), and placed 17th, 19th and 101st. We used about 86 of 150 free GPU hours.
+- **Correction to the Dec 24–26 reads.** Of the family ablations on FB1p, only the generative family's cost held on private (−0.00015). Trees, GLMs and the amanatar bank cost nothing when removed. "Negative-weight trees are corrections" is not supported.
+- **amanatar, a likely cause.** The 6th-place team reports public models boosted from out-of-fold margins, which leak the held-out label with a minus sign. Negative weight plus an OOF gain that vanishes fits that. Not confirmed.
+
+Other teams' numbers are from their Kaggle write-ups (listed in `WRITEUP.md`) and are not checked by us.

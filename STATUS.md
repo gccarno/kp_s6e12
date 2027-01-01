@@ -1,6 +1,6 @@
 # STATUS: S6E12 (employee attrition, ROC AUC)
 
-**2027-01-01 00:30 UTC · CONTEST OVER · private rank 327 / 3525 (top 9.3%, preliminary), up from public 912 · FB1p counted at 0.83884 · B26 0.83847**
+**2027-01-01 · CONTEST OVER · private rank 327 / 3525 (top 9.3%, preliminary), up from public 912 · FB1p counted at 0.83884 · B26 0.83847**
 Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments: 5-day submission slots; hover a slot for its model card)
 
 | | OOF | Public | Note |
@@ -37,7 +37,8 @@ Dashboard: https://claude.ai/artifact/9eyCVicAmJNz5YBEcp8nwZ (top of Experiments
 **Our own generative model is done** (README 2026-12-27 b). FO1 scores 0.836819 alone, level with our best single model. Added to B13 (B26) it gains +0.000128 and passes the gate. It adds nothing to FB1p (FBfo +0.000009), so the public blend is unchanged.
 **Risk in FB1p (settled Jan 1: harmless, its OOF gain did not carry over):** FB1p gets 0.00009 OOF from amanatar's trees, while FB1a (without that bank) scored higher on public (2.5 SD, partly selection). New: those trees add only +0.000034 to B13 and carry negative net weight, so they act as corrections, which leans against a simple leak. Not settled, and public can't settle it. You chose FB1p; B26 uses no public files, so it covers this risk.
 **Private (Jan 1, README 2027-01-01):** FB1p 0.83884 (predicted 0.83903), B26 0.83847 (0.83860), B13 0.83837 (0.83848). Our best file in hindsight was only 0.00003 better. OOF predicted private gaps better than public did. First place 0.83952.
-**Next:** post-mortem (WRITEUP.md, playbook) and removing the VM cron lines, both waiting for your OK.
+**Post-mortem:** WRITEUP.md, and the playbook is updated. Main lesson: our GPT-2 was trained for 3 epochs and closed after a missed gate; teams that ran 16–24 epochs got 0.8374–0.8375 from it alone and placed 17th to 101st.
+**Next:** removing the four VM cron lines, waiting for your OK.
 
 **Instrument:** gate **0.00025** OOF · seed floor 0.000044 (lgb), ~0.00002 (RealMLP) · public paired SD 0.000219.
 **GPU week Dec 26–Jan 1:** ~2.1 / 30 h used.
